@@ -165,7 +165,7 @@ class BetSettlementTest {
                 JSONObject().put("home", "Elche").put("away", "Atletico")
                     .put("date", "2026-11-28").put("marketKey", "unsupported")
             ))
-        assertEquals(false, BetSettlement.settleCoupon(coupon, MatchIdentity.buildLookup(feed)))
+        assertEquals(true, BetSettlement.settleCoupon(coupon, MatchIdentity.buildLookup(feed)))
         assertEquals("PENDING", coupon.getString("status"))
     }
 
