@@ -117,7 +117,8 @@ internal object BetSettlement {
         var validSelections = 0
         val scores = mutableListOf<String>()
         for (i in 0 until selections.length()) {
-            val pick = selections.optJSONObject(i) ?: run {
+            val pick = selections.optJSONObject(i)
+            if (pick == null) {
                 allSettled = false
                 continue
             }
