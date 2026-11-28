@@ -300,58 +300,11 @@ class AutoPaperWorker(context: Context, params: WorkerParameters) : Worker(conte
         return changed
     }
 
-    private fun settleCoupon(bet: JSONObject, findMatch: (JSONObject) -> JSONObject?): Boolean {
-        if (bet.optString("status") != "PENDING") return false
-        val selections = bet.optJSONArray("selections") ?: return false
-        val beforeStatus = bet.optString("status")
-        val beforeScores = bet.optString("couponScores")
-        val beforeMatchStatus = bet.optString("matchStatus")
-        val beforeOdds = bet.optDouble("odds", 1.0)
-        var allSettled = true
-        var lost = false
-        var effectiveOdds = 1.0
-        val scores = mutableListOf<String>()
-        for (i in 0 until selections.length()) {
-            val pick = selections.optJSONObject(i) ?: continue
-            val match = findMatch(pick)
-            if (match == null || match.isNull("homeScore") || match.isNull("awayScore")) {
-                allSettled = false
-                continue
-            }
-            val matchStatus = match.optString("status")
-            val scoreLabel = pick.optString("home") + " " + match.optInt("homeScore") +
-                ":" + match.optInt("awayScore") + " " + pick.optString("away")
-            if (isFinishedMatch(match)) {
-                val leg = JSONObject().put("status", "PENDING")
-                    .put("marketKey", pick.optString("marketKey"))
-                if (!settle(leg, match)) {
-                    allSettled = false
-                    continue
-                }
-                val result = leg.optString("status")
-                scores.add(scoreLabel + " · ФИНАЛ")
-                if (result == "LOST") lost = true
-                if (result == "WON") effectiveOdds *= pick.optDouble("odds", 1.0)
-            } else {
-                allSettled = false
-                if (matchStatus in listOf("IN_PLAY", "LIVE", "PAUSED")) {
-                    scores.add(scoreLabel + " · LIVE")
-                }
-            }
-        }
-        bet.put("couponScores", scores.joinToString(" · "))
-        val anyLive = scores.any { it.contains("LIVE") }
-        bet.put("matchStatus", if (anyLive) "IN_PLAY" else if (allSettled) "FINISHED" else "SCHEDULED")
-        if (lost) bet.put("status", "LOST")
-        else if (allSettled) {
-            bet.put("status", if (effectiveOdds > 1.0) "WON" else "PUSH")
-            bet.put("odds", effectiveOdds)
-        }
-        return beforeStatus != bet.optString("status") ||
-            beforeScores != bet.optString("couponScores") ||
-            beforeMatchStatus != bet.optString("matchStatus") ||
-            kotlin.math.abs(beforeOdds - bet.optDouble("odds", 1.0)) > 0.000001
-    }
+    private fun settleCoupon(
+        bet: JSONObject,
+        findMatch: (JSONObject) -> JSONObject?
+    ): Boolean = BetSettlement.settleCoupon(bet, findMatch)
+
     private fun parseInstant(raw: String): Long? {
         return try {
             var normalized = raw.trim().replace(Regex("\\.\\d+"), "")
@@ -365,21 +318,8 @@ class AutoPaperWorker(context: Context, params: WorkerParameters) : Worker(conte
     private fun isFinishedMatch(match: JSONObject): Boolean =
         BetSettlement.isFinalMatch(match)
 
-    private fun settle(bet: JSONObject, match: JSONObject): Boolean {
-        val hasFinalFlag = match.has("scoreStatusFinal")
-        val finalFlag = if (hasFinalFlag && !match.isNull("scoreStatusFinal"))
-            match.optBoolean("scoreStatusFinal") else null
-        val homeScore = if (match.isNull("homeScore")) null else match.optInt("homeScore")
-        val awayScore = if (match.isNull("awayScore")) null else match.optInt("awayScore")
-        val result = BetSettlement.settledResult(
-            bet.optString("status"), BetSettlement.matchStatus(match),
-            hasFinalFlag, finalFlag, homeScore, awayScore, bet.optString("marketKey")
-        ) ?: return false
-        bet.put("status", result)
-            .put("score", "$homeScore:$awayScore")
-            .put("matchStatus", "FINISHED")
-        return true
-    }
+    private fun settle(bet: JSONObject, match: JSONObject): Boolean =
+        BetSettlement.settleBet(bet, match)
 
     private fun currentBank(bets: JSONArray): Double {
         val start = settings.getString("initial_bankroll", null)?.replace(',', '.')?.toDoubleOrNull()
