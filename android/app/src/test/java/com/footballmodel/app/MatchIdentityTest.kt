@@ -1,6 +1,8 @@
 package com.footballmodel.app
 
 import org.json.JSONObject
+import org.json.JSONArray
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -54,4 +56,39 @@ class MatchIdentityTest {
         assertTrue(MatchIdentity.uniqueMatch(listOf(fixture)) === fixture)
         assertTrue(MatchIdentity.uniqueMatch(listOf(fixture, fixture)) == null)
     }
+
+    @Test fun sharedLookupValidatesDuplicateIdsAndFallsBackToUniqueSameFixture() {
+        val wrong = JSONObject().put("id", "duplicate").put("home", "Other")
+            .put("away", "Club").put("utcDate", "2026-11-28T17:30:00Z")
+        val right = JSONObject().put("id", "duplicate").put("home", "Elche")
+            .put("away", "Atletico Madrid").put("utcDate", "2026-11-28T17:30:00Z")
+            .put("status", "FINISHED")
+        val feed = JSONObject().put("competitions", JSONArray().put(
+            JSONObject().put("matches", JSONArray().put(wrong).put(right))
+        ))
+        val bet = JSONObject().put("matchId", "duplicate").put("home", "Elche")
+            .put("away", "Atletico Madrid").put("date", "2026-11-28")
+        assertTrue(MatchIdentity.buildLookup(feed)(bet) === right)
+
+        val legacyBet = JSONObject().put("home", "Elche").put("away", "Atletico Madrid")
+            .put("date", "2026-11-28")
+        assertTrue(MatchIdentity.buildLookup(feed)(legacyBet) === right)
+    }
+
+    @Test fun sharedLookupRejectsAmbiguousFixturesAndWrongDates() {
+        val first = JSONObject().put("id", "one").put("home", "Elche")
+            .put("away", "Atletico Madrid").put("utcDate", "2026-11-28T17:30:00Z")
+        val second = JSONObject().put("id", "two").put("home", "Elche")
+            .put("away", "Atletico Madrid").put("utcDate", "2026-11-28T20:30:00Z")
+        val feed = JSONObject().put("competitions", JSONArray().put(
+            JSONObject().put("matches", JSONArray().put(first).put(second))
+        ))
+        val noId = JSONObject().put("home", "Elche").put("away", "Atletico Madrid")
+            .put("date", "2026-11-28")
+        assertNull(MatchIdentity.buildLookup(feed)(noId))
+        val wrongDate = JSONObject().put("home", "Elche").put("away", "Atletico Madrid")
+            .put("date", "2026-12-10")
+        assertNull(MatchIdentity.buildLookup(feed)(wrongDate))
+    }
+
 }
