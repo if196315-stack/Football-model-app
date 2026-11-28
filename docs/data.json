@@ -89129,12 +89129,12 @@
         {
           "id": "m_1LXkdY",
           "utcDate": "2026-11-28T17:00:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Torino",
           "away": "Lazio",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 0,
+          "awayScore": 0,
+          "elapsed": 18,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -89248,7 +89248,10 @@
             "freshnessStatus": "fresh",
             "prematchActive": true,
             "bookmakerUpdateAgeSeconds": 339.902
-          }
+          },
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-11-28T17:20:28.905606+00:00"
         },
         {
           "id": "m_1wivS8",
@@ -140364,9 +140367,9 @@
           "status": "IN_PLAY",
           "home": "Angers",
           "away": "Lens",
-          "homeScore": 0,
-          "awayScore": 0,
-          "elapsed": 9,
+          "homeScore": 1,
+          "awayScore": 1,
+          "elapsed": 45,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -140483,7 +140486,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T16:24:40.745428+00:00"
+          "resultUpdatedAt": "2026-11-28T17:20:28.905606+00:00"
         },
         {
           "id": "m_1LWSAq",
