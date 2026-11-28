@@ -2,6 +2,7 @@ package com.footballmodel.app
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.json.JSONObject
 import org.json.JSONArray
