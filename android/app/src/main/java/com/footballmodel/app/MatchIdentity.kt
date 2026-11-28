@@ -52,4 +52,40 @@ internal object MatchIdentity {
         val actualMillis = dateMillis(actualDate) ?: return false
         return kotlin.math.abs(expectedMillis - actualMillis) <= 86_400_000L
     }
+
+    /**
+     * Shared fixture resolver for foreground and background settlement.
+     * Exact IDs are accepted only after teams/date validate; fallback matching
+     * is permitted only when exactly one fixture satisfies the same identity rule.
+     */
+    fun buildLookup(feed: JSONObject): (JSONObject) -> JSONObject? {
+        val byId = HashMap<String, MutableList<JSONObject>>()
+        val byTeams = HashMap<String, MutableList<JSONObject>>()
+        val competitions = feed.optJSONArray("competitions")
+        if (competitions != null) for (i in 0 until competitions.length()) {
+            val matches = competitions.optJSONObject(i)?.optJSONArray("matches") ?: continue
+            for (j in 0 until matches.length()) {
+                val match = matches.optJSONObject(j) ?: continue
+                val id = match.optString("id").trim()
+                if (id.isNotBlank()) byId.getOrPut(id) { mutableListOf() }.add(match)
+                val home = normalizedTeam(match.optString("home"))
+                val away = normalizedTeam(match.optString("away"))
+                if (home.isNotBlank() && away.isNotBlank()) {
+                    byTeams.getOrPut("$home|$away") { mutableListOf() }.add(match)
+                }
+            }
+        }
+        return resolver@{ bet ->
+            val home = normalizedTeam(bet.optString("home"))
+            val away = normalizedTeam(bet.optString("away"))
+            if (home.isBlank() || away.isBlank()) return@resolver null
+            val targetId = bet.optString("matchId").trim()
+            if (targetId.isNotBlank()) {
+                val exact = byId[targetId].orEmpty().filter { sameFixture(bet, it) }
+                if (exact.size == 1) return@resolver exact.single()
+            }
+            val candidates = byTeams["$home|$away"].orEmpty().filter { sameFixture(bet, it) }
+            uniqueMatch(candidates)
+        }
+    }
 }
