@@ -28198,12 +28198,12 @@
         {
           "id": "m_2a6aiA",
           "utcDate": "2026-11-28T17:30:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Ipswich Town",
           "away": "Aston Villa",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 1,
+          "awayScore": 2,
+          "elapsed": 39,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -28317,7 +28317,10 @@
             "freshnessStatus": "fresh",
             "prematchActive": true,
             "bookmakerUpdateAgeSeconds": 339.902
-          }
+          },
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-11-28T18:10:01.551759+00:00"
         },
         {
           "id": "m_30gNoT",
@@ -58711,12 +58714,12 @@
         {
           "id": "m_0Ug8cm",
           "utcDate": "2026-11-28T17:30:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Elche",
           "away": "Atlético Madrid",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 1,
+          "awayScore": 2,
+          "elapsed": 38,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -58830,7 +58833,10 @@
             "freshnessStatus": "fresh",
             "prematchActive": true,
             "bookmakerUpdateAgeSeconds": 339.902
-          }
+          },
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-11-28T18:10:01.551759+00:00"
         },
         {
           "id": "m_3rnAZg",
@@ -89133,8 +89139,8 @@
           "home": "Torino",
           "away": "Lazio",
           "homeScore": 0,
-          "awayScore": 0,
-          "elapsed": 18,
+          "awayScore": 2,
+          "elapsed": 50,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -89251,7 +89257,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T17:20:28.905606+00:00"
+          "resultUpdatedAt": "2026-11-28T18:10:01.551759+00:00"
         },
         {
           "id": "m_1wivS8",
@@ -113945,12 +113951,12 @@
         {
           "id": "m_3PhJyQ",
           "utcDate": "2026-11-28T17:30:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "VfB Stuttgart",
           "away": "Eintracht Frankfurt",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 0,
+          "awayScore": 0,
+          "elapsed": 39,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -114059,7 +114065,10 @@
             "freshnessStatus": "fresh",
             "prematchActive": true,
             "bookmakerUpdateAgeSeconds": 339.902
-          }
+          },
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-11-28T18:10:01.551759+00:00"
         },
         {
           "id": "m_4WDuqr",
@@ -140364,12 +140373,12 @@
         {
           "id": "m_2KbgcS",
           "utcDate": "2026-11-28T16:15:00Z",
-          "status": "IN_PLAY",
+          "status": "FINISHED",
           "home": "Angers",
           "away": "Lens",
-          "homeScore": 1,
-          "awayScore": 1,
-          "elapsed": 45,
+          "homeScore": 2,
+          "awayScore": 5,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -140484,9 +140493,9 @@
             "prematchActive": true,
             "bookmakerUpdateAgeSeconds": 339.902
           },
-          "scoreStatusFinal": false,
+          "scoreStatusFinal": true,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T17:20:28.905606+00:00"
+          "resultUpdatedAt": "2026-11-28T18:10:01.551759+00:00"
         },
         {
           "id": "m_1LWSAq",
