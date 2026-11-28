@@ -12,12 +12,30 @@ internal object BetSettlement {
      */
     fun isConfirmedFinal(status: String, scoreStatusFinalPresent: Boolean,
                          scoreStatusFinal: Boolean?): Boolean {
-        val finished = status.trim().uppercase() in setOf(
-            "FINISHED", "FT", "AET", "PEN", "AFTER EXTRA TIME",
-            "AFTER PENALTIES", "MATCH FINISHED"
+        val normalized = status.trim().uppercase(java.util.Locale.ROOT)
+            .replace(Regex("[\\s-]+"), "_")
+        val finished = normalized in setOf(
+            "FINISHED", "FT", "FULL_TIME", "FULLTIME", "AET", "AFTER_EXTRA_TIME",
+            "PEN", "AFTER_PENALTIES", "MATCH_FINISHED"
         )
         if (!finished) return false
         return if (scoreStatusFinalPresent) scoreStatusFinal == true else true
+    }
+
+
+    /** One canonical status resolver for all providers and both settlement paths. */
+    fun matchStatus(match: org.json.JSONObject): String = FeedMerger.resolveStatus(
+        match.optString("status"),
+        match.optString("statusShort"),
+        match.optString("statusLong")
+    )
+
+    /** A final flag, when supplied, must explicitly confirm the result. */
+    fun isFinalMatch(match: org.json.JSONObject): Boolean {
+        val hasFinalFlag = match.has("scoreStatusFinal")
+        val finalFlag = if (hasFinalFlag && !match.isNull("scoreStatusFinal"))
+            match.optBoolean("scoreStatusFinal") else null
+        return isConfirmedFinal(matchStatus(match), hasFinalFlag, finalFlag)
     }
 
     fun isSettledStatus(status: String): Boolean = status in setOf("WON", "LOST", "PUSH")
