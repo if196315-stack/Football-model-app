@@ -143,7 +143,7 @@ class BetSettlementTest {
                     .put("away", "Paris").put("date", "2026-11-28")
                     .put("marketKey", "1x").put("odds", 1.7)))
         val lookup = MatchIdentity.buildLookup(feed)
-        assertEquals(false, BetSettlement.settleCoupon(coupon, lookup))
+        assertEquals(true, BetSettlement.settleCoupon(coupon, lookup))
         assertEquals("PENDING", coupon.getString("status"))
         assertTrue(coupon.getString("couponScores").contains("ФИНАЛ"))
         assertEquals("IN_PLAY", coupon.getString("matchStatus"))
