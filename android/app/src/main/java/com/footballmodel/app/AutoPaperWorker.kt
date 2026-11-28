@@ -52,7 +52,11 @@ class AutoPaperWorker(context: Context, params: WorkerParameters) : Worker(conte
             val newTopCandidates = synchronized(AutoPaperExecutionLock) {
                 collectAiNotificationCandidates(domestic)
             }
-            AiMatchNotifications.observe(applicationContext, newTopCandidates)
+            val notificationRetryPending = AiMatchNotifications.observe(applicationContext, newTopCandidates)
+            settings.edit()
+                .putInt("paper_worker_candidate_count", newTopCandidates.size)
+                .putBoolean("paper_worker_notification_pending", notificationRetryPending)
+                .commit()
             // Persist the combined feed so MainActivity can restore background updates on launch.
             val mergedPayload = domestic.toString()
             if (cachedMerged != mergedPayload) {
