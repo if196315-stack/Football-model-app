@@ -2554,54 +2554,11 @@ class MainActivity : Activity() {
                 bet.optString("source") in listOf("AI_AUTO", "AI_MANUAL")
         }
     }
-    private fun settleCoupon(j: JSONObject, bet: JSONObject, findIndexedMatch: (JSONObject) -> JSONObject?) {
-        if (bet.optString("status") != "PENDING") return
-        val selections = bet.optJSONArray("selections") ?: return
-        var allSettled = true
-        var lost = false
-        var effectiveOdds = 1.0
-        val scores = mutableListOf<String>()
-        for (i in 0 until selections.length()) {
-            val pick = selections.optJSONObject(i) ?: continue
-            val match = findIndexedMatch(pick)
-            if (match == null || match.isNull("homeScore") || match.isNull("awayScore")) {
-                allSettled = false
-                continue
-            }
-            val matchStatus = match.optString("status")
-            val scoreLabel = pick.optString("home") + " " + match.optInt("homeScore") + ":" + match.optInt("awayScore") + " " + pick.optString("away")
-            if (isFinishedMatch(match)) {
-                val leg = JSONObject().put("status", "PENDING").put("marketKey", pick.optString("marketKey"))
-                settleBet(leg, match)
-                val result = leg.optString("status")
-                if (result !in listOf("WON", "LOST", "PUSH")) {
-                    allSettled = false
-                    continue
-                }
-                scores.add(scoreLabel + " · ФИНАЛ")
-                if (result == "LOST") lost = true
-                if (result == "WON") effectiveOdds *= pick.optDouble("odds", 1.0)
-            } else {
-                allSettled = false
-                val normalizedStatus = matchStatus.trim().uppercase(Locale.ROOT)
-                if (FeedMerger.isLiveStatus(normalizedStatus)) {
-                    val minute = liveElapsedMinute(match)
-                    val extra = match.optInt("elapsedExtra", 0)
-                    val clock = if (minute >= 0) " · ${minute}${if (extra > 0) "+$extra" else ""}′" else ""
-                    val phase = if (FeedMerger.isHalfTimeStatus(normalizedStatus)) " · ПЕРЕРЫВ" else " · LIVE"
-                    scores.add(scoreLabel + phase + clock)
-                }
-            }
-        }
-        bet.put("couponScores", scores.joinToString(" · "))
-        val anyLive = scores.any { it.contains("LIVE") || it.contains("ПЕРЕРЫВ") }
-        bet.put("matchStatus", if (anyLive) "IN_PLAY" else if (allSettled) "FINISHED" else "SCHEDULED")
-        if (lost) bet.put("status", "LOST")
-        else if (allSettled) {
-            bet.put("status", if (effectiveOdds > 1.0) "WON" else "PUSH")
-            bet.put("odds", effectiveOdds)
-        }
-    }
+    private fun settleCoupon(
+        j: JSONObject,
+        bet: JSONObject,
+        findIndexedMatch: (JSONObject) -> JSONObject?
+    ): Boolean = BetSettlement.settleCoupon(bet, findIndexedMatch)
 
     private fun isFinishedMatch(match: JSONObject): Boolean =
         BetSettlement.isFinalMatch(match)
@@ -2623,21 +2580,9 @@ class MainActivity : Activity() {
 
     private fun findMatch(j: JSONObject, b: JSONObject): JSONObject? = buildMatchLookup(j)(b)
 
-    private fun settleBet(b: JSONObject, m: JSONObject): Boolean {
-        val hasFinalFlag = m.has("scoreStatusFinal")
-        val finalFlag = if (hasFinalFlag && !m.isNull("scoreStatusFinal"))
-            m.optBoolean("scoreStatusFinal") else null
-        val homeScore = if (m.isNull("homeScore")) null else m.optInt("homeScore")
-        val awayScore = if (m.isNull("awayScore")) null else m.optInt("awayScore")
-        val result = BetSettlement.settledResult(
-            b.optString("status"), BetSettlement.matchStatus(m),
-            hasFinalFlag, finalFlag, homeScore, awayScore, b.optString("marketKey")
-        ) ?: return false
-        b.put("status", result)
-            .put("score", "$homeScore:$awayScore")
-            .put("matchStatus", "FINISHED")
-        return true
-    }
+    private fun settleBet(b: JSONObject, m: JSONObject): Boolean =
+        BetSettlement.settleBet(b, m)
+
     private fun fmt(v: Double)=String.format(Locale.getDefault(),"%.2f",v)
     private fun showEditBetOddsDialog(b: JSONObject) {
         val field = EditText(this).apply {
