@@ -93,26 +93,28 @@ internal object MatchIdentity {
         }
         val (archiveById, archiveByTeams) = index(archivedRows)
 
-        fun resolve(
+        fun candidates(
             bet: JSONObject,
             byId: HashMap<String, MutableList<JSONObject>>,
             byTeams: HashMap<String, MutableList<JSONObject>>
-        ): JSONObject? {
+        ): List<JSONObject>? {
             val home = normalizedTeam(bet.optString("home"))
             val away = normalizedTeam(bet.optString("away"))
             if (home.isBlank() || away.isBlank()) return null
             val targetId = bet.optString("matchId").trim()
             if (targetId.isNotBlank()) {
                 val exact = byId[targetId].orEmpty().filter { sameFixture(bet, it) }
-                if (exact.isNotEmpty()) return uniqueMatch(exact)
+                if (exact.isNotEmpty()) return exact
             }
-            return uniqueMatch(byTeams["$home|$away"].orEmpty().filter { sameFixture(bet, it) })
+            val byTeam = byTeams["$home|$away"].orEmpty().filter { sameFixture(bet, it) }
+            return byTeam.takeIf { it.isNotEmpty() }
         }
 
         return { bet ->
-            resolve(bet, currentById, currentByTeams)
-                ?: resolve(bet, archiveById, archiveByTeams)
+            val current = candidates(bet, currentById, currentByTeams)
+            if (current != null) uniqueMatch(current)
+            else uniqueMatch(candidates(bet, archiveById, archiveByTeams))
         }
     }
-    }
+
 }
