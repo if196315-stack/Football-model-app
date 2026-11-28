@@ -59,13 +59,10 @@ internal object MatchIdentity {
      * is permitted only when exactly one fixture satisfies the same identity rule.
      */
     fun buildLookup(feed: JSONObject): (JSONObject) -> JSONObject? {
-        val byId = HashMap<String, MutableList<JSONObject>>()
-        val byTeams = HashMap<String, MutableList<JSONObject>>()
-        val competitions = feed.optJSONArray("competitions")
-        if (competitions != null) for (i in 0 until competitions.length()) {
-            val matches = competitions.optJSONObject(i)?.optJSONArray("matches") ?: continue
-            for (j in 0 until matches.length()) {
-                val match = matches.optJSONObject(j) ?: continue
+        fun index(rows: Iterable<JSONObject>): Pair<HashMap<String, MutableList<JSONObject>>, HashMap<String, MutableList<JSONObject>>> {
+            val byId = HashMap<String, MutableList<JSONObject>>()
+            val byTeams = HashMap<String, MutableList<JSONObject>>()
+            for (match in rows) {
                 val id = match.optString("id").trim()
                 if (id.isNotBlank()) byId.getOrPut(id) { mutableListOf() }.add(match)
                 val home = normalizedTeam(match.optString("home"))
@@ -74,18 +71,48 @@ internal object MatchIdentity {
                     byTeams.getOrPut("$home|$away") { mutableListOf() }.add(match)
                 }
             }
+            return byId to byTeams
         }
-        return resolver@{ bet ->
+
+        val currentRows = mutableListOf<JSONObject>()
+        val competitions = feed.optJSONArray("competitions")
+        if (competitions != null) for (i in 0 until competitions.length()) {
+            val matches = competitions.optJSONObject(i)?.optJSONArray("matches") ?: continue
+            for (j in 0 until matches.length()) {
+                matches.optJSONObject(j)?.let(currentRows::add)
+            }
+        }
+        val (currentById, currentByTeams) = index(currentRows)
+
+        // Finished fixtures can leave the live competition list but remain in
+        // evaluationMatches. Use this archive only when no current fixture matches.
+        val archivedRows = mutableListOf<JSONObject>()
+        val evaluations = feed.optJSONArray("evaluationMatches")
+        if (evaluations != null) for (i in 0 until evaluations.length()) {
+            evaluations.optJSONObject(i)?.let(archivedRows::add)
+        }
+        val (archiveById, archiveByTeams) = index(archivedRows)
+
+        fun resolve(
+            bet: JSONObject,
+            byId: HashMap<String, MutableList<JSONObject>>,
+            byTeams: HashMap<String, MutableList<JSONObject>>
+        ): JSONObject? {
             val home = normalizedTeam(bet.optString("home"))
             val away = normalizedTeam(bet.optString("away"))
-            if (home.isBlank() || away.isBlank()) return@resolver null
+            if (home.isBlank() || away.isBlank()) return null
             val targetId = bet.optString("matchId").trim()
             if (targetId.isNotBlank()) {
                 val exact = byId[targetId].orEmpty().filter { sameFixture(bet, it) }
-                if (exact.size == 1) return@resolver exact.single()
+                if (exact.isNotEmpty()) return uniqueMatch(exact)
             }
-            val candidates = byTeams["$home|$away"].orEmpty().filter { sameFixture(bet, it) }
-            uniqueMatch(candidates)
+            return uniqueMatch(byTeams["$home|$away"].orEmpty().filter { sameFixture(bet, it) })
         }
+
+        return { bet ->
+            resolve(bet, currentById, currentByTeams)
+                ?: resolve(bet, archiveById, archiveByTeams)
+        }
+    }
     }
 }
