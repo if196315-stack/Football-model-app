@@ -2709,7 +2709,7 @@ class MainActivity : Activity() {
                         changed = true
                     }
                 }
-                val matchStatus = match?.optString("status")?.trim()?.uppercase(Locale.ROOT)
+                val matchStatus = match?.let(BetSettlement::matchStatus)
                     ?.ifBlank { "SCHEDULED" } ?: "SCHEDULED"
                 val kickoffMillis = match?.let { kickoffTimestamp(it) } ?: kickoffTimestamp(bet)
                 val nowMillis = System.currentTimeMillis()
