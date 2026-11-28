@@ -59223,12 +59223,12 @@
         {
           "id": "m_3rnAZg",
           "utcDate": "2026-11-28T20:00:00Z",
-          "status": "IN_PLAY",
+          "status": "FINISHED",
           "home": "Real Madrid",
           "away": "Deportivo Alavés",
           "homeScore": 1,
           "awayScore": 2,
-          "elapsed": 88,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -59311,9 +59311,9 @@
             "prematchActive": true,
             "bookmakerUpdateAgeSeconds": 321.166
           },
-          "scoreStatusFinal": false,
+          "scoreStatusFinal": true,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T21:47:59.117538+00:00"
+          "resultUpdatedAt": "2026-11-28T22:30:17.735989+00:00"
         },
         {
           "id": "m_33dRGf",
@@ -140995,12 +140995,12 @@
         {
           "id": "m_4f73g7",
           "utcDate": "2026-11-28T19:45:00Z",
-          "status": "IN_PLAY",
+          "status": "FINISHED",
           "home": "Le Havre",
           "away": "Strasbourg",
           "homeScore": 1,
           "awayScore": 3,
-          "elapsed": 96,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -141115,9 +141115,9 @@
             "prematchActive": true,
             "bookmakerUpdateAgeSeconds": 321.166
           },
-          "scoreStatusFinal": false,
+          "scoreStatusFinal": true,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T21:47:59.117538+00:00"
+          "resultUpdatedAt": "2026-11-28T22:30:17.735989+00:00"
         },
         {
           "id": "m_4g4g9c",
