@@ -59227,8 +59227,8 @@
           "home": "Real Madrid",
           "away": "Deportivo Alavés",
           "homeScore": 0,
-          "awayScore": 0,
-          "elapsed": 6,
+          "awayScore": 1,
+          "elapsed": 45,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -59313,7 +59313,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "resultUpdatedAt": "2026-11-28T20:59:17.379868+00:00"
         },
         {
           "id": "m_33dRGf",
@@ -89535,9 +89535,9 @@
           "status": "IN_PLAY",
           "home": "Inter",
           "away": "Genoa",
-          "homeScore": 0,
+          "homeScore": 3,
           "awayScore": 0,
-          "elapsed": 21,
+          "elapsed": 51,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -89649,7 +89649,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "resultUpdatedAt": "2026-11-28T20:59:17.379868+00:00"
         },
         {
           "id": "m_1HNA3N",
@@ -140622,9 +140622,9 @@
           "status": "IN_PLAY",
           "home": "Paris Saint-Germain",
           "away": "Lorient",
-          "homeScore": 0,
+          "homeScore": 1,
           "awayScore": 0,
-          "elapsed": 22,
+          "elapsed": 55,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -140736,7 +140736,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "resultUpdatedAt": "2026-11-28T20:59:17.379868+00:00"
         },
         {
           "id": "m_1m7rKw",
@@ -140744,9 +140744,9 @@
           "status": "IN_PLAY",
           "home": "Nice",
           "away": "Troyes",
-          "homeScore": 1,
-          "awayScore": 0,
-          "elapsed": 22,
+          "homeScore": 2,
+          "awayScore": 1,
+          "elapsed": 56,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -140863,7 +140863,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "resultUpdatedAt": "2026-11-28T20:59:17.379868+00:00"
         },
         {
           "id": "m_2UeyHL",
@@ -140871,9 +140871,9 @@
           "status": "IN_PLAY",
           "home": "Le Mans",
           "away": "Lille",
-          "homeScore": 0,
+          "homeScore": 1,
           "awayScore": 0,
-          "elapsed": 23,
+          "elapsed": 55,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -140990,7 +140990,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "resultUpdatedAt": "2026-11-28T20:59:17.379868+00:00"
         },
         {
           "id": "m_4f73g7",
@@ -141000,7 +141000,7 @@
           "away": "Strasbourg",
           "homeScore": 0,
           "awayScore": 1,
-          "elapsed": 18,
+          "elapsed": 47,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -141117,7 +141117,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "resultUpdatedAt": "2026-11-28T20:59:17.379868+00:00"
         },
         {
           "id": "m_4g4g9c",
