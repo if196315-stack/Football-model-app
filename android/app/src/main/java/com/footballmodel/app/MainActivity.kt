@@ -3263,6 +3263,62 @@ class MainActivity : Activity() {
             syncPrivateHistory(showResult = true)
         }
 
+        val workerDiagnostics = card()
+        addText(workerDiagnostics, "ФОНОВАЯ ПРОВЕРКА И УВЕДОМЛЕНИЯ", 10, true, cyan)
+        val workerStatusText = TextView(this).apply {
+            textSize = 11f
+            setTextColor(Color.WHITE)
+            includeFontPadding = false
+        }
+        fun refreshWorkerDiagnostics() {
+            val lastRun = settingsPrefs.getLong("paper_worker_last_run_ms", 0L)
+            val lastStatus = settingsPrefs.getString("paper_worker_last_status", "") ?: ""
+            val lastMessage = settingsPrefs.getString("paper_worker_last_message", "") ?: ""
+            val candidateCount = settingsPrefs.getInt("paper_worker_candidate_count", -1)
+            val pendingNotification = settingsPrefs.getBoolean("paper_worker_notification_pending", false)
+            val time = if (lastRun > 0L) SimpleDateFormat("dd.MM.yyyy HH:mm:ss", Locale.getDefault()).format(Date(lastRun)) else "ещё не запускалась"
+            val status = when (lastStatus) { "SUCCESS" -> "Успешно"; "ERROR" -> "Ошибка"; else -> "нет результата" }
+            val permissionGranted = android.os.Build.VERSION.SDK_INT < 33 ||
+                checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED
+            val notificationManager = getSystemService(NOTIFICATION_SERVICE) as android.app.NotificationManager
+            val channel = if (android.os.Build.VERSION.SDK_INT >= 26) notificationManager.getNotificationChannel("iq_top_new_signal") else null
+            val channelEnabled = channel == null || channel.importance != android.app.NotificationManager.IMPORTANCE_NONE
+            workerStatusText.text = buildString {
+                append("Последний запуск: ").append(time).append("\n")
+                append("Результат: ").append(status)
+                if (lastMessage.isNotBlank()) append(" — ").append(lastMessage)
+                append("\nКандидатов ТОП в последней проверке: ").append(if (candidateCount >= 0) candidateCount else "нет данных")
+                append("\nРазрешение уведомлений: ").append(if (permissionGranted) "включено" else "выключено")
+                append("\nКанал «Новые сигналы в ТОП»: ").append(if (channelEnabled) "не заблокирован" else "заблокирован в Android")
+                if (pendingNotification) append("\nЕсть уведомление, которое не удалось показать; будет повторная попытка.")
+            }
+        }
+        refreshWorkerDiagnostics()
+        workerDiagnostics.addView(workerStatusText, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
+        actionButton(workerDiagnostics, "Запустить проверку сейчас") {
+            val request = OneTimeWorkRequestBuilder<AutoPaperWorker>()
+                .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+                .build()
+            WorkManager.getInstance(applicationContext).enqueueUniqueWork(
+                "iq_match_auto_paper_diagnostic",
+                ExistingWorkPolicy.REPLACE,
+                request
+            )
+            workerStatusText.text = "Проверка запущена. Обновляю результат…"
+            var attempts = 0
+            val poll = object : Runnable {
+                override fun run() {
+                    refreshWorkerDiagnostics()
+                    attempts++
+                    if (attempts < 12 && settingsPrefs.getLong("paper_worker_last_run_ms", 0L) <= System.currentTimeMillis() - 1500L) {
+                        Handler(Looper.getMainLooper()).postDelayed(this, 2500L)
+                    }
+                }
+            }
+            Handler(Looper.getMainLooper()).postDelayed(poll, 2500L)
+            Toast.makeText(this, "Фоновая проверка запущена", Toast.LENGTH_SHORT).show()
+        }
+
         val bank = currentBankroll()
         val bankrollCard = card()
         addText(bankrollCard, "ТЕКУЩИЙ БАЛАНС", 10, true, cyan)
