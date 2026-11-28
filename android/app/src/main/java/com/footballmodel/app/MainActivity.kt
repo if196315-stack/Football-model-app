@@ -2423,11 +2423,8 @@ class MainActivity : Activity() {
             val existing = bets.optJSONObject(i) ?: continue
             if (existing.optString("marketKey") == "COUPON") continue
             val match = findIndexedMatch(existing)
-            val matchStatus = match?.let {
-                FeedMerger.resolveStatus(
-                    it.optString("status"), it.optString("statusShort"), it.optString("statusLong")
-                )
-            }?.ifBlank { "SCHEDULED" } ?: "SCHEDULED"
+            val matchStatus = match?.let(BetSettlement::matchStatus)
+                ?.ifBlank { "SCHEDULED" } ?: "SCHEDULED"
             // A stale settled row must reopen from its own stored kickoff even if
             // a renamed/re-keyed fixture cannot be matched in the latest feed.
             val kickoffMillis = match?.let { kickoffTimestamp(it) } ?: kickoffTimestamp(existing)
@@ -2606,14 +2603,8 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun isFinishedMatch(match: JSONObject): Boolean {
-        val statuses = listOf(
-            match.optString("status"),
-            match.optString("statusShort"),
-            match.optString("statusLong")
-        ).map { it.trim().uppercase(Locale.ROOT) }
-        return statuses.any { it in setOf("FINISHED", "FT", "AET", "PEN", "AFTER EXTRA TIME", "AFTER PENALTIES", "MATCH FINISHED") }
-    }
+    private fun isFinishedMatch(match: JSONObject): Boolean =
+        BetSettlement.isFinalMatch(match)
 
     private fun normalizedTeamName(value: String): String =
         value.trim().replace(Regex("\\s+"), " ").lowercase(Locale.ROOT)
@@ -2627,49 +2618,8 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun buildMatchLookup(feed: JSONObject): (JSONObject) -> JSONObject? {
-        val byId = HashMap<String, MutableList<JSONObject>>()
-        val byTeamsAndDate = HashMap<String, MutableList<JSONObject>>()
-        val byTeams = HashMap<String, MutableList<JSONObject>>()
-        val competitions = feed.optJSONArray("competitions")
-        if (competitions != null) for (i in 0 until competitions.length()) {
-            val matches = competitions.optJSONObject(i)?.optJSONArray("matches") ?: continue
-            for (k in 0 until matches.length()) {
-                val match = matches.optJSONObject(k) ?: continue
-                val matchId = match.optString("id").trim().ifBlank {
-                    match.optString("utcDate") + match.optString("home") + match.optString("away")
-                }
-                if (matchId.isNotBlank()) byId.getOrPut(matchId) { mutableListOf() }.add(match)
-                val home = MatchIdentity.normalizedTeam(match.optString("home"))
-                val away = MatchIdentity.normalizedTeam(match.optString("away"))
-                if (home.isBlank() || away.isBlank()) continue
-                val teamsKey = "$home|$away"
-                byTeams.getOrPut(teamsKey) { mutableListOf() }.add(match)
-                val matchDate = MatchIdentity.matchDate(match)
-                if (matchDate.isNotBlank()) byTeamsAndDate.getOrPut("$teamsKey|$matchDate") { mutableListOf() }.add(match)
-            }
-        }
-        return { bet ->
-            val targetId = bet.optString("matchId").trim()
-            val exact = if (targetId.isNotBlank()) MatchIdentity.uniqueMatch(byId[targetId]) else null
-            val home = MatchIdentity.normalizedTeam(bet.optString("home"))
-            val away = MatchIdentity.normalizedTeam(bet.optString("away"))
-            // A stable fixture ID plus matching teams is authoritative even when an
-            // older bet stored a date-only/local-date value that no longer matches.
-            if (exact != null && home.isNotBlank() && away.isNotBlank() &&
-                home == MatchIdentity.normalizedTeam(exact.optString("home")) &&
-                away == MatchIdentity.normalizedTeam(exact.optString("away"))) exact
-            else if (home.isBlank() || away.isBlank()) null else {
-                val teamsKey = "$home|$away"
-                val targetDate = MatchIdentity.betDate(bet)
-                val dated = if (targetDate.isNotBlank())
-                    MatchIdentity.uniqueMatch(byTeamsAndDate["$teamsKey|$targetDate"]) else null
-                // If the date is absent or stale, use a teams-only match only when
-                // the feed contains exactly one fixture for that ordered pair.
-                dated ?: MatchIdentity.uniqueMatch(byTeams[teamsKey])
-            }
-        }
-    }
+    private fun buildMatchLookup(feed: JSONObject): (JSONObject) -> JSONObject? =
+        MatchIdentity.buildLookup(feed)
 
     private fun findMatch(j: JSONObject, b: JSONObject): JSONObject? = buildMatchLookup(j)(b)
 
@@ -2680,7 +2630,7 @@ class MainActivity : Activity() {
         val homeScore = if (m.isNull("homeScore")) null else m.optInt("homeScore")
         val awayScore = if (m.isNull("awayScore")) null else m.optInt("awayScore")
         val result = BetSettlement.settledResult(
-            b.optString("status"), m.optString("status"),
+            b.optString("status"), BetSettlement.matchStatus(m),
             hasFinalFlag, finalFlag, homeScore, awayScore, b.optString("marketKey")
         ) ?: return false
         b.put("status", result)
