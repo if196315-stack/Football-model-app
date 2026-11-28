@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 import org.json.JSONObject
+import org.json.JSONArray
 
 class BetSettlementTest {
     @Test fun apiSportFinalFlagControlsSettlement() {
@@ -119,6 +120,53 @@ class BetSettlementTest {
         val explicitFalse = JSONObject().put("status", "FINISHED")
             .put("scoreStatusFinal", false).put("homeScore", 2).put("awayScore", 1)
         assertEquals(false, BetSettlement.isFinalMatch(explicitFalse))
+    }
+
+
+    @Test fun sharedCouponSettlementUsesTheSameFinalGateAndMarketRules() {
+        val finalMatch = JSONObject().put("id", "final").put("home", "Elche")
+            .put("away", "Atletico").put("utcDate", "2026-11-28T17:30:00Z")
+            .put("status", "SCHEDULED").put("statusShort", "FT")
+            .put("homeScore", 1).put("awayScore", 0)
+        val liveMatch = JSONObject().put("id", "live").put("home", "Brest")
+            .put("away", "Paris").put("utcDate", "2026-11-28T20:00:00Z")
+            .put("status", "IN_PLAY").put("homeScore", 0).put("awayScore", 0)
+        val feed = JSONObject().put("competitions", JSONArray().put(
+            JSONObject().put("matches", JSONArray().put(finalMatch).put(liveMatch))
+        ))
+        val coupon = JSONObject().put("status", "PENDING").put("marketKey", "COUPON")
+            .put("odds", 3.0).put("selections", JSONArray()
+                .put(JSONObject().put("matchId", "final").put("home", "Elche")
+                    .put("away", "Atletico").put("date", "2026-11-28")
+                    .put("marketKey", "homeOver05").put("odds", 1.8))
+                .put(JSONObject().put("matchId", "live").put("home", "Brest")
+                    .put("away", "Paris").put("date", "2026-11-28")
+                    .put("marketKey", "1x").put("odds", 1.7)))
+        val lookup = MatchIdentity.buildLookup(feed)
+        assertEquals(false, BetSettlement.settleCoupon(coupon, lookup))
+        assertEquals("PENDING", coupon.getString("status"))
+        assertTrue(coupon.getString("couponScores").contains("ФИНАЛ"))
+        assertEquals("IN_PLAY", coupon.getString("matchStatus"))
+
+        liveMatch.put("status", "FINISHED").put("homeScore", 0).put("awayScore", 1)
+        assertEquals(true, BetSettlement.settleCoupon(coupon, lookup))
+        assertEquals("LOST", coupon.getString("status"))
+    }
+
+    @Test fun sharedCouponDoesNotSettleWhenAnyLegIsAmbiguousOrUnsupported() {
+        val match = JSONObject().put("id", "m1").put("home", "Elche")
+            .put("away", "Atletico").put("utcDate", "2026-11-28T17:30:00Z")
+            .put("status", "FINISHED").put("homeScore", 1).put("awayScore", 0)
+        val feed = JSONObject().put("competitions", JSONArray().put(
+            JSONObject().put("matches", JSONArray().put(match))
+        ))
+        val coupon = JSONObject().put("status", "PENDING").put("marketKey", "COUPON")
+            .put("selections", JSONArray().put(
+                JSONObject().put("home", "Elche").put("away", "Atletico")
+                    .put("date", "2026-11-28").put("marketKey", "unsupported")
+            ))
+        assertEquals(false, BetSettlement.settleCoupon(coupon, MatchIdentity.buildLookup(feed)))
+        assertEquals("PENDING", coupon.getString("status"))
     }
 
 }
