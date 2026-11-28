@@ -3,6 +3,7 @@ package com.footballmodel.app
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
+import org.json.JSONObject
 
 class BetSettlementTest {
     @Test fun apiSportFinalFlagControlsSettlement() {
@@ -93,6 +94,31 @@ class BetSettlementTest {
         assertEquals(false, BetSettlement.shouldReopenSettledBet(
             "WON", "SCHEDULED", false, false
         ))
+    }
+
+
+    @Test fun providerStatusAliasesAreNormalizedConsistently() {
+        for (status in listOf("FINISHED", "FT", "FULL_TIME", "FULLTIME", "AET",
+            "AFTER EXTRA TIME", "AFTER_EXTRA_TIME", "PEN", "AFTER PENALTIES",
+            "MATCH_FINISHED")) {
+            assertEquals("WON", BetSettlement.settledResult(
+                "PENDING", status, false, null, 2, 1, "1x"
+            ))
+        }
+        assertNull(BetSettlement.settledResult(
+            "PENDING", "IN_PLAY", false, null, 2, 1, "1x"
+        ))
+    }
+
+    @Test fun statusLongAndShortAreUsedWhenPrimaryStatusIsMissingOrStale() {
+        val longFinal = JSONObject().put("status", "SCHEDULED")
+            .put("statusShort", "FT").put("statusLong", "Match Finished")
+            .put("homeScore", 2).put("awayScore", 1)
+        assertEquals("FINISHED", BetSettlement.matchStatus(longFinal))
+        assertEquals(true, BetSettlement.isFinalMatch(longFinal))
+        val explicitFalse = JSONObject().put("status", "FINISHED")
+            .put("scoreStatusFinal", false).put("homeScore", 2).put("awayScore", 1)
+        assertEquals(false, BetSettlement.isFinalMatch(explicitFalse))
     }
 
 }
