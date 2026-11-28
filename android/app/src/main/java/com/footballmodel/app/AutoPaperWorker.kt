@@ -272,14 +272,15 @@ class AutoPaperWorker(context: Context, params: WorkerParameters) : Worker(conte
 
     private fun process(feed: JSONObject, bets: JSONArray): Boolean {
         var changed = false
+        val findMatch = MatchIdentity.buildLookup(feed)
         // Settle every pending manual/AI single and coupon in the background.
         for (i in 0 until bets.length()) {
             val bet = bets.optJSONObject(i) ?: continue
             if (bet.optString("marketKey") == "COUPON") {
-                if (bet.optString("status") == "PENDING" && settleCoupon(bet, feed)) changed = true
+                if (bet.optString("status") == "PENDING" && settleCoupon(bet, findMatch)) changed = true
                 continue
             }
-            val match = findMatch(feed, bet)
+            val match = findMatch(bet)
             val matchStatus = match?.let(BetSettlement::matchStatus)
                 ?.ifBlank { "SCHEDULED" } ?: "SCHEDULED"
             val kickoffMillis = match?.let { MatchKickoffOrdering.timestamp(it) }
@@ -299,7 +300,7 @@ class AutoPaperWorker(context: Context, params: WorkerParameters) : Worker(conte
         return changed
     }
 
-    private fun settleCoupon(bet: JSONObject, feed: JSONObject): Boolean {
+    private fun settleCoupon(bet: JSONObject, findMatch: (JSONObject) -> JSONObject?): Boolean {
         if (bet.optString("status") != "PENDING") return false
         val selections = bet.optJSONArray("selections") ?: return false
         val beforeStatus = bet.optString("status")
@@ -312,7 +313,7 @@ class AutoPaperWorker(context: Context, params: WorkerParameters) : Worker(conte
         val scores = mutableListOf<String>()
         for (i in 0 until selections.length()) {
             val pick = selections.optJSONObject(i) ?: continue
-            val match = findMatch(feed, pick)
+            val match = findMatch(pick)
             if (match == null || match.isNull("homeScore") || match.isNull("awayScore")) {
                 allSettled = false
                 continue
@@ -363,9 +364,6 @@ class AutoPaperWorker(context: Context, params: WorkerParameters) : Worker(conte
 
     private fun isFinishedMatch(match: JSONObject): Boolean =
         BetSettlement.isFinalMatch(match)
-
-    private fun findMatch(feed: JSONObject, bet: JSONObject): JSONObject? =
-        MatchIdentity.buildLookup(feed)(bet)
 
     private fun settle(bet: JSONObject, match: JSONObject): Boolean {
         val hasFinalFlag = match.has("scoreStatusFinal")
