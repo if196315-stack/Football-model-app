@@ -91,4 +91,31 @@ class MatchIdentityTest {
         assertNull(MatchIdentity.buildLookup(feed)(wrongDate))
     }
 
+
+    @Test fun archivedFinishedEvaluationIsUsedWhenLiveCompetitionDroppedFixture() {
+        val archived = JSONObject().put("id", "archived-id").put("home", "Elche")
+            .put("away", "Atletico Madrid").put("utcDate", "2026-11-28")
+            .put("status", "FINISHED").put("homeScore", 1).put("awayScore", 0)
+        val feed = JSONObject().put("competitions", JSONArray())
+            .put("evaluationMatches", JSONArray().put(archived))
+        val bet = JSONObject().put("matchId", "archived-id").put("home", "Elche")
+            .put("away", "Atletico Madrid").put("date", "2026-11-28T17:30:00Z")
+        assertTrue(MatchIdentity.buildLookup(feed)(bet) === archived)
+    }
+
+    @Test fun currentFixtureTakesPrecedenceOverArchivedSnapshot() {
+        val current = JSONObject().put("id", "m1").put("home", "Elche")
+            .put("away", "Atletico Madrid").put("utcDate", "2026-11-28")
+            .put("status", "IN_PLAY").put("homeScore", 0).put("awayScore", 0)
+        val archived = JSONObject().put("id", "m1").put("home", "Elche")
+            .put("away", "Atletico Madrid").put("utcDate", "2026-11-28")
+            .put("status", "FINISHED").put("homeScore", 1).put("awayScore", 0)
+        val feed = JSONObject().put("competitions", JSONArray().put(
+            JSONObject().put("matches", JSONArray().put(current))
+        )).put("evaluationMatches", JSONArray().put(archived))
+        val bet = JSONObject().put("matchId", "m1").put("home", "Elche")
+            .put("away", "Atletico Madrid").put("date", "2026-11-28")
+        assertTrue(MatchIdentity.buildLookup(feed)(bet) === current)
+    }
+
 }
