@@ -78,6 +78,93 @@ internal object BetSettlement {
         return result(marketKey, homeGoals, awayGoals)
     }
 
+
+    /** Mutates one bet only after the shared fixture and final-result gates pass. */
+    fun settleBet(bet: org.json.JSONObject, match: org.json.JSONObject): Boolean {
+        val hasFinalFlag = match.has("scoreStatusFinal")
+        val finalFlag = if (hasFinalFlag && !match.isNull("scoreStatusFinal"))
+            match.optBoolean("scoreStatusFinal") else null
+        val homeScore = if (match.isNull("homeScore")) null else match.optInt("homeScore")
+        val awayScore = if (match.isNull("awayScore")) null else match.optInt("awayScore")
+        val result = settledResult(
+            bet.optString("status"), matchStatus(match), hasFinalFlag, finalFlag,
+            homeScore, awayScore, bet.optString("marketKey")
+        ) ?: return false
+        bet.put("status", result)
+            .put("score", "$homeScore:$awayScore")
+            .put("matchStatus", "FINISHED")
+        return true
+    }
+
+    /**
+     * Shared accumulator settlement. Every leg uses the exact same fixture resolver
+     * and single-market settlement function as an ordinary bet.
+     */
+    fun settleCoupon(
+        bet: org.json.JSONObject,
+        findMatch: (org.json.JSONObject) -> org.json.JSONObject?
+    ): Boolean {
+        if (bet.optString("status") != "PENDING") return false
+        val selections = bet.optJSONArray("selections") ?: return false
+        if (selections.length() == 0) return false
+        val beforeStatus = bet.optString("status")
+        val beforeScores = bet.optString("couponScores")
+        val beforeMatchStatus = bet.optString("matchStatus")
+        val beforeOdds = bet.optDouble("odds", 1.0)
+        var allSettled = true
+        var lost = false
+        var effectiveOdds = 1.0
+        var validSelections = 0
+        val scores = mutableListOf<String>()
+        for (i in 0 until selections.length()) {
+            val pick = selections.optJSONObject(i) ?: run {
+                allSettled = false
+                continue
+            }
+            validSelections++
+            val match = findMatch(pick)
+            if (match == null || match.isNull("homeScore") || match.isNull("awayScore")) {
+                allSettled = false
+                continue
+            }
+            val scoreLabel = pick.optString("home") + " " + match.optInt("homeScore") +
+                ":" + match.optInt("awayScore") + " " + pick.optString("away")
+            if (isFinalMatch(match)) {
+                val leg = org.json.JSONObject()
+                    .put("status", "PENDING")
+                    .put("marketKey", pick.optString("marketKey"))
+                if (!settleBet(leg, match)) {
+                    allSettled = false
+                    continue
+                }
+                val result = leg.optString("status")
+                scores.add(scoreLabel + " · ФИНАЛ")
+                if (result == "LOST") lost = true
+                if (result == "WON") effectiveOdds *= pick.optDouble("odds", 1.0)
+            } else {
+                allSettled = false
+                val status = matchStatus(match)
+                if (FeedMerger.isLiveStatus(status)) {
+                    val phase = if (FeedMerger.isHalfTimeStatus(status)) " · ПЕРЕРЫВ" else " · LIVE"
+                    scores.add(scoreLabel + phase)
+                }
+            }
+        }
+        if (validSelections != selections.length()) allSettled = false
+        bet.put("couponScores", scores.joinToString(" · "))
+        val anyLive = scores.any { it.contains("LIVE") || it.contains("ПЕРЕРЫВ") }
+        bet.put("matchStatus", if (anyLive) "IN_PLAY" else if (allSettled) "FINISHED" else "SCHEDULED")
+        if (lost) bet.put("status", "LOST")
+        else if (allSettled) {
+            bet.put("status", if (effectiveOdds > 1.0) "WON" else "PUSH")
+            bet.put("odds", effectiveOdds)
+        }
+        return beforeStatus != bet.optString("status") ||
+            beforeScores != bet.optString("couponScores") ||
+            beforeMatchStatus != bet.optString("matchStatus") ||
+            kotlin.math.abs(beforeOdds - bet.optDouble("odds", 1.0)) > 0.000001
+    }
+
     fun result(marketKey: String, homeGoals: Int, awayGoals: Int): String? {
         if (homeGoals < 0 || awayGoals < 0) return null
         val total = homeGoals + awayGoals
