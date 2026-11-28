@@ -24,11 +24,14 @@ internal object BetSettlement {
 
 
     /** One canonical status resolver for all providers and both settlement paths. */
-    fun matchStatus(match: org.json.JSONObject): String = FeedMerger.resolveStatus(
-        match.optString("status"),
-        match.optString("statusShort"),
-        match.optString("statusLong")
-    )
+    fun matchStatus(match: org.json.JSONObject): String {
+        val resolved = FeedMerger.resolveStatus(
+            match.optString("status"),
+            match.optString("statusShort"),
+            match.optString("statusLong")
+        )
+        return if (FeedMerger.isTerminalStatus(resolved)) "FINISHED" else resolved
+    }
 
     /** A final flag, when supplied, must explicitly confirm the result. */
     fun isFinalMatch(match: org.json.JSONObject): Boolean {
