@@ -262,7 +262,6 @@ class AutoPaperWorker(context: Context, params: WorkerParameters) : Worker(conte
                     else Double.NaN
                 if (edge.isFinite()) candidate.put("edgePp", edge)
                 isTopDisplayableSide(side, match) &&
-                    marketKey(side, match)?.let(ActiveMarketRules::contains) == true &&
                     probability.isFinite() && probability in 0.0..1.0 &&
                     price != null && edge.isFinite() && edge >= 5.0 &&
                     probability >= 0.60 && probability * price - 1.0 >= 0.05
