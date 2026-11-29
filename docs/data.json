@@ -28249,12 +28249,12 @@
         {
           "id": "m_30gNoT",
           "utcDate": "2026-11-29T12:00:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Everton",
           "away": "Liverpool",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 1,
+          "awayScore": 1,
+          "elapsed": 37,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -28368,7 +28368,10 @@
             "freshnessStatus": "fresh",
             "prematchActive": true,
             "bookmakerUpdateAgeSeconds": 408.821
-          }
+          },
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-11-29T12:38:36.553989+00:00"
         },
         {
           "id": "m_1EvjuD",
@@ -90124,7 +90127,7 @@
           "away": "Fiorentina",
           "homeScore": 1,
           "awayScore": 0,
-          "elapsed": 8,
+          "elapsed": 48,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -90241,7 +90244,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-29T11:39:22.073545+00:00"
+          "resultUpdatedAt": "2026-11-29T12:38:36.553989+00:00"
         },
         {
           "id": "m_2PpCtR",
@@ -143073,7 +143076,7 @@
         "away": "Liverpool FC",
         "utcDate": "2026-11-29T12:00:00Z",
         "predictionCapturedAt": "2026-11-08T09:05:30.365672+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1": 0.36299838075282503,
           "x": 0.24171683366071547,
@@ -143098,8 +143101,12 @@
           "expectedAwayGoals": 1.5489175721090103,
           "strongestSignal": null
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 1,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 37,
+        "resultUpdatedAt": "2026-11-29T12:38:36.553989+00:00"
       },
       "560657": {
         "id": 560657,
@@ -158043,7 +158050,7 @@
         "away": "Liverpool",
         "utcDate": "2026-11-29",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.6380220213814028,
           "x2": 0.6094630149390764,
@@ -158066,8 +158073,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 1,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 37,
+        "resultUpdatedAt": "2026-11-29T12:38:36.553989+00:00"
       },
       "m_1EvjuD": {
         "id": "m_1EvjuD",
@@ -170271,8 +170282,8 @@
         "awayScore": 0,
         "scoreStatusFinal": false,
         "resultProvider": "API-Sport",
-        "elapsed": 8,
-        "resultUpdatedAt": "2026-11-29T11:39:22.073545+00:00"
+        "elapsed": 48,
+        "resultUpdatedAt": "2026-11-29T12:38:36.553989+00:00"
       },
       "m_2PpCtR": {
         "id": "m_2PpCtR",
