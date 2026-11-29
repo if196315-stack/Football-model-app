@@ -199,7 +199,7 @@ class AutoPaperWorker(context: Context, params: WorkerParameters) : Worker(conte
                 // Notify for the same single market that the foreground TOP screen
                 // ranks first. Select before checking saved bets; otherwise a lower-ranked
                 // alternative could trigger a notification while the UI hides that match.
-                val ranked = allTopSignals(prediction, match, code).mapNotNull { signal ->
+                val ranked = allTopSignals(prediction, match).mapNotNull { signal ->
                     val price = priceFor(signal, match) ?: return@mapNotNull null
                     val probability = signal.optDouble("modelProbability", Double.NaN)
                     Triple(signal, price, probability)
@@ -225,7 +225,7 @@ class AutoPaperWorker(context: Context, params: WorkerParameters) : Worker(conte
     }
 
     // Return all independently qualified markets, while preserving strict AI thresholds.
-    private fun allTopSignals(prediction: JSONObject, match: JSONObject, code: String): List<JSONObject> {
+    private fun allTopSignals(prediction: JSONObject, match: JSONObject): List<JSONObject> {
         val candidates = mutableListOf<JSONObject>()
         prediction.optJSONObject("strongestSignal")?.let { candidates.add(it) }
         val signals = prediction.optJSONArray("signals")
@@ -390,27 +390,45 @@ class AutoPaperWorker(context: Context, params: WorkerParameters) : Worker(conte
         if (!hasFreshMelBetQuote(match)) return null
         val best = match.optJSONObject("odds")?.optJSONObject("best") ?: return null
         fun valid(v: Double) = v.isFinite() && v >= 1.50
-        if (side == "1X" || side == "X2") {
+        if (side.equals("1X", true) || side.equals("X2", true)) {
             val dc = best.optJSONObject("doubleChance") ?: return null
-            return dc.optDouble(if (side == "1X") "1x" else "x2", Double.NaN).takeIf { valid(it) }
+            return dc.optDouble(if (side.equals("1X", true)) "1x" else "x2", Double.NaN).takeIf { valid(it) }
         }
-        if (side == "ОЗ ДА") return best.optJSONObject("btts")?.optDouble("yes", Double.NaN)?.takeIf { valid(it) }
-        if (side.startsWith("ТБ ")) {
-            val point = side.removePrefix("ТБ ").trim().toDoubleOrNull() ?: return null
+        if (side.equals("ОЗ ДА", true)) return best.optJSONObject("btts")?.optDouble("yes", Double.NaN)?.takeIf { valid(it) }
+        if (side.startsWith("ТБ ", true)) {
+            val point = side.substringAfter("ТБ ", "").trim().toDoubleOrNull() ?: return null
             val rows = best.optJSONArray("totals") ?: return null
             for (i in 0 until rows.length()) {
                 val row = rows.optJSONObject(i) ?: continue
-                if (row.optString("side") == "over" && abs(row.optDouble("point") - point) < 0.001)
+                if (row.optString("side").equals("over", true) &&
+                    abs(row.optDouble("point") - point) < 0.001)
                     return row.optDouble("price", Double.NaN).takeIf { valid(it) }
             }
         }
-        if (side.startsWith("ИТБ ")) {
-            val point = side.removePrefix("ИТБ ").substringBefore("·").trim().toDoubleOrNull() ?: return null
-            val team = if (side.substringAfter("·", "").trim() == match.optString("home")) "home" else "away"
+        if (side.startsWith("ИТБ ", true)) {
+            val point = Regex("ИТБ\\s+([0-9]+(?:\\.[0-9]+)?)", RegexOption.IGNORE_CASE)
+                .find(side)?.groupValues?.get(1)?.toDoubleOrNull() ?: return null
+            val teamName = side.substringAfter("·", "").trim().replace(Regex("\\s+"), " ")
+            val homeName = match.optString("home").trim().replace(Regex("\\s+"), " ")
+            val awayName = match.optString("away").trim().replace(Regex("\\s+"), " ")
+            val team = when {
+                teamName.equals(homeName, true) -> "home"
+                teamName.equals(awayName, true) -> "away"
+                else -> return null
+            }
             val rows = best.optJSONArray("teamTotals") ?: return null
             for (i in 0 until rows.length()) {
                 val row = rows.optJSONObject(i) ?: continue
-                if (row.optString("team") == team && row.optString("side") == "over" && abs(row.optDouble("point") - point) < 0.001)
+                val rowTeam = row.optString("team").trim()
+                val rowTeamSide = when {
+                    rowTeam.equals("home", true) || rowTeam == "1" ||
+                        rowTeam.equals("хозяева", true) || rowTeam.equals(homeName, true) -> "home"
+                    rowTeam.equals("away", true) || rowTeam == "2" ||
+                        rowTeam.equals("гости", true) || rowTeam.equals(awayName, true) -> "away"
+                    else -> ""
+                }
+                if (rowTeamSide == team && row.optString("side").equals("over", true) &&
+                    abs(row.optDouble("point") - point) < 0.001)
                     return row.optDouble("price", Double.NaN).takeIf { valid(it) }
             }
         }
