@@ -59,6 +59,7 @@ class MainActivity : Activity() {
     private lateinit var statusView: TextView
     private lateinit var headerBalanceView: TextView
     private lateinit var headerAiRoiView: TextView
+    private lateinit var headerAllRoiView: TextView
     private lateinit var leagueBar: LinearLayout
     private lateinit var leagueScroll: HorizontalScrollView
     private lateinit var lineHeadingView: LinearLayout
@@ -106,6 +107,7 @@ class MainActivity : Activity() {
     private var headerFinancialsDirty = true
     private var cachedHeaderBankroll = 0.0
     private var cachedHeaderAiRoi: Pair<Double?, Int> = null to 0
+    private var cachedHeaderAllRoi: Pair<Double?, Int> = null to 0
     // Last feed/bet snapshot already imported and settled for the history screen.
     private var historyPreparedFeed: JSONObject? = null
     private var historyPreparedBetsSnapshot: String? = null
@@ -333,9 +335,11 @@ class MainActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        headerAiRoiView = label("ТОП ROI --", 10, true, accent).apply { gravity = Gravity.END; maxLines = 1 }
+        headerAiRoiView = label("Top ROI —", 10, true, accent).apply { gravity = Gravity.END; maxLines = 1 }
         roiRow.addView(headerAiRoiView, LinearLayout.LayoutParams(-1, -2))
         headerRight.addView(roiRow)
+        headerAllRoiView = label("All ROI —", 9, true, muted).apply { gravity = Gravity.END; maxLines = 1 }
+        headerRight.addView(headerAllRoiView)
         val profileGear = ImageView(this).apply {
             setImageResource(R.drawable.ic_settings_gold)
             contentDescription = "Настройки"
@@ -3864,18 +3868,26 @@ class MainActivity : Activity() {
     }
 
     private fun refreshHeaderFinancials() {
-        if (!::headerBalanceView.isInitialized || !::headerAiRoiView.isInitialized) return
+        if (!::headerBalanceView.isInitialized || !::headerAiRoiView.isInitialized || !::headerAllRoiView.isInitialized) return
         if (headerFinancialsDirty) {
             cachedHeaderBankroll = currentBankroll()
             cachedHeaderAiRoi = aiPaperRoiPercent()
+            val allSummary = data?.optJSONObject("marketRoi")?.optJSONObject("summary")
+            val allCount = allSummary?.optInt("settled", 0) ?: 0
+            val allRoi = allSummary?.optDouble("roi", Double.NaN) ?: Double.NaN
+            cachedHeaderAllRoi = (if (allCount > 0 && allRoi.isFinite()) allRoi else null) to allCount
             headerFinancialsDirty = false
         }
         UiMotion.animateTextChange(headerBalanceView,
             if (hasInitialBankroll()) String.format(Locale.US, "%.0f ₽", cachedHeaderBankroll) else "Баланс —")
         val (roi, count) = cachedHeaderAiRoi
         UiMotion.animateTextChange(headerAiRoiView,
-            if (roi == null) "ТОП ROI —" else String.format(Locale.US, "ТОП ROI %+.1f%% · %d", roi, count))
+            if (roi == null) "Top ROI —" else String.format(Locale.US, "Top ROI %+.1f%% · %d", roi, count))
         UiMotion.animateTextColor(headerAiRoiView, if (roi == null) muted else if (roi >= 0.0) accent else gold)
+        val (allRoi, allCount) = cachedHeaderAllRoi
+        UiMotion.animateTextChange(headerAllRoiView,
+            if (allRoi == null) "All ROI —" else String.format(Locale.US, "All ROI %+.1f%% · %d", allRoi, allCount))
+        UiMotion.animateTextColor(headerAllRoiView, if (allRoi == null) muted else if (allRoi >= 0.0) accent else gold)
     }
 
     private fun renderNotificationCenter(json: JSONObject) {
