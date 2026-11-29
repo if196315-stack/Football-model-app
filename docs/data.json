@@ -28338,8 +28338,8 @@
           "home": "Arsenal",
           "away": "Manchester City",
           "homeScore": 1,
-          "awayScore": 1,
-          "elapsed": 48,
+          "awayScore": 2,
+          "elapsed": 79,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -28456,7 +28456,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
+          "resultUpdatedAt": "2026-11-29T18:09:27.266155+00:00"
         },
         {
           "id": "m_2auuWk",
@@ -59859,12 +59859,12 @@
         {
           "id": "m_3WXB3J",
           "utcDate": "2026-11-29T17:30:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Celta Vigo",
           "away": "Villarreal",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 1,
+          "awayScore": 1,
+          "elapsed": 37,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -59978,7 +59978,10 @@
             "freshnessStatus": "fresh",
             "prematchActive": true,
             "bookmakerUpdateAgeSeconds": 282.022
-          }
+          },
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-11-29T18:09:27.266155+00:00"
         },
         {
           "id": "m_2Yqjou",
@@ -90189,9 +90192,9 @@
           "status": "IN_PLAY",
           "home": "Roma",
           "away": "Monza",
-          "homeScore": 1,
+          "homeScore": 3,
           "awayScore": 0,
-          "elapsed": 18,
+          "elapsed": 47,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -90291,7 +90294,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
+          "resultUpdatedAt": "2026-11-29T18:09:27.266155+00:00"
         },
         {
           "id": "m_45OSSt",
@@ -115541,8 +115544,8 @@
           "home": "Hoffenheim",
           "away": "Augsburg",
           "homeScore": 0,
-          "awayScore": 3,
-          "elapsed": 48,
+          "awayScore": 4,
+          "elapsed": 72,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -115654,7 +115657,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
+          "resultUpdatedAt": "2026-11-29T18:09:27.266155+00:00"
         },
         {
           "id": "m_2EPZPi",
@@ -141829,9 +141832,9 @@
           "status": "IN_PLAY",
           "home": "Toulouse",
           "away": "Rennes",
-          "homeScore": 2,
+          "homeScore": 3,
           "awayScore": 0,
-          "elapsed": 45,
+          "elapsed": 93,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -141948,7 +141951,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
+          "resultUpdatedAt": "2026-11-29T18:09:27.266155+00:00"
         },
         {
           "id": "m_1UrggI",
@@ -143781,11 +143784,11 @@
           }
         },
         "homeScore": 1,
-        "awayScore": 1,
+        "awayScore": 2,
         "scoreStatusFinal": false,
         "resultProvider": "API-Sport",
-        "elapsed": 48,
-        "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
+        "elapsed": 79,
+        "resultUpdatedAt": "2026-11-29T18:09:27.266155+00:00"
       },
       "560663": {
         "id": 560663,
@@ -149853,7 +149856,7 @@
         "away": "Villarreal CF",
         "utcDate": "2026-11-29T17:30:00Z",
         "predictionCapturedAt": "2026-11-08T09:05:30.365672+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1": 0.32069961602010877,
           "x": 0.24988818170117574,
@@ -149878,8 +149881,12 @@
           "expectedAwayGoals": 1.5287332687560702,
           "strongestSignal": null
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 1,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 37,
+        "resultUpdatedAt": "2026-11-29T18:09:27.266155+00:00"
       },
       "564769": {
         "id": 564769,
@@ -153881,12 +153888,12 @@
           "expectedAwayGoals": 0.6326602447322126,
           "strongestSignal": null
         },
-        "homeScore": 1,
+        "homeScore": 3,
         "awayScore": 0,
         "scoreStatusFinal": false,
         "resultProvider": "API-Sport",
-        "elapsed": 18,
-        "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
+        "elapsed": 47,
+        "resultUpdatedAt": "2026-11-29T18:09:27.266155+00:00"
       },
       "558505": {
         "id": 558505,
@@ -158742,11 +158749,11 @@
           "historyMaxDate": "2026-11-22"
         },
         "homeScore": 1,
-        "awayScore": 1,
+        "awayScore": 2,
         "scoreStatusFinal": false,
         "resultProvider": "API-Sport",
-        "elapsed": 48,
-        "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
+        "elapsed": 79,
+        "resultUpdatedAt": "2026-11-29T18:09:27.266155+00:00"
       },
       "m_109S60": {
         "id": "m_109S60",
@@ -164607,7 +164614,7 @@
         "away": "Villarreal",
         "utcDate": "2026-11-29",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.5851323349276316,
           "x2": 0.6766787049615214,
@@ -164630,8 +164637,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 1,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 37,
+        "resultUpdatedAt": "2026-11-29T18:09:27.266155+00:00"
       },
       "m_2Yqjou": {
         "id": "m_2Yqjou",
@@ -170925,12 +170936,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": 1,
+        "homeScore": 3,
         "awayScore": 0,
         "scoreStatusFinal": false,
         "resultProvider": "API-Sport",
-        "elapsed": 18,
-        "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
+        "elapsed": 47,
+        "resultUpdatedAt": "2026-11-29T18:09:27.266155+00:00"
       },
       "m_0fP1BP": {
         "id": "m_0fP1BP",
@@ -178068,11 +178079,11 @@
           "historyMaxDate": "2026-11-22"
         },
         "homeScore": 0,
-        "awayScore": 3,
+        "awayScore": 4,
         "scoreStatusFinal": false,
         "resultProvider": "API-Sport",
-        "elapsed": 48,
-        "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
+        "elapsed": 72,
+        "resultUpdatedAt": "2026-11-29T18:09:27.266155+00:00"
       },
       "m_2EPZPi": {
         "id": "m_2EPZPi",
@@ -183342,12 +183353,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": 2,
+        "homeScore": 3,
         "awayScore": 0,
         "scoreStatusFinal": false,
         "resultProvider": "API-Sport",
-        "elapsed": 45,
-        "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
+        "elapsed": 93,
+        "resultUpdatedAt": "2026-11-29T18:09:27.266155+00:00"
       },
       "m_1UrggI": {
         "id": "m_1UrggI",
