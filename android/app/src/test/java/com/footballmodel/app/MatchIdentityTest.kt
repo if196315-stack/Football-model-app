@@ -103,6 +103,21 @@ class MatchIdentityTest {
         assertTrue(MatchIdentity.buildLookup(feed)(bet) === archived)
     }
 
+    @Test fun archivedFinalOverridesStaleScheduledCurrentFixture() {
+        val current = JSONObject().put("id", "m1").put("home", "Elche")
+            .put("away", "Atletico Madrid").put("utcDate", "2026-11-28")
+            .put("status", "SCHEDULED")
+        val archived = JSONObject().put("id", "m1").put("home", "Elche")
+            .put("away", "Atletico Madrid").put("utcDate", "2026-11-28")
+            .put("status", "FINISHED").put("homeScore", 2).put("awayScore", 3)
+        val feed = JSONObject().put("competitions", JSONArray().put(
+            JSONObject().put("matches", JSONArray().put(current))
+        )).put("evaluationMatches", JSONArray().put(archived))
+        val bet = JSONObject().put("matchId", "m1").put("home", "Elche")
+            .put("away", "Atletico Madrid").put("date", "2026-11-28")
+        assertTrue(MatchIdentity.buildLookup(feed)(bet) === archived)
+    }
+
     @Test fun currentFixtureTakesPrecedenceOverArchivedSnapshot() {
         val current = JSONObject().put("id", "m1").put("home", "Elche")
             .put("away", "Atletico Madrid").put("utcDate", "2026-11-28")
