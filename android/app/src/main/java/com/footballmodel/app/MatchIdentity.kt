@@ -119,6 +119,7 @@ internal object MatchIdentity {
                 // A stale scheduled/current-feed row must not hide a confirmed
                 // final result retained in the evaluation archive. Conversely,
                 // current LIVE or current terminal data remains authoritative.
+                FeedMerger.isLiveStatus(BetSettlement.matchStatus(current)) -> current
                 BetSettlement.isFinalMatch(current) -> current
                 BetSettlement.isFinalMatch(archived) -> archived
                 else -> current
