@@ -90119,12 +90119,12 @@
         {
           "id": "m_1HNA3N",
           "utcDate": "2026-11-29T11:30:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Udinese",
           "away": "Fiorentina",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 1,
+          "awayScore": 0,
+          "elapsed": 8,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -90238,7 +90238,10 @@
             "freshnessStatus": "fresh",
             "prematchActive": true,
             "bookmakerUpdateAgeSeconds": 408.821
-          }
+          },
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-11-29T11:39:22.073545+00:00"
         },
         {
           "id": "m_2PpCtR",
@@ -170241,7 +170244,7 @@
         "away": "Fiorentina",
         "utcDate": "2026-11-29",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.5300449593480239,
           "x2": 0.7096906096952871,
@@ -170264,8 +170267,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 0,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 8,
+        "resultUpdatedAt": "2026-11-29T11:39:22.073545+00:00"
       },
       "m_2PpCtR": {
         "id": "m_2PpCtR",
