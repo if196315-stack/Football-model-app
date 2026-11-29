@@ -3177,7 +3177,7 @@ class MainActivity : Activity() {
                 checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED
             val notificationManager = getSystemService(NOTIFICATION_SERVICE) as android.app.NotificationManager
             val channel = if (android.os.Build.VERSION.SDK_INT >= 26) notificationManager.getNotificationChannel("iq_top_new_signal") else null
-            val channelEnabled = channel == null || channel.importance != android.app.NotificationManager.IMPORTANCE_NONE
+            val channelEnabled = android.os.Build.VERSION.SDK_INT < 26 || channel == null || channel.importance != android.app.NotificationManager.IMPORTANCE_NONE
             workerStatusText.text = buildString {
                 append("Последний запуск: ").append(time).append("\n")
                 append("Результат: ").append(status)
