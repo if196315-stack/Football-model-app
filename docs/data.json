@@ -28334,12 +28334,12 @@
         {
           "id": "m_000aNg",
           "utcDate": "2026-11-29T16:30:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Arsenal",
           "away": "Manchester City",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 1,
+          "awayScore": 1,
+          "elapsed": 48,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -28453,7 +28453,10 @@
             "freshnessStatus": "fresh",
             "prematchActive": true,
             "bookmakerUpdateAgeSeconds": 282.022
-          }
+          },
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
         },
         {
           "id": "m_2auuWk",
@@ -90183,12 +90186,12 @@
         {
           "id": "m_2FQrRd",
           "utcDate": "2026-11-29T17:00:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Roma",
           "away": "Monza",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 1,
+          "awayScore": 0,
+          "elapsed": 18,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -90285,7 +90288,10 @@
             "freshnessStatus": "fresh",
             "prematchActive": true,
             "bookmakerUpdateAgeSeconds": 282.022
-          }
+          },
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
         },
         {
           "id": "m_45OSSt",
@@ -115531,12 +115537,12 @@
         {
           "id": "m_0MD4hY",
           "utcDate": "2026-11-29T16:30:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Hoffenheim",
           "away": "Augsburg",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 0,
+          "awayScore": 3,
+          "elapsed": 48,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -115645,7 +115651,10 @@
             "freshnessStatus": "fresh",
             "prematchActive": true,
             "bookmakerUpdateAgeSeconds": 282.022
-          }
+          },
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
         },
         {
           "id": "m_2EPZPi",
@@ -141820,9 +141829,9 @@
           "status": "IN_PLAY",
           "home": "Toulouse",
           "away": "Rennes",
-          "homeScore": 1,
+          "homeScore": 2,
           "awayScore": 0,
-          "elapsed": 8,
+          "elapsed": 45,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -141939,7 +141948,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-29T16:24:20.266125+00:00"
+          "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
         },
         {
           "id": "m_1UrggI",
@@ -143739,7 +143748,7 @@
         "away": "Manchester City FC",
         "utcDate": "2026-11-29T16:30:00Z",
         "predictionCapturedAt": "2026-11-08T09:05:30.365672+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1": 0.5312978622690634,
           "x": 0.22615096374722354,
@@ -143771,8 +143780,12 @@
             "baselineMatches": 4556
           }
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 1,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 48,
+        "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
       },
       "560663": {
         "id": 560663,
@@ -153843,7 +153856,7 @@
         "away": "AC Monza",
         "utcDate": "2026-11-29T17:00:00Z",
         "predictionCapturedAt": "2026-11-08T09:05:30.365672+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1": 0.6933428918817287,
           "x": 0.19795411745730043,
@@ -153868,8 +153881,12 @@
           "expectedAwayGoals": 0.6326602447322126,
           "strongestSignal": null
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 0,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 18,
+        "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
       },
       "558505": {
         "id": 558505,
@@ -158701,7 +158718,7 @@
         "away": "Manchester City",
         "utcDate": "2026-11-29",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.7397067112508584,
           "x2": 0.5091827592270073,
@@ -158724,8 +158741,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 1,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 48,
+        "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
       },
       "m_109S60": {
         "id": "m_109S60",
@@ -170881,7 +170902,7 @@
         "away": "Monza",
         "utcDate": "2026-11-29",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.8593763269019284,
           "x2": 0.287730656776192,
@@ -170904,8 +170925,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 0,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 18,
+        "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
       },
       "m_0fP1BP": {
         "id": "m_0fP1BP",
@@ -177982,7 +178007,7 @@
         "away": "RB Leipzig",
         "utcDate": "2026-11-29",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "IN_PLAY",
+        "status": "FINISHED",
         "prediction": {
           "1x": 0.5757948834790635,
           "x2": 0.6494021630915132,
@@ -178007,10 +178032,10 @@
         },
         "homeScore": 2,
         "awayScore": 2,
-        "scoreStatusFinal": false,
+        "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
-        "elapsed": 93,
-        "resultUpdatedAt": "2026-11-29T16:24:20.266125+00:00"
+        "elapsed": 90,
+        "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
       },
       "m_0MD4hY": {
         "id": "m_0MD4hY",
@@ -178019,7 +178044,7 @@
         "away": "Augsburg",
         "utcDate": "2026-11-29",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.7716424619457193,
           "x2": 0.3885048426582971,
@@ -178042,8 +178067,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 0,
+        "awayScore": 3,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 48,
+        "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
       },
       "m_2EPZPi": {
         "id": "m_2EPZPi",
@@ -183313,12 +183342,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": 1,
+        "homeScore": 2,
         "awayScore": 0,
         "scoreStatusFinal": false,
         "resultProvider": "API-Sport",
-        "elapsed": 8,
-        "resultUpdatedAt": "2026-11-29T16:24:20.266125+00:00"
+        "elapsed": 45,
+        "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
       },
       "m_1UrggI": {
         "id": "m_1UrggI",
@@ -192486,7 +192515,7 @@
         "away": "Barcelona",
         "utcDate": "2026-11-29",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "IN_PLAY",
+        "status": "FINISHED",
         "prediction": {
           "1x": 0.40181250291158555,
           "x2": 0.8182749001750974,
@@ -192510,11 +192539,11 @@
           "historyMaxDate": "2026-11-22"
         },
         "homeScore": 1,
-        "awayScore": 2,
-        "scoreStatusFinal": false,
+        "awayScore": 5,
+        "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
-        "elapsed": 46,
-        "resultUpdatedAt": "2026-11-29T16:24:20.266125+00:00"
+        "elapsed": 90,
+        "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
       },
       "m_3vr3oj": {
         "id": "m_3vr3oj",
@@ -203299,6 +203328,43 @@
       "resultUpdatedAt": "2026-11-29T16:10:07.493925+00:00"
     },
     {
+      "id": "m_4WDuqr",
+      "league": "Германия · Бундеслига",
+      "home": "Freiburg",
+      "away": "RB Leipzig",
+      "utcDate": "2026-11-29",
+      "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
+      "status": "FINISHED",
+      "prediction": {
+        "1x": 0.5757948834790635,
+        "x2": 0.6494021630915132,
+        "over15": 0.8690687758651284,
+        "over25": 0.6878863364188982,
+        "over35": 0.47362565823778546,
+        "homeOver05": 0.8153687603289044,
+        "homeOver15": 0.5034537147746598,
+        "homeOver25": 0.2399798957816721,
+        "homeOver35": 0.09160946760648431,
+        "awayOver05": 0.8440642626287913,
+        "awayOver15": 0.5542871203389347,
+        "awayOver25": 0.28503905184203393,
+        "awayOver35": 0.11825680942302506,
+        "bttsYes": 0.6882236314575684,
+        "bttsNo": 0.3117763685424316,
+        "expectedHomeGoals": 1.689395,
+        "expectedAwayGoals": 1.858311,
+        "strongestSignal": null,
+        "modelVersion": "xg-poisson-v2-x2-calibrated",
+        "historyMaxDate": "2026-11-22"
+      },
+      "homeScore": 2,
+      "awayScore": 2,
+      "scoreStatusFinal": true,
+      "resultProvider": "API-Sport",
+      "elapsed": 90,
+      "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
+    },
+    {
       "id": "m_3rtQqb",
       "league": "Франция · Лига 1",
       "home": "Troyes",
@@ -204593,6 +204659,43 @@
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90
+    },
+    {
+      "id": "m_4fVjJA",
+      "league": "Испания · Ла Лига",
+      "home": "Deportivo A Coruña",
+      "away": "Barcelona",
+      "utcDate": "2026-11-29",
+      "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
+      "status": "FINISHED",
+      "prediction": {
+        "1x": 0.40181250291158555,
+        "x2": 0.8182749001750974,
+        "over15": 0.8381646314102157,
+        "over25": 0.6352526484674226,
+        "over35": 0.4138322435370962,
+        "homeOver05": 0.6821142036680978,
+        "homeOver15": 0.31779702510477287,
+        "homeOver25": 0.10903178908623366,
+        "homeOver35": 0.029279078473383516,
+        "awayOver05": 0.8808746563338188,
+        "awayOver15": 0.6274260729589924,
+        "awayOver25": 0.3578101271082419,
+        "awayOver35": 0.16660038273841002,
+        "bttsYes": 0.6008571147365521,
+        "bttsNo": 0.3991428852634479,
+        "expectedHomeGoals": 1.146063,
+        "expectedAwayGoals": 2.127579,
+        "strongestSignal": null,
+        "modelVersion": "xg-poisson-v2-x2-calibrated",
+        "historyMaxDate": "2026-11-22"
+      },
+      "homeScore": 1,
+      "awayScore": 5,
+      "scoreStatusFinal": true,
+      "resultProvider": "API-Sport",
+      "elapsed": 90,
+      "resultUpdatedAt": "2026-11-29T17:19:02.248703+00:00"
     },
     {
       "id": "m_01qIw5",
