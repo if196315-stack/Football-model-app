@@ -176,5 +176,50 @@ class FastResultSyncTests(unittest.TestCase):
         self.assertEqual(result["changed"], 0)
 
 
+    def test_sync_updates_archived_prediction_after_fixture_leaves_competitions(self):
+        target = {
+            "id": "m_0Ug8cm", "home": "Elche", "away": "Atlético Madrid",
+            "utcDate": "2026-11-28", "status": "SCHEDULED",
+            "prediction": {"homeOver05": 0.74, "bttsYes": 0.60},
+            "homeScore": None, "awayScore": None,
+        }
+        payload = {
+            "competitions": [{"code": "PD", "matches": []}],
+            "predictionArchive": {"version": 1, "matches": {"m_0Ug8cm": target}},
+            "evaluationMatches": [],
+        }
+        finished = source(home=2, away=3)
+        finished["startTimestamp"] = int(datetime(2026, 11, 28, 17, 30, tzinfo=timezone.utc).timestamp() * 1000)
+        finished["homeTeam"] = {"name": "Elche"}
+        finished["awayTeam"] = {"name": "Atlético Madrid"}
+        result = sync_feed(payload, [finished], "2026-11-28T20:30:00+00:00")
+
+        self.assertEqual(target["status"], "FINISHED")
+        self.assertIs(target["scoreStatusFinal"], True)
+        self.assertEqual((target["homeScore"], target["awayScore"]), (2, 3))
+        self.assertEqual(len(payload["evaluationMatches"]), 1)
+        self.assertEqual(payload["evaluationMatches"][0]["id"], "m_0Ug8cm")
+        self.assertGreaterEqual(result["changed"], 2)
+
+    def test_archived_fixture_without_prediction_is_not_added_to_evaluation(self):
+        target = {
+            "id": "no-prediction", "home": "Elche", "away": "Atlético Madrid",
+            "utcDate": "2026-11-28", "status": "SCHEDULED",
+            "homeScore": None, "awayScore": None,
+        }
+        payload = {
+            "competitions": [],
+            "predictionArchive": {"matches": {"no-prediction": target}},
+            "evaluationMatches": [],
+        }
+        finished = source(home=2, away=3)
+        finished["startTimestamp"] = int(datetime(2026, 11, 28, 17, 30, tzinfo=timezone.utc).timestamp() * 1000)
+        finished["homeTeam"] = {"name": "Elche"}
+        finished["awayTeam"] = {"name": "Atlético Madrid"}
+        sync_feed(payload, [finished], "now")
+        self.assertEqual(target["status"], "FINISHED")
+        self.assertEqual(payload["evaluationMatches"], [])
+
+
 if __name__ == "__main__":
     unittest.main()
