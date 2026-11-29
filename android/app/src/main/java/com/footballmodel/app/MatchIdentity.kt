@@ -111,9 +111,18 @@ internal object MatchIdentity {
         }
 
         return { bet ->
-            val current = candidates(bet, currentById, currentByTeams)
-            if (current != null) uniqueMatch(current)
-            else uniqueMatch(candidates(bet, archiveById, archiveByTeams))
+            val current = candidates(bet, currentById, currentByTeams)?.let(::uniqueMatch)
+            val archived = candidates(bet, archiveById, archiveByTeams)?.let(::uniqueMatch)
+            when {
+                current == null -> archived
+                archived == null -> current
+                // A stale scheduled/current-feed row must not hide a confirmed
+                // final result retained in the evaluation archive. Conversely,
+                // current LIVE or current terminal data remains authoritative.
+                BetSettlement.isFinalMatch(current) -> current
+                BetSettlement.isFinalMatch(archived) -> archived
+                else -> current
+            }
         }
     }
 
