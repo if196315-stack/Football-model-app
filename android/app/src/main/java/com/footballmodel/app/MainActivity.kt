@@ -1223,6 +1223,7 @@ class MainActivity : Activity() {
                     if (changed) {
                         val hadPreviousData = data != null
                         data = json
+                        headerFinancialsDirty = true
                         lastPayload = payload
                         tabViewCache.clear()
                         renderedKey = null
@@ -3867,15 +3868,63 @@ class MainActivity : Activity() {
         return (if (report.turnover > 0.0) report.roi else null) to report.settled
     }
 
+    // All ROI combines the complete settled MelBet market archive with every
+    // additional settled private bet (including TOP/manual bets and coupons).
+    // Both sources use one flat unit per settled selection; overlapping
+    // match/market selections are counted once to avoid double-counting TOP.
+    private fun allRoiPercent(): Pair<Double?, Int> {
+        val marketRoi = data?.optJSONObject("marketRoi")
+        val archivedRows = marketRoi?.optJSONArray("records") ?: JSONArray()
+        val archivedSelections = linkedSetOf<String>()
+        var profitUnits = 0.0
+        var turnoverUnits = 0.0
+        var settledCount = 0
+
+        for (i in 0 until archivedRows.length()) {
+            val row = archivedRows.optJSONObject(i) ?: continue
+            if (!row.optString("bookmaker").equals("MELBET", true) ||
+                !row.optString("status").equals("SETTLED", true)) continue
+            val profit = row.optDouble("profit_units", Double.NaN)
+            if (!profit.isFinite()) continue
+            val fixtureId = row.optString("fixture_id").trim()
+            val marketKey = row.optString("market_key").trim()
+            if (fixtureId.isNotBlank() && marketKey.isNotBlank()) {
+                val key = StatsPredictionScope.key(fixtureId, marketKey)
+                if (!archivedSelections.add(key)) continue
+            }
+            profitUnits += profit
+            turnoverUnits += 1.0
+            settledCount++
+        }
+
+        for (i in 0 until bets.length()) {
+            val bet = bets.optJSONObject(i) ?: continue
+            val status = bet.optString("status").uppercase(Locale.ROOT)
+            if (status !in setOf("WON", "LOST", "PUSH")) continue
+            val matchId = bet.optString("matchId").trim()
+            val marketKey = bet.optString("marketKey").trim()
+            if (matchId.isNotBlank() && marketKey.isNotBlank() && marketKey != "COUPON" &&
+                StatsPredictionScope.key(matchId, marketKey) in archivedSelections) continue
+
+            val odds = bet.optDouble("odds", Double.NaN)
+            val unitProfit = when (status) {
+                "WON" -> if (odds.isFinite() && odds > 1.0) odds - 1.0 else continue
+                "LOST" -> -1.0
+                else -> 0.0
+            }
+            profitUnits += unitProfit
+            turnoverUnits += 1.0
+            settledCount++
+        }
+        return (if (turnoverUnits > 0.0) profitUnits / turnoverUnits * 100.0 else null) to settledCount
+    }
+
     private fun refreshHeaderFinancials() {
         if (!::headerBalanceView.isInitialized || !::headerAiRoiView.isInitialized || !::headerAllRoiView.isInitialized) return
         if (headerFinancialsDirty) {
             cachedHeaderBankroll = currentBankroll()
             cachedHeaderAiRoi = aiPaperRoiPercent()
-            val allSummary = data?.optJSONObject("marketRoi")?.optJSONObject("summary")
-            val allCount = allSummary?.optInt("settled", 0) ?: 0
-            val allRoi = allSummary?.optDouble("roi", Double.NaN) ?: Double.NaN
-            cachedHeaderAllRoi = (if (allCount > 0 && allRoi.isFinite()) allRoi else null) to allCount
+            cachedHeaderAllRoi = allRoiPercent()
             headerFinancialsDirty = false
         }
         UiMotion.animateTextChange(headerBalanceView,
