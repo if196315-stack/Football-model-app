@@ -233,9 +233,10 @@ class AutoPaperWorker(context: Context, params: WorkerParameters) : Worker(conte
             val candidate = signals.optJSONObject(index) ?: continue
             candidates.add(candidate)
         }
+        // Keep this market set identical to MainActivity.eligibleTopSignals().
+        // In particular, over 1.5 is not a TOP market; only over 2.5 is supported.
         val rawMarkets = listOf(
-            "1x" to "1X", "x2" to "X2", "bttsYes" to "ОЗ ДА",
-            "over15" to "ТБ 1.5", "over25" to "ТБ 2.5",
+            "1x" to "1X", "x2" to "X2", "bttsYes" to "ОЗ ДА", "over25" to "ТБ 2.5",
             "homeOver05" to ("ИТБ 0.5 · " + match.optString("home")),
             "homeOver15" to ("ИТБ 1.5 · " + match.optString("home")),
             "awayOver05" to ("ИТБ 0.5 · " + match.optString("away")),
@@ -248,11 +249,8 @@ class AutoPaperWorker(context: Context, params: WorkerParameters) : Worker(conte
                 candidates.add(JSONObject().put("side", side).put("modelProbability", probability))
             }
         }
-        // Match the foreground selector: legacy paper signals are a fallback
-        // only when the model feed supplied no market candidates at all.
-        if (candidates.isEmpty() && (code == "UCL" || code == "UEL" || code == "UECL")) {
-            uefaSignal(match)?.let { candidates.add(it) }
-        }
+        // Deliberately do not inject legacy paperSignals here: the visible TOP
+        // selector uses eligibleTopSignals() and does not display that fallback.
         return candidates.distinctBy { it.optString("side").trim().lowercase(Locale.ROOT) }
             .filter { candidate ->
                 val side = candidate.optString("side")
@@ -263,11 +261,30 @@ class AutoPaperWorker(context: Context, params: WorkerParameters) : Worker(conte
                         candidate.optDouble("formAdjustmentPp", 0.0)
                     else Double.NaN
                 if (edge.isFinite()) candidate.put("edgePp", edge)
-                marketKey(side, match)?.let(ActiveMarketRules::contains) == true &&
+                isTopDisplayableSide(side, match) &&
+                    marketKey(side, match)?.let(ActiveMarketRules::contains) == true &&
                     probability.isFinite() && probability in 0.0..1.0 &&
                     price != null && edge.isFinite() && edge >= 5.0 &&
                     probability >= 0.60 && probability * price - 1.0 >= 0.05
             }
+    }
+
+    private fun isTopDisplayableSide(side: String, match: JSONObject): Boolean {
+        val normalized = side.trim().replace(Regex("\\s+"), " ")
+        if (normalized.isBlank() || normalized.contains("ИТМ", ignoreCase = true) ||
+            normalized.startsWith("ТМ ", ignoreCase = true) ||
+            normalized.contains("UNDER", ignoreCase = true) ||
+            normalized.equals("Не X2", ignoreCase = true)) return false
+        if (normalized.equals("1X", true) || normalized.equals("X2", true) ||
+            normalized.equals("ОЗ ДА", true) || normalized.equals("ТБ 2.5", true)) return true
+        if (!normalized.startsWith("ИТБ ", ignoreCase = true)) return false
+        val point = Regex("ИТБ\\s+([0-9]+(?:\\.[0-9]+)?)", RegexOption.IGNORE_CASE)
+            .find(normalized)?.groupValues?.get(1)?.toDoubleOrNull() ?: return false
+        val team = normalized.substringAfter("·", "").trim().replace(Regex("\\s+"), " ")
+        val home = match.optString("home").trim().replace(Regex("\\s+"), " ")
+        val away = match.optString("away").trim().replace(Regex("\\s+"), " ")
+        return point in listOf(0.5, 1.5) &&
+            (team.equals(home, true) || team.equals(away, true))
     }
 
     private fun process(feed: JSONObject, bets: JSONArray): Boolean {
