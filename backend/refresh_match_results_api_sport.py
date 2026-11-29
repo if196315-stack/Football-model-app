@@ -215,27 +215,60 @@ def sync_feed(payload: dict, provider_matches: list[dict],
     updated_at = updated_at or datetime.now(timezone.utc).isoformat()
     matched = changed = 0
     samples = []
+    targets = []
     for competition in payload.get("competitions", []):
         for target in competition.get("matches", []):
-            source = result_fixture(target, provider_matches)
-            if source is None:
-                continue
-            status = provider_status(source)
-            if status not in FINISHED | LIVE:
-                continue
-            matched += 1
-            if apply_provider_match(target, source, updated_at):
-                changed += 1
-                if len(samples) < 20:
-                    samples.append({
-                        "competition": competition.get("code"),
-                        "home": target.get("home"),
-                        "away": target.get("away"),
-                        "status": target.get("status"),
-                        "score": [target.get("homeScore"), target.get("awayScore")],
-                        "scoreStatusFinal": target.get("scoreStatusFinal"),
-                    })
-    return {"matched": matched, "changed": changed, "samples": samples}
+            targets.append((competition.get("code"), target))
+
+    # A fixture can disappear from the live competition list after kickoff or
+    # after the provider's rolling schedule window. Its frozen prediction remains
+    # in predictionArchive and is the authoritative identity for pending bets.
+    archive = payload.get("predictionArchive")
+    archive_matches = archive.get("matches") if isinstance(archive, dict) else None
+    if isinstance(archive_matches, dict):
+        known = {id(target) for _, target in targets}
+        for target in archive_matches.values():
+            if isinstance(target, dict) and id(target) not in known:
+                targets.append((target.get("leagueCode") or target.get("league"), target))
+
+    for competition_code, target in targets:
+        source = result_fixture(target, provider_matches)
+        if source is None:
+            continue
+        status = provider_status(source)
+        if status not in FINISHED | LIVE:
+            continue
+        matched += 1
+        if apply_provider_match(target, source, updated_at):
+            changed += 1
+            if len(samples) < 20:
+                samples.append({
+                    "competition": competition_code,
+                    "home": target.get("home"),
+                    "away": target.get("away"),
+                    "status": target.get("status"),
+                    "score": [target.get("homeScore"), target.get("awayScore")],
+                    "scoreStatusFinal": target.get("scoreStatusFinal"),
+                })
+
+    # Rebuild the app's completed-match archive from all frozen predictions.
+    # This makes final results available to Android settlement even when the
+    # fixture has been dropped from competitions[].matches.
+    if isinstance(archive_matches, dict):
+        evaluation = []
+        for target in archive_matches.values():
+            if (isinstance(target, dict) and target.get("status") == "FINISHED"
+                    and target.get("homeScore") is not None
+                    and target.get("awayScore") is not None
+                    and isinstance(target.get("prediction"), dict)):
+                evaluation.append(target)
+        if payload.get("evaluationMatches") != evaluation:
+            payload["evaluationMatches"] = evaluation
+            changed += 1
+
+    return {"matched": matched, "changed": changed, "samples": samples,
+            "archiveTargets": len(archive_matches) if isinstance(archive_matches, dict) else 0,
+            "evaluationMatches": len(payload.get("evaluationMatches", []))}
 
 
 def main() -> int:
