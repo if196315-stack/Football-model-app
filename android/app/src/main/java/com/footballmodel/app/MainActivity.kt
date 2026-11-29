@@ -3012,7 +3012,16 @@ class MainActivity : Activity() {
             renderBetSection("ОТКРЫТЫЕ СТАВКИ", sortedOpenBets,
                 "Ставок, ожидающих расчёта, пока нет.")
         } else {
-            renderBetSection("ЗАВЕРШЁННЫЕ", completedBets,
+            // Completed history: newest match kickoff first. Resolve each timestamp once;
+            // undated records stay at the bottom, with creation time and id as tie-breakers.
+            val sortedCompletedBets = completedBets.map { it to betKickoffTimestamp(it) }
+                .sortedWith(
+                    compareByDescending<Pair<JSONObject, Long?>> { it.second ?: Long.MIN_VALUE }
+                        .thenByDescending { it.first.optLong("createdAt", 0L) }
+                        .thenByDescending { it.first.optString("id") }
+                )
+                .map { it.first }
+            renderBetSection("ЗАВЕРШЁННЫЕ", sortedCompletedBets,
                 "Завершённых ставок пока нет.")
         }
     }
