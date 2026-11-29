@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T19:22:37.749869+00:00",
+  "updatedAt": "2026-11-29T01:43:45.663207+00:00",
   "source": "PitchAPI (fixtures, results and shot-level xG); API-Sport (bookmaker odds)",
   "modelVersion": "xg-poisson-v2-x2-calibrated",
   "probabilityCalibration": {
@@ -17,20 +17,20 @@
     "shrinkage": 3.0
   },
   "xgProvider": "PitchAPI",
-  "resultHistoryMatches": 8711,
+  "resultHistoryMatches": 8720,
   "resultHistoryByCompetition": {
-    "PL": 2013,
-    "PD": 1652,
-    "SA": 1643,
-    "BL1": 1624,
-    "FL1": 1779
+    "PL": 2014,
+    "PD": 1654,
+    "SA": 1644,
+    "BL1": 1625,
+    "FL1": 1783
   },
   "xgHistoryMatches": 8678,
   "xgHistoryPairedMatches": 8678,
-  "xgHistoryPending": 33,
-  "xgUpdatedAt": "2026-11-28T19:22:30.292498+00:00",
+  "xgHistoryPending": 42,
+  "xgUpdatedAt": "2026-11-29T01:43:37.178003+00:00",
   "status": "ready",
-  "notice": "Прогнозы доступны для 1188 предстоящих матчей; в истории результатов 8711 матчей; парный xG есть у 8678, ожидают xG: 33.",
+  "notice": "Прогнозы доступны для 1179 предстоящих матчей; в истории результатов 8720 матчей; парный xG есть у 8678, ожидают xG: 42.",
   "dataWarning": "Прогнозы строятся только на завершённых матчах с парным xG PitchAPI. Отсутствующий xG не заменяется нулём.",
   "competitions": [
     {
@@ -28186,14 +28186,11 @@
           "away": "Chelsea",
           "homeScore": 3,
           "awayScore": 2,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_35NS0w",
@@ -28203,14 +28200,11 @@
           "away": "Coventry City",
           "homeScore": 3,
           "awayScore": 0,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_4AXxqK",
@@ -28220,14 +28214,25 @@
           "away": "Brentford",
           "homeScore": 0,
           "awayScore": 4,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+        },
+        {
+          "id": "m_2a6aiA",
+          "utcDate": "2026-11-28",
+          "status": "FINISHED",
+          "home": "Ipswich Town",
+          "away": "Aston Villa",
+          "homeScore": 2,
+          "awayScore": 2,
+          "elapsed": null,
+          "elapsedExtra": null,
+          "period": null,
+          "prediction": null,
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_30gNoT",
@@ -28267,8 +28272,8 @@
             "bookmaker": "MELBET",
             "best": {
               "doubleChance": {
-                "1x": 2.09,
-                "x2": 1.2
+                "1x": 2.11,
+                "x2": 1.22
               },
               "totals": [
                 {
@@ -28279,7 +28284,7 @@
                 {
                   "point": 2.5,
                   "side": "over",
-                  "price": 1.58
+                  "price": 1.56
                 }
               ],
               "teamTotals": [
@@ -28299,35 +28304,35 @@
                   "team": "away",
                   "point": 1.5,
                   "side": "over",
-                  "price": 1.61
+                  "price": 1.6
                 },
                 {
                   "team": "home",
                   "point": 0.5,
                   "side": "over",
-                  "price": 1.36
+                  "price": 1.35
                 },
                 {
                   "team": "home",
                   "point": 1.0,
                   "side": "over",
-                  "price": 1.85
+                  "price": 1.79
                 },
                 {
                   "team": "home",
                   "point": 1.5,
                   "side": "over",
-                  "price": 2.91
+                  "price": 2.81
                 }
               ],
               "btts": {
-                "yes": 1.57
+                "yes": 1.55
               },
               "spreads": [
                 {
                   "team": "home",
                   "point": 0.0,
-                  "price": 3.33
+                  "price": 3.21
                 },
                 {
                   "team": "home",
@@ -28337,20 +28342,20 @@
                 {
                   "team": "away",
                   "point": 0.0,
-                  "price": 1.33
+                  "price": 1.35
                 },
                 {
                   "team": "away",
                   "point": 1.0,
-                  "price": 1.05
+                  "price": 1.06
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -28470,11 +28475,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -28594,11 +28599,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -28639,8 +28644,8 @@
             "bookmaker": "MELBET",
             "best": {
               "doubleChance": {
-                "1x": 1.54,
-                "x2": 1.43
+                "1x": 1.58,
+                "x2": 1.41
               },
               "totals": [
                 {
@@ -28659,37 +28664,37 @@
                   "team": "away",
                   "point": 0.5,
                   "side": "over",
-                  "price": 1.23
+                  "price": 1.22
                 },
                 {
                   "team": "away",
                   "point": 1.0,
                   "side": "over",
-                  "price": 1.46
+                  "price": 1.44
                 },
                 {
                   "team": "away",
                   "point": 1.5,
                   "side": "over",
-                  "price": 2.19
+                  "price": 2.14
                 },
                 {
                   "team": "home",
                   "point": 0.5,
                   "side": "over",
-                  "price": 1.27
+                  "price": 1.29
                 },
                 {
                   "team": "home",
                   "point": 1.0,
                   "side": "over",
-                  "price": 1.57
+                  "price": 1.61
                 },
                 {
                   "team": "home",
                   "point": 1.5,
                   "side": "over",
-                  "price": 2.43
+                  "price": 2.48
                 }
               ],
               "btts": {
@@ -28699,30 +28704,30 @@
                 {
                   "team": "home",
                   "point": 0.0,
-                  "price": 2.03
+                  "price": 2.11
                 },
                 {
                   "team": "home",
                   "point": 1.0,
-                  "price": 1.24
+                  "price": 1.26
                 },
                 {
                   "team": "away",
                   "point": 0.0,
-                  "price": 1.79
+                  "price": 1.73
                 },
                 {
                   "team": "away",
                   "point": 1.0,
-                  "price": 1.17
+                  "price": 1.15
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -28842,11 +28847,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -28966,11 +28971,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -29090,11 +29095,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.964000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 297.574
           }
         },
         {
@@ -29208,11 +29213,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.259000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.964000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.165
+            "bookmakerUpdateAgeSeconds": 297.574
           }
         },
         {
@@ -29332,11 +29337,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.964000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 297.574
           }
         },
         {
@@ -29450,11 +29455,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.964000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 297.574
           }
         },
         {
@@ -29557,11 +29562,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.964000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 297.574
           }
         },
         {
@@ -29681,11 +29686,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.964000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 297.574
           }
         },
         {
@@ -29805,11 +29810,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.964000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 297.574
           }
         },
         {
@@ -29929,11 +29934,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.964000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 297.574
           }
         },
         {
@@ -30053,11 +30058,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.964000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 297.574
           }
         },
         {
@@ -30177,11 +30182,135 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.964000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 297.574
+          }
+        },
+        {
+          "id": "m_2nz4Kg",
+          "utcDate": "2026-12-05T12:30:00Z",
+          "status": "SCHEDULED",
+          "home": "Chelsea",
+          "away": "Liverpool",
+          "homeScore": null,
+          "awayScore": null,
+          "elapsed": null,
+          "elapsedExtra": null,
+          "period": null,
+          "prediction": {
+            "1x": 0.6145164099865306,
+            "x2": 0.6339977093159852,
+            "over15": 0.7940788744660436,
+            "over25": 0.5667266595044648,
+            "over35": 0.34276011401257084,
+            "homeOver05": 0.7676658508581793,
+            "homeOver15": 0.42855588814454176,
+            "homeOver25": 0.18107705811372823,
+            "homeOver35": 0.06067211960289387,
+            "awayOver05": 0.77591865426424,
+            "awayOver15": 0.4407498457862612,
+            "awayOver25": 0.1900861196119754,
+            "awayOver35": 0.06510968578667906,
+            "bttsYes": 0.5956462539224913,
+            "bttsNo": 0.40435374607750874,
+            "expectedHomeGoals": 1.459579,
+            "expectedAwayGoals": 1.495746,
+            "strongestSignal": null,
+            "modelVersion": "xg-poisson-v2-x2-calibrated",
+            "historyMaxDate": "2026-11-22"
+          },
+          "predictionWarning": null,
+          "odds": {
+            "bookmaker": "MELBET",
+            "best": {
+              "doubleChance": {
+                "1x": 1.74,
+                "x2": 1.34
+              },
+              "totals": [
+                {
+                  "point": 1.5,
+                  "side": "over",
+                  "price": 1.14
+                },
+                {
+                  "point": 2.5,
+                  "side": "over",
+                  "price": 1.47
+                }
+              ],
+              "teamTotals": [
+                {
+                  "team": "away",
+                  "point": 0.5,
+                  "side": "over",
+                  "price": 1.13
+                },
+                {
+                  "team": "away",
+                  "point": 1.0,
+                  "side": "over",
+                  "price": 1.19
+                },
+                {
+                  "team": "away",
+                  "point": 1.5,
+                  "side": "over",
+                  "price": 1.68
+                },
+                {
+                  "team": "home",
+                  "point": 0.5,
+                  "side": "over",
+                  "price": 1.26
+                },
+                {
+                  "team": "home",
+                  "point": 1.0,
+                  "side": "over",
+                  "price": 1.39
+                },
+                {
+                  "team": "home",
+                  "point": 1.5,
+                  "side": "over",
+                  "price": 2.12
+                }
+              ],
+              "btts": {
+                "yes": 1.44
+              },
+              "spreads": [
+                {
+                  "team": "home",
+                  "point": 0.0,
+                  "price": 2.42
+                },
+                {
+                  "team": "home",
+                  "point": 1.0,
+                  "price": 1.42
+                },
+                {
+                  "team": "away",
+                  "point": 0.0,
+                  "price": 1.56
+                },
+                {
+                  "team": "away",
+                  "point": 1.0,
+                  "price": 1.16
+                }
+              ]
+            },
+            "updatedAt": "2026-11-29T01:45:09.005000+00:00",
+            "source": "API-Sport / MelBet",
+            "freshnessStatus": "fresh",
+            "prematchActive": true,
+            "bookmakerUpdateAgeSeconds": 285.533
           }
         },
         {
@@ -30223,7 +30352,7 @@
             "best": {
               "doubleChance": {
                 "1x": 1.08,
-                "x2": 2.94
+                "x2": 2.9
               },
               "totals": [
                 {
@@ -30242,7 +30371,7 @@
                   "team": "away",
                   "point": 0.5,
                   "side": "over",
-                  "price": 1.69
+                  "price": 1.68
                 },
                 {
                   "team": "away",
@@ -30266,11 +30395,11 @@
                   "team": "home",
                   "point": 1.5,
                   "side": "over",
-                  "price": 1.47
+                  "price": 1.49
                 }
               ],
               "btts": {
-                "yes": 1.89
+                "yes": 1.88
               },
               "spreads": [
                 {
@@ -30286,15 +30415,15 @@
                 {
                   "team": "away",
                   "point": 1.0,
-                  "price": 2.3
+                  "price": 2.28
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:32.550000+00:00",
+            "updatedAt": "2026-11-29T01:45:08.391000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 309.874
+            "bookmakerUpdateAgeSeconds": 286.147
           }
         },
         {
@@ -30342,12 +30471,12 @@
                 {
                   "point": 1.5,
                   "side": "over",
-                  "price": 1.13
+                  "price": 1.14
                 },
                 {
                   "point": 2.5,
                   "side": "over",
-                  "price": 1.46
+                  "price": 1.47
                 }
               ],
               "teamTotals": [
@@ -30356,6 +30485,12 @@
                   "point": 0.5,
                   "side": "over",
                   "price": 1.35
+                },
+                {
+                  "team": "away",
+                  "point": 1.0,
+                  "side": "over",
+                  "price": 1.69
                 },
                 {
                   "team": "away",
@@ -30377,7 +30512,7 @@
                 }
               ],
               "btts": {
-                "yes": 1.5
+                "yes": 1.52
               },
               "spreads": [
                 {
@@ -30402,11 +30537,248 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:32.550000+00:00",
+            "updatedAt": "2026-11-29T01:45:08.391000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 309.874
+            "bookmakerUpdateAgeSeconds": 286.147
+          }
+        },
+        {
+          "id": "m_0e2RrY",
+          "utcDate": "2026-12-05T15:00:00Z",
+          "status": "SCHEDULED",
+          "home": "Leeds United",
+          "away": "Ipswich Town",
+          "homeScore": null,
+          "awayScore": null,
+          "elapsed": null,
+          "elapsedExtra": null,
+          "period": null,
+          "prediction": {
+            "1x": 0.8319632361231639,
+            "x2": 0.3534030120014614,
+            "over15": 0.7999972522983985,
+            "over25": 0.5755294280590405,
+            "over35": 0.35148883938555187,
+            "homeOver05": 0.8701180108235466,
+            "homeOver15": 0.6050121140116254,
+            "homeOver25": 0.33445444481481595,
+            "homeOver35": 0.15037340841512958,
+            "awayOver05": 0.6144795363650215,
+            "awayOver15": 0.24701646417320858,
+            "awayOver25": 0.07189072875635293,
+            "awayOver35": 0.016249721489305178,
+            "bttsYes": 0.5346697118737076,
+            "bttsNo": 0.4653302881262924,
+            "expectedHomeGoals": 2.041129,
+            "expectedAwayGoals": 0.953161,
+            "strongestSignal": null,
+            "modelVersion": "xg-poisson-v2-x2-calibrated",
+            "historyMaxDate": "2026-11-22"
+          },
+          "predictionWarning": null,
+          "odds": {
+            "bookmaker": "MELBET",
+            "best": {
+              "doubleChance": {
+                "1x": 1.11,
+                "x2": 2.57
+              },
+              "totals": [
+                {
+                  "point": 1.5,
+                  "side": "over",
+                  "price": 1.21
+                },
+                {
+                  "point": 2.5,
+                  "side": "over",
+                  "price": 1.67
+                }
+              ],
+              "teamTotals": [
+                {
+                  "team": "away",
+                  "point": 0.5,
+                  "side": "over",
+                  "price": 1.6
+                },
+                {
+                  "team": "away",
+                  "point": 1.0,
+                  "side": "over",
+                  "price": 2.52
+                },
+                {
+                  "team": "away",
+                  "point": 1.5,
+                  "side": "over",
+                  "price": 3.9
+                },
+                {
+                  "team": "home",
+                  "point": 0.5,
+                  "side": "over",
+                  "price": 1.09
+                },
+                {
+                  "team": "home",
+                  "point": 1.0,
+                  "side": "over",
+                  "price": 1.11
+                },
+                {
+                  "team": "home",
+                  "point": 1.5,
+                  "side": "over",
+                  "price": 1.52
+                }
+              ],
+              "btts": {
+                "yes": 1.82
+              },
+              "spreads": [
+                {
+                  "team": "home",
+                  "point": 0.0,
+                  "price": 1.18
+                },
+                {
+                  "team": "away",
+                  "point": 0.0,
+                  "price": 4.89
+                },
+                {
+                  "team": "away",
+                  "point": 1.0,
+                  "price": 2.05
+                }
+              ]
+            },
+            "updatedAt": "2026-11-29T01:45:09.005000+00:00",
+            "source": "API-Sport / MelBet",
+            "freshnessStatus": "fresh",
+            "prematchActive": true,
+            "bookmakerUpdateAgeSeconds": 285.533
+          }
+        },
+        {
+          "id": "m_0SwdA8",
+          "utcDate": "2026-12-05T15:00:00Z",
+          "status": "SCHEDULED",
+          "home": "Aston Villa",
+          "away": "Crystal Palace",
+          "homeScore": null,
+          "awayScore": null,
+          "elapsed": null,
+          "elapsedExtra": null,
+          "period": null,
+          "prediction": {
+            "1x": 0.7231628757131578,
+            "x2": 0.48789517617003203,
+            "over15": 0.8440693862201127,
+            "over25": 0.6449887785050827,
+            "over35": 0.4245347971440082,
+            "homeOver05": 0.8551481352602198,
+            "homeOver15": 0.5752880052713201,
+            "homeOver25": 0.30493700738080165,
+            "homeOver35": 0.13082702831543047,
+            "awayOver05": 0.750934040070759,
+            "awayOver15": 0.4047230112419844,
+            "awayOver25": 0.16409985158433546,
+            "awayOver35": 0.05260811168703773,
+            "bttsYes": 0.6421598440699329,
+            "bttsNo": 0.3578401559300671,
+            "expectedHomeGoals": 1.932044,
+            "expectedAwayGoals": 1.390038,
+            "strongestSignal": null,
+            "modelVersion": "xg-poisson-v2-x2-calibrated",
+            "historyMaxDate": "2026-11-22"
+          },
+          "predictionWarning": null,
+          "odds": {
+            "bookmaker": "MELBET",
+            "best": {
+              "doubleChance": {
+                "1x": 1.18,
+                "x2": 2.25
+              },
+              "totals": [
+                {
+                  "point": 1.5,
+                  "side": "over",
+                  "price": 1.14
+                },
+                {
+                  "point": 2.5,
+                  "side": "over",
+                  "price": 1.48
+                }
+              ],
+              "teamTotals": [
+                {
+                  "team": "away",
+                  "point": 0.5,
+                  "side": "over",
+                  "price": 1.33
+                },
+                {
+                  "team": "away",
+                  "point": 1.0,
+                  "side": "over",
+                  "price": 1.72
+                },
+                {
+                  "team": "away",
+                  "point": 1.5,
+                  "side": "over",
+                  "price": 2.58
+                },
+                {
+                  "team": "home",
+                  "point": 1.0,
+                  "side": "over",
+                  "price": 1.1
+                },
+                {
+                  "team": "home",
+                  "point": 1.5,
+                  "side": "over",
+                  "price": 1.47
+                }
+              ],
+              "btts": {
+                "yes": 1.56
+              },
+              "spreads": [
+                {
+                  "team": "home",
+                  "point": 0.0,
+                  "price": 1.28
+                },
+                {
+                  "team": "home",
+                  "point": 1.0,
+                  "price": 1.05
+                },
+                {
+                  "team": "away",
+                  "point": 0.0,
+                  "price": 3.67
+                },
+                {
+                  "team": "away",
+                  "point": 1.0,
+                  "price": 1.8
+                }
+              ]
+            },
+            "updatedAt": "2026-11-29T01:45:09.005000+00:00",
+            "source": "API-Sport / MelBet",
+            "freshnessStatus": "fresh",
+            "prematchActive": true,
+            "bookmakerUpdateAgeSeconds": 285.533
           }
         },
         {
@@ -30447,14 +30819,14 @@
             "bookmaker": "MELBET",
             "best": {
               "doubleChance": {
-                "1x": 1.57,
-                "x2": 1.43
+                "1x": 1.55,
+                "x2": 1.44
               },
               "totals": [
                 {
                   "point": 1.5,
                   "side": "over",
-                  "price": 1.23
+                  "price": 1.24
                 },
                 {
                   "point": 2.5,
@@ -30467,13 +30839,19 @@
                   "team": "away",
                   "point": 0.5,
                   "side": "over",
-                  "price": 1.23
+                  "price": 1.24
+                },
+                {
+                  "team": "away",
+                  "point": 1.0,
+                  "side": "over",
+                  "price": 1.41
                 },
                 {
                   "team": "away",
                   "point": 1.5,
                   "side": "over",
-                  "price": 2.06
+                  "price": 2.09
                 },
                 {
                   "team": "home",
@@ -30483,9 +30861,15 @@
                 },
                 {
                   "team": "home",
+                  "point": 1.0,
+                  "side": "over",
+                  "price": 1.56
+                },
+                {
+                  "team": "home",
                   "point": 1.5,
                   "side": "over",
-                  "price": 2.27
+                  "price": 2.3
                 }
               ],
               "btts": {
@@ -30495,7 +30879,7 @@
                 {
                   "team": "home",
                   "point": 0.0,
-                  "price": 2.1
+                  "price": 2.05
                 },
                 {
                   "team": "home",
@@ -30505,20 +30889,250 @@
                 {
                   "team": "away",
                   "point": 0.0,
-                  "price": 1.74
+                  "price": 1.78
                 },
                 {
                   "team": "away",
                   "point": 1.0,
-                  "price": 1.19
+                  "price": 1.2
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:32.550000+00:00",
+            "updatedAt": "2026-11-29T01:45:08.391000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 309.874
+            "bookmakerUpdateAgeSeconds": 286.147
+          }
+        },
+        {
+          "id": "m_2TtX4E",
+          "utcDate": "2026-12-05T20:00:00Z",
+          "status": "SCHEDULED",
+          "home": "Brentford",
+          "away": "Manchester City",
+          "homeScore": null,
+          "awayScore": null,
+          "elapsed": null,
+          "elapsedExtra": null,
+          "period": null,
+          "prediction": {
+            "1x": 0.5487011562931623,
+            "x2": 0.6923509432684349,
+            "over15": 0.824158708613234,
+            "over25": 0.6127131358490424,
+            "over35": 0.3896482852321009,
+            "homeOver05": 0.759322673775548,
+            "homeOver15": 0.4165264061880174,
+            "homeOver25": 0.17240436337798015,
+            "homeOver35": 0.05650350637593528,
+            "awayOver05": 0.8245772909722504,
+            "awayOver15": 0.5192441128664802,
+            "awayOver25": 0.253519252701932,
+            "awayOver35": 0.09934952080988757,
+            "bttsYes": 0.6261202333156473,
+            "bttsNo": 0.37387976668435274,
+            "expectedHomeGoals": 1.424298,
+            "expectedAwayGoals": 1.740557,
+            "strongestSignal": null,
+            "modelVersion": "xg-poisson-v2-x2-calibrated",
+            "historyMaxDate": "2026-11-22"
+          },
+          "predictionWarning": null,
+          "odds": {
+            "bookmaker": "MELBET",
+            "best": {
+              "doubleChance": {
+                "1x": 1.67,
+                "x2": 1.38
+              },
+              "totals": [
+                {
+                  "point": 1.5,
+                  "side": "over",
+                  "price": 1.17
+                },
+                {
+                  "point": 2.5,
+                  "side": "over",
+                  "price": 1.52
+                }
+              ],
+              "teamTotals": [
+                {
+                  "team": "away",
+                  "point": 1.0,
+                  "side": "over",
+                  "price": 1.24
+                },
+                {
+                  "team": "away",
+                  "point": 1.5,
+                  "side": "over",
+                  "price": 1.77
+                },
+                {
+                  "team": "home",
+                  "point": 1.0,
+                  "side": "over",
+                  "price": 1.41
+                },
+                {
+                  "team": "home",
+                  "point": 1.5,
+                  "side": "over",
+                  "price": 2.06
+                }
+              ],
+              "btts": {
+                "yes": 1.46
+              },
+              "spreads": [
+                {
+                  "team": "home",
+                  "point": 0.0,
+                  "price": 2.23
+                },
+                {
+                  "team": "home",
+                  "point": 1.0,
+                  "price": 1.36
+                },
+                {
+                  "team": "away",
+                  "point": 0.0,
+                  "price": 1.66
+                },
+                {
+                  "team": "away",
+                  "point": 1.0,
+                  "price": 1.18
+                }
+              ]
+            },
+            "updatedAt": "2026-11-29T01:45:09.005000+00:00",
+            "source": "API-Sport / MelBet",
+            "freshnessStatus": "fresh",
+            "prematchActive": true,
+            "bookmakerUpdateAgeSeconds": 285.533
+          }
+        },
+        {
+          "id": "m_0AmV5k",
+          "utcDate": "2026-12-06T14:00:00Z",
+          "status": "SCHEDULED",
+          "home": "Newcastle United",
+          "away": "Sunderland",
+          "homeScore": null,
+          "awayScore": null,
+          "elapsed": null,
+          "elapsedExtra": null,
+          "period": null,
+          "prediction": {
+            "1x": 0.6409384477376505,
+            "x2": 0.609158666585015,
+            "over15": 0.7812033680972189,
+            "over25": 0.5479655538218745,
+            "over35": 0.3245341900457655,
+            "homeOver05": 0.770938528393056,
+            "homeOver15": 0.43335577698270816,
+            "homeOver25": 0.18459697601478944,
+            "homeOver35": 0.062392981487084484,
+            "awayOver05": 0.7534278309119209,
+            "awayOver15": 0.40820200058166217,
+            "awayOver25": 0.16652656257907986,
+            "awayOver35": 0.0537365911027949,
+            "bttsYes": 0.5808465432136085,
+            "bttsNo": 0.4191534567863915,
+            "expectedHomeGoals": 1.473765,
+            "expectedAwayGoals": 1.400101,
+            "strongestSignal": null,
+            "modelVersion": "xg-poisson-v2-x2-calibrated",
+            "historyMaxDate": "2026-11-22"
+          },
+          "predictionWarning": null,
+          "odds": {
+            "bookmaker": "MELBET",
+            "best": {
+              "doubleChance": {
+                "1x": 1.28,
+                "x2": 1.79
+              },
+              "totals": [
+                {
+                  "point": 1.5,
+                  "side": "over",
+                  "price": 1.25
+                },
+                {
+                  "point": 2.5,
+                  "side": "over",
+                  "price": 1.8
+                }
+              ],
+              "teamTotals": [
+                {
+                  "team": "away",
+                  "point": 0.5,
+                  "side": "over",
+                  "price": 1.37
+                },
+                {
+                  "team": "away",
+                  "point": 1.0,
+                  "side": "over",
+                  "price": 1.82
+                },
+                {
+                  "team": "away",
+                  "point": 1.5,
+                  "side": "over",
+                  "price": 2.76
+                },
+                {
+                  "team": "home",
+                  "point": 1.0,
+                  "side": "over",
+                  "price": 1.31
+                },
+                {
+                  "team": "home",
+                  "point": 1.5,
+                  "side": "over",
+                  "price": 1.9
+                }
+              ],
+              "btts": {
+                "yes": 1.69
+              },
+              "spreads": [
+                {
+                  "team": "home",
+                  "point": 0.0,
+                  "price": 1.48
+                },
+                {
+                  "team": "home",
+                  "point": 1.0,
+                  "price": 1.11
+                },
+                {
+                  "team": "away",
+                  "point": 0.0,
+                  "price": 2.65
+                },
+                {
+                  "team": "away",
+                  "point": 1.0,
+                  "price": 1.41
+                }
+              ]
+            },
+            "updatedAt": "2026-11-29T01:45:09.005000+00:00",
+            "source": "API-Sport / MelBet",
+            "freshnessStatus": "fresh",
+            "prematchActive": true,
+            "bookmakerUpdateAgeSeconds": 285.533
           }
         },
         {
@@ -30591,7 +31205,7 @@
                   "team": "away",
                   "point": 1.5,
                   "side": "over",
-                  "price": 2.62
+                  "price": 2.66
                 },
                 {
                   "team": "home",
@@ -30638,11 +31252,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:32.550000+00:00",
+            "updatedAt": "2026-11-29T01:45:08.391000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 309.874
+            "bookmakerUpdateAgeSeconds": 286.147
           }
         },
         {
@@ -30683,7 +31297,7 @@
             "bookmaker": "MELBET",
             "best": {
               "doubleChance": {
-                "1x": 1.98,
+                "1x": 1.96,
                 "x2": 1.22
               },
               "totals": [
@@ -30737,18 +31351,18 @@
                 }
               ],
               "btts": {
-                "yes": 1.75
+                "yes": 1.73
               },
               "spreads": [
                 {
                   "team": "home",
                   "point": 0.0,
-                  "price": 3.09
+                  "price": 3.1
                 },
                 {
                   "team": "home",
                   "point": 1.0,
-                  "price": 1.56
+                  "price": 1.55
                 },
                 {
                   "team": "away",
@@ -30762,11 +31376,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:32.550000+00:00",
+            "updatedAt": "2026-11-29T01:45:08.391000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 309.874
+            "bookmakerUpdateAgeSeconds": 286.147
           }
         }
       ],
@@ -59177,14 +59791,11 @@
           "away": "Racing Santander",
           "homeScore": 1,
           "awayScore": 3,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_08z59s",
@@ -59194,14 +59805,11 @@
           "away": "Rayo Vallecano",
           "homeScore": 0,
           "awayScore": 1,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_29RFV7",
@@ -59211,109 +59819,39 @@
           "away": "Athletic Club",
           "homeScore": 3,
           "awayScore": 4,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+        },
+        {
+          "id": "m_0Ug8cm",
+          "utcDate": "2026-11-28",
+          "status": "FINISHED",
+          "home": "Elche",
+          "away": "Atlético Madrid",
+          "homeScore": 2,
+          "awayScore": 3,
+          "elapsed": null,
+          "elapsedExtra": null,
+          "period": null,
+          "prediction": null,
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_3rnAZg",
-          "utcDate": "2026-11-28T20:00:00Z",
+          "utcDate": "2026-11-28",
           "status": "FINISHED",
           "home": "Real Madrid",
           "away": "Deportivo Alavés",
           "homeScore": 1,
           "awayScore": 2,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
-          "prediction": {
-            "1x": 0.8575974957392016,
-            "x2": 0.29999170352462473,
-            "over15": 0.8398181079633636,
-            "over25": 0.6379646243553522,
-            "over35": 0.4167976412745228,
-            "homeOver05": 0.9015629359456115,
-            "homeOver15": 0.6733525616876064,
-            "homeOver25": 0.408818184218752,
-            "homeOver35": 0.20439149505716983,
-            "awayOver05": 0.6204255309468759,
-            "awayOver15": 0.2527300453150811,
-            "awayOver25": 0.07463591468075859,
-            "awayOver35": 0.01712905441948136,
-            "bttsYes": 0.5593526632160802,
-            "bttsNo": 0.44064733678391976,
-            "expectedHomeGoals": 2.318338,
-            "expectedAwayGoals": 0.968704,
-            "strongestSignal": null,
-            "modelVersion": "xg-poisson-v2-x2-calibrated",
-            "historyMaxDate": "2026-11-22"
-          },
-          "predictionWarning": null,
-          "odds": {
-            "bookmaker": "MELBET",
-            "best": {
-              "doubleChance": {
-                "1x": 1.01,
-                "x2": 5.37
-              },
-              "totals": [
-                {
-                  "point": 2.5,
-                  "side": "over",
-                  "price": 1.29
-                }
-              ],
-              "teamTotals": [
-                {
-                  "team": "away",
-                  "point": 0.5,
-                  "side": "over",
-                  "price": 1.81
-                },
-                {
-                  "team": "away",
-                  "point": 1.0,
-                  "side": "over",
-                  "price": 3.65
-                },
-                {
-                  "team": "away",
-                  "point": 1.5,
-                  "side": "over",
-                  "price": 5.57
-                },
-                {
-                  "team": "home",
-                  "point": 1.5,
-                  "side": "over",
-                  "price": 1.17
-                }
-              ],
-              "btts": {
-                "yes": 1.87
-              },
-              "spreads": [
-                {
-                  "team": "away",
-                  "point": 1.0,
-                  "price": 4.76
-                }
-              ]
-            },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
-            "source": "API-Sport / MelBet",
-            "freshnessStatus": "fresh",
-            "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
-          },
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T22:30:17.735989+00:00"
+          "prediction": null,
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_33dRGf",
@@ -59432,11 +59970,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -59534,11 +60072,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -59658,11 +60196,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -59782,11 +60320,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -59906,11 +60444,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -59951,8 +60489,8 @@
             "bookmaker": "MELBET",
             "best": {
               "doubleChance": {
-                "1x": 2.91,
-                "x2": 1.1
+                "1x": 2.72,
+                "x2": 1.12
               },
               "totals": [
                 {
@@ -59971,53 +60509,58 @@
                   "team": "away",
                   "point": 1.5,
                   "side": "over",
-                  "price": 1.3
+                  "price": 1.32
                 },
                 {
                   "team": "home",
                   "point": 0.5,
                   "side": "over",
-                  "price": 1.36
+                  "price": 1.33
                 },
                 {
                   "team": "home",
                   "point": 1.0,
                   "side": "over",
-                  "price": 1.8
+                  "price": 1.72
                 },
                 {
                   "team": "home",
                   "point": 1.5,
                   "side": "over",
-                  "price": 2.8
+                  "price": 2.66
                 }
               ],
               "btts": {
-                "yes": 1.45
+                "yes": 1.43
               },
               "spreads": [
                 {
                   "team": "home",
                   "point": 0.0,
-                  "price": 4.78
+                  "price": 4.36
                 },
                 {
                   "team": "home",
                   "point": 1.0,
-                  "price": 2.33
+                  "price": 2.18
                 },
                 {
                   "team": "away",
                   "point": 0.0,
-                  "price": 1.19
+                  "price": 1.21
+                },
+                {
+                  "team": "away",
+                  "point": 1.0,
+                  "price": 1.02
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -60120,11 +60663,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -60244,11 +60787,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -60368,11 +60911,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -60492,11 +61035,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -60604,11 +61147,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -60690,11 +61233,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -60814,11 +61357,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -60938,11 +61481,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -61056,11 +61599,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -61169,11 +61712,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         }
       ],
@@ -89486,14 +90029,11 @@
           "away": "Bologna",
           "homeScore": 0,
           "awayScore": 0,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_1Kxps6",
@@ -89503,14 +90043,11 @@
           "away": "Parma",
           "homeScore": 3,
           "awayScore": 0,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_1LXkdY",
@@ -89520,136 +90057,25 @@
           "away": "Lazio",
           "homeScore": 1,
           "awayScore": 2,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_1wivS8",
-          "utcDate": "2026-11-28T19:45:00Z",
+          "utcDate": "2026-11-28",
           "status": "FINISHED",
           "home": "Inter",
           "away": "Genoa",
           "homeScore": 4,
           "awayScore": 0,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
-          "prediction": {
-            "1x": 0.8820048867672587,
-            "x2": 0.27101204824438363,
-            "over15": 0.810689798952732,
-            "over25": 0.5917314618203208,
-            "over35": 0.3678565406937909,
-            "homeOver05": 0.8958509729991367,
-            "homeOver15": 0.660272908814472,
-            "homeOver25": 0.3938420744460725,
-            "homeOver35": 0.19295922414640113,
-            "awayOver05": 0.5531046496619663,
-            "awayOver15": 0.19316135789909944,
-            "awayOver25": 0.04820664625677755,
-            "awayOver35": 0.009289648481191903,
-            "bttsYes": 0.49549933857001904,
-            "bttsNo": 0.504500661429981,
-            "expectedHomeGoals": 2.261932,
-            "expectedAwayGoals": 0.805431,
-            "strongestSignal": null,
-            "modelVersion": "xg-poisson-v2-x2-calibrated",
-            "historyMaxDate": "2026-11-22"
-          },
-          "predictionWarning": null,
-          "odds": {
-            "bookmaker": "MELBET",
-            "best": {
-              "doubleChance": {
-                "1x": 1.03,
-                "x2": 3.94
-              },
-              "totals": [
-                {
-                  "point": 1.5,
-                  "side": "over",
-                  "price": 1.13
-                },
-                {
-                  "point": 2.5,
-                  "side": "over",
-                  "price": 1.45
-                }
-              ],
-              "teamTotals": [
-                {
-                  "team": "away",
-                  "point": 0.5,
-                  "side": "over",
-                  "price": 1.75
-                },
-                {
-                  "team": "away",
-                  "point": 1.0,
-                  "side": "over",
-                  "price": 3.36
-                },
-                {
-                  "team": "away",
-                  "point": 1.5,
-                  "side": "over",
-                  "price": 5.17
-                },
-                {
-                  "team": "home",
-                  "point": 0.5,
-                  "side": "over",
-                  "price": 1.02
-                },
-                {
-                  "team": "home",
-                  "point": 1.0,
-                  "side": "over",
-                  "price": 1.04
-                },
-                {
-                  "team": "home",
-                  "point": 1.5,
-                  "side": "over",
-                  "price": 1.29
-                }
-              ],
-              "btts": {
-                "yes": 1.87
-              },
-              "spreads": [
-                {
-                  "team": "home",
-                  "point": 0.0,
-                  "price": 1.07
-                },
-                {
-                  "team": "away",
-                  "point": 0.0,
-                  "price": 8.27
-                },
-                {
-                  "team": "away",
-                  "point": 1.0,
-                  "price": 3.23
-                }
-              ]
-            },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
-            "source": "API-Sport / MelBet",
-            "freshnessStatus": "fresh",
-            "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
-          },
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T21:47:59.117538+00:00"
+          "prediction": null,
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_1HNA3N",
@@ -89768,11 +90194,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -89892,11 +90318,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -89999,11 +90425,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -90123,11 +90549,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -90247,11 +90673,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -90371,11 +90797,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -90495,11 +90921,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -90602,11 +91028,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -90704,11 +91130,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -90811,11 +91237,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -90935,11 +91361,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -91053,11 +91479,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -91160,11 +91586,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -91267,11 +91693,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -91391,11 +91817,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -91509,11 +91935,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         }
       ],
@@ -114212,14 +114638,11 @@
           "away": "Borussia Mönchengladbach",
           "homeScore": 3,
           "awayScore": 3,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_3VtobK",
@@ -114229,14 +114652,11 @@
           "away": "Union Berlin",
           "homeScore": 2,
           "awayScore": 1,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_17iYnz",
@@ -114246,14 +114666,11 @@
           "away": "Schalke 04",
           "homeScore": 8,
           "awayScore": 1,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_2u1O22",
@@ -114263,14 +114680,11 @@
           "away": "Elversberg",
           "homeScore": 5,
           "awayScore": 0,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_3Hzh67",
@@ -114280,14 +114694,25 @@
           "away": "Bayern München",
           "homeScore": 0,
           "awayScore": 0,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+        },
+        {
+          "id": "m_3PhJyQ",
+          "utcDate": "2026-11-28",
+          "status": "FINISHED",
+          "home": "VfB Stuttgart",
+          "away": "Eintracht Frankfurt",
+          "homeScore": 2,
+          "awayScore": 2,
+          "elapsed": null,
+          "elapsedExtra": null,
+          "period": null,
+          "prediction": null,
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_4WDuqr",
@@ -114327,8 +114752,8 @@
             "bookmaker": "MELBET",
             "best": {
               "doubleChance": {
-                "1x": 1.57,
-                "x2": 1.47
+                "1x": 1.62,
+                "x2": 1.44
               },
               "totals": [
                 {
@@ -114347,37 +114772,37 @@
                   "team": "away",
                   "point": 0.5,
                   "side": "over",
-                  "price": 1.15
+                  "price": 1.14
                 },
                 {
                   "team": "away",
                   "point": 1.0,
                   "side": "over",
-                  "price": 1.28
+                  "price": 1.26
                 },
                 {
                   "team": "away",
                   "point": 1.5,
                   "side": "over",
-                  "price": 1.83
+                  "price": 1.79
                 },
                 {
                   "team": "home",
                   "point": 0.5,
                   "side": "over",
-                  "price": 1.18
+                  "price": 1.19
                 },
                 {
                   "team": "home",
                   "point": 1.0,
                   "side": "over",
-                  "price": 1.34
+                  "price": 1.36
                 },
                 {
                   "team": "home",
                   "point": 1.5,
                   "side": "over",
-                  "price": 1.96
+                  "price": 2.01
                 }
               ],
               "btts": {
@@ -114387,30 +114812,30 @@
                 {
                   "team": "home",
                   "point": 0.0,
-                  "price": 2.01
+                  "price": 2.1
                 },
                 {
                   "team": "home",
                   "point": 1.0,
-                  "price": 1.28
+                  "price": 1.31
                 },
                 {
                   "team": "away",
                   "point": 0.0,
-                  "price": 1.8
+                  "price": 1.73
                 },
                 {
                   "team": "away",
                   "point": 1.0,
-                  "price": 1.21
+                  "price": 1.19
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -114530,11 +114955,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -114654,11 +115079,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -114747,11 +115172,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -114871,11 +115296,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -114989,11 +115414,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -115091,11 +115516,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -115215,11 +115640,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -115327,11 +115752,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -115445,11 +115870,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -115563,11 +115988,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -115675,11 +116100,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         }
       ],
@@ -140590,14 +141015,11 @@
           "away": "Paris FC",
           "homeScore": 1,
           "awayScore": 0,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_2KbgcS",
@@ -140607,517 +141029,67 @@
           "away": "Lens",
           "homeScore": 2,
           "awayScore": 5,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T20:08:21.181832+00:00"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_1LWSAq",
-          "utcDate": "2026-11-28T19:45:00Z",
+          "utcDate": "2026-11-28",
           "status": "FINISHED",
           "home": "Paris Saint-Germain",
           "away": "Lorient",
           "homeScore": 2,
           "awayScore": 0,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
-          "prediction": {
-            "1x": 0.8415594154621474,
-            "x2": 0.3427347166178247,
-            "over15": 0.7889971529026076,
-            "over25": 0.5592592489519866,
-            "over35": 0.3354446410985778,
-            "homeOver05": 0.86797114864223,
-            "homeOver15": 0.6006477374548097,
-            "homeOver25": 0.3300182294572269,
-            "homeOver35": 0.1473672343605923,
-            "awayOver05": 0.5925824362756424,
-            "awayOver15": 0.22675541644844596,
-            "awayOver25": 0.0625143277576898,
-            "awayOver35": 0.01335605758751133,
-            "bttsYes": 0.5143444578793804,
-            "bttsNo": 0.48565554212061957,
-            "expectedHomeGoals": 2.024735,
-            "expectedAwayGoals": 0.897917,
-            "strongestSignal": null,
-            "modelVersion": "xg-poisson-v2-x2-calibrated",
-            "historyMaxDate": "2026-11-22"
-          },
-          "predictionWarning": null,
-          "odds": {
-            "bookmaker": "MELBET",
-            "best": {
-              "doubleChance": {
-                "1x": 1.03,
-                "x2": 4.2
-              },
-              "totals": [
-                {
-                  "point": 1.5,
-                  "side": "over",
-                  "price": 1.16
-                },
-                {
-                  "point": 2.5,
-                  "side": "over",
-                  "price": 1.51
-                }
-              ],
-              "teamTotals": [
-                {
-                  "team": "away",
-                  "point": 0.5,
-                  "side": "over",
-                  "price": 1.9
-                },
-                {
-                  "team": "away",
-                  "point": 1.0,
-                  "side": "over",
-                  "price": 4.15
-                },
-                {
-                  "team": "away",
-                  "point": 1.5,
-                  "side": "over",
-                  "price": 6.29
-                },
-                {
-                  "team": "home",
-                  "point": 0.5,
-                  "side": "over",
-                  "price": 1.03
-                },
-                {
-                  "team": "home",
-                  "point": 1.0,
-                  "side": "over",
-                  "price": 1.05
-                },
-                {
-                  "team": "home",
-                  "point": 1.5,
-                  "side": "over",
-                  "price": 1.32
-                }
-              ],
-              "btts": {
-                "yes": 2.05
-              },
-              "spreads": [
-                {
-                  "team": "home",
-                  "point": 0.0,
-                  "price": 1.07
-                },
-                {
-                  "team": "away",
-                  "point": 0.0,
-                  "price": 8.54
-                },
-                {
-                  "team": "away",
-                  "point": 1.0,
-                  "price": 3.44
-                }
-              ]
-            },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
-            "source": "API-Sport / MelBet",
-            "freshnessStatus": "fresh",
-            "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
-          },
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T21:47:59.117538+00:00"
+          "prediction": null,
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_1m7rKw",
-          "utcDate": "2026-11-28T19:45:00Z",
+          "utcDate": "2026-11-28",
           "status": "FINISHED",
           "home": "Nice",
           "away": "Troyes",
           "homeScore": 4,
           "awayScore": 1,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
-          "prediction": {
-            "1x": 0.7629484943215021,
-            "x2": 0.4485770198914819,
-            "over15": 0.8088446107399663,
-            "over25": 0.5889074753499399,
-            "over35": 0.36497520451500487,
-            "homeOver05": 0.8471981747054729,
-            "homeOver15": 0.5601426095024802,
-            "homeOver25": 0.29050938570040513,
-            "homeOver35": 0.12166385149987904,
-            "awayOver05": 0.6914530424649414,
-            "awayOver15": 0.32863846504837485,
-            "awayOver25": 0.11532503840244049,
-            "awayOver35": 0.0317146198953097,
-            "bttsYes": 0.5857977554708442,
-            "bttsNo": 0.41420224452915577,
-            "expectedHomeGoals": 1.878613,
-            "expectedAwayGoals": 1.175881,
-            "strongestSignal": null,
-            "modelVersion": "xg-poisson-v2-x2-calibrated",
-            "historyMaxDate": "2026-11-22"
-          },
-          "predictionWarning": null,
-          "odds": {
-            "bookmaker": "MELBET",
-            "best": {
-              "doubleChance": {
-                "1x": 1.19,
-                "x2": 2.15
-              },
-              "totals": [
-                {
-                  "point": 1.5,
-                  "side": "over",
-                  "price": 1.22
-                },
-                {
-                  "point": 2.5,
-                  "side": "over",
-                  "price": 1.71
-                }
-              ],
-              "teamTotals": [
-                {
-                  "team": "away",
-                  "point": 0.5,
-                  "side": "over",
-                  "price": 1.45
-                },
-                {
-                  "team": "away",
-                  "point": 1.0,
-                  "side": "over",
-                  "price": 2.11
-                },
-                {
-                  "team": "away",
-                  "point": 1.5,
-                  "side": "over",
-                  "price": 3.34
-                },
-                {
-                  "team": "home",
-                  "point": 0.5,
-                  "side": "over",
-                  "price": 1.12
-                },
-                {
-                  "team": "home",
-                  "point": 1.0,
-                  "side": "over",
-                  "price": 1.21
-                },
-                {
-                  "team": "home",
-                  "point": 1.5,
-                  "side": "over",
-                  "price": 1.7
-                }
-              ],
-              "btts": {
-                "yes": 1.7
-              },
-              "spreads": [
-                {
-                  "team": "home",
-                  "point": 0.0,
-                  "price": 1.32
-                },
-                {
-                  "team": "home",
-                  "point": 1.0,
-                  "price": 1.04
-                },
-                {
-                  "team": "away",
-                  "point": 0.0,
-                  "price": 3.42
-                },
-                {
-                  "team": "away",
-                  "point": 1.0,
-                  "price": 1.67
-                }
-              ]
-            },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
-            "source": "API-Sport / MelBet",
-            "freshnessStatus": "fresh",
-            "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
-          },
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T21:47:59.117538+00:00"
+          "prediction": null,
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_2UeyHL",
-          "utcDate": "2026-11-28T19:45:00Z",
+          "utcDate": "2026-11-28",
           "status": "FINISHED",
           "home": "Le Mans",
           "away": "Lille",
           "homeScore": 2,
           "awayScore": 1,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
-          "prediction": {
-            "1x": 0.6010964635850914,
-            "x2": 0.6630693617347554,
-            "over15": 0.7495006606724847,
-            "over25": 0.5038975862550876,
-            "over35": 0.28368186789364436,
-            "homeOver05": 0.7231458084041514,
-            "homeOver15": 0.3675918550741912,
-            "homeOver25": 0.13927923137891887,
-            "homeOver35": 0.04154131443659278,
-            "awayOver05": 0.754788321010892,
-            "awayOver15": 0.41011058377376636,
-            "awayOver25": 0.16786530606784164,
-            "awayOver35": 0.05436261794103062,
-            "bttsYes": 0.5458220105714336,
-            "bttsNo": 0.45417798942856635,
-            "expectedHomeGoals": 1.284264,
-            "expectedAwayGoals": 1.405633,
-            "strongestSignal": null,
-            "modelVersion": "xg-poisson-v2-x2-calibrated",
-            "historyMaxDate": "2026-11-22"
-          },
-          "predictionWarning": null,
-          "odds": {
-            "bookmaker": "MELBET",
-            "best": {
-              "doubleChance": {
-                "1x": 1.74,
-                "x2": 1.29
-              },
-              "totals": [
-                {
-                  "point": 1.5,
-                  "side": "over",
-                  "price": 1.29
-                },
-                {
-                  "point": 2.5,
-                  "side": "over",
-                  "price": 1.93
-                }
-              ],
-              "teamTotals": [
-                {
-                  "team": "away",
-                  "point": 0.5,
-                  "side": "over",
-                  "price": 1.2
-                },
-                {
-                  "team": "away",
-                  "point": 1.0,
-                  "side": "over",
-                  "price": 1.4
-                },
-                {
-                  "team": "away",
-                  "point": 1.5,
-                  "side": "over",
-                  "price": 2.08
-                },
-                {
-                  "team": "home",
-                  "point": 0.5,
-                  "side": "over",
-                  "price": 1.39
-                },
-                {
-                  "team": "home",
-                  "point": 1.0,
-                  "side": "over",
-                  "price": 1.93
-                },
-                {
-                  "team": "home",
-                  "point": 1.5,
-                  "side": "over",
-                  "price": 3.03
-                }
-              ],
-              "btts": {
-                "yes": 1.75
-              },
-              "spreads": [
-                {
-                  "team": "home",
-                  "point": 0.0,
-                  "price": 2.51
-                },
-                {
-                  "team": "home",
-                  "point": 1.0,
-                  "price": 1.36
-                },
-                {
-                  "team": "away",
-                  "point": 0.0,
-                  "price": 1.53
-                },
-                {
-                  "team": "away",
-                  "point": 1.0,
-                  "price": 1.09
-                }
-              ]
-            },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
-            "source": "API-Sport / MelBet",
-            "freshnessStatus": "fresh",
-            "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
-          },
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T21:47:59.117538+00:00"
+          "prediction": null,
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_4f73g7",
-          "utcDate": "2026-11-28T19:45:00Z",
+          "utcDate": "2026-11-28",
           "status": "FINISHED",
           "home": "Le Havre",
           "away": "Strasbourg",
           "homeScore": 1,
           "awayScore": 3,
-          "elapsed": 90,
+          "elapsed": null,
           "elapsedExtra": null,
           "period": null,
-          "prediction": {
-            "1x": 0.6255517084612469,
-            "x2": 0.6096247834228807,
-            "over15": 0.8298253502538553,
-            "over25": 0.6217408536673418,
-            "over35": 0.39923667204903807,
-            "homeOver05": 0.8029126930039532,
-            "homeOver15": 0.4828215292297464,
-            "homeOver25": 0.2228901447890904,
-            "homeOver35": 0.0821712241320653,
-            "awayOver05": 0.794802696805545,
-            "awayOver15": 0.4698146331392169,
-            "awayOver25": 0.2124592978561276,
-            "awayOver35": 0.07659426976559279,
-            "bttsYes": 0.6381571736989446,
-            "bttsNo": 0.36184282630105535,
-            "expectedHomeGoals": 1.624108,
-            "expectedAwayGoals": 1.583783,
-            "strongestSignal": null,
-            "modelVersion": "xg-poisson-v2-x2-calibrated",
-            "historyMaxDate": "2026-11-22"
-          },
-          "predictionWarning": null,
-          "odds": {
-            "bookmaker": "MELBET",
-            "best": {
-              "doubleChance": {
-                "1x": 1.67,
-                "x2": 1.34
-              },
-              "totals": [
-                {
-                  "point": 1.5,
-                  "side": "over",
-                  "price": 1.22
-                },
-                {
-                  "point": 2.5,
-                  "side": "over",
-                  "price": 1.72
-                }
-              ],
-              "teamTotals": [
-                {
-                  "team": "away",
-                  "point": 0.5,
-                  "side": "over",
-                  "price": 1.18
-                },
-                {
-                  "team": "away",
-                  "point": 1.0,
-                  "side": "over",
-                  "price": 1.34
-                },
-                {
-                  "team": "away",
-                  "point": 1.5,
-                  "side": "over",
-                  "price": 1.95
-                },
-                {
-                  "team": "home",
-                  "point": 0.5,
-                  "side": "over",
-                  "price": 1.29
-                },
-                {
-                  "team": "home",
-                  "point": 1.0,
-                  "side": "over",
-                  "price": 1.63
-                },
-                {
-                  "team": "home",
-                  "point": 1.5,
-                  "side": "over",
-                  "price": 2.53
-                }
-              ],
-              "btts": {
-                "yes": 1.59
-              },
-              "spreads": [
-                {
-                  "team": "home",
-                  "point": 0.0,
-                  "price": 2.33
-                },
-                {
-                  "team": "home",
-                  "point": 1.0,
-                  "price": 1.33
-                },
-                {
-                  "team": "away",
-                  "point": 0.0,
-                  "price": 1.6
-                },
-                {
-                  "team": "away",
-                  "point": 1.0,
-                  "price": 1.12
-                }
-              ]
-            },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
-            "source": "API-Sport / MelBet",
-            "freshnessStatus": "fresh",
-            "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
-          },
-          "scoreStatusFinal": true,
-          "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-11-28T22:30:17.735989+00:00"
+          "prediction": null,
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
         },
         {
           "id": "m_4g4g9c",
@@ -141157,19 +141129,19 @@
             "bookmaker": "MELBET",
             "best": {
               "doubleChance": {
-                "1x": 1.84,
-                "x2": 1.3
+                "1x": 1.83,
+                "x2": 1.29
               },
               "totals": [
                 {
                   "point": 1.5,
                   "side": "over",
-                  "price": 1.19
+                  "price": 1.2
                 },
                 {
                   "point": 2.5,
                   "side": "over",
-                  "price": 1.63
+                  "price": 1.67
                 }
               ],
               "teamTotals": [
@@ -141177,41 +141149,41 @@
                   "team": "away",
                   "point": 0.5,
                   "side": "over",
-                  "price": 1.14
+                  "price": 1.15
                 },
                 {
                   "team": "away",
                   "point": 1.0,
                   "side": "over",
-                  "price": 1.25
+                  "price": 1.27
                 },
                 {
                   "team": "away",
                   "point": 1.5,
                   "side": "over",
-                  "price": 1.78
+                  "price": 1.8
                 },
                 {
                   "team": "home",
                   "point": 0.5,
                   "side": "over",
-                  "price": 1.31
+                  "price": 1.32
                 },
                 {
                   "team": "home",
                   "point": 1.0,
                   "side": "over",
-                  "price": 1.67
+                  "price": 1.71
                 },
                 {
                   "team": "home",
                   "point": 1.5,
                   "side": "over",
-                  "price": 2.59
+                  "price": 2.65
                 }
               ],
               "btts": {
-                "yes": 1.56
+                "yes": 1.59
               },
               "spreads": [
                 {
@@ -141232,15 +141204,15 @@
                 {
                   "team": "away",
                   "point": 1.0,
-                  "price": 1.1
+                  "price": 1.09
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -141281,8 +141253,8 @@
             "bookmaker": "MELBET",
             "best": {
               "doubleChance": {
-                "1x": 1.41,
-                "x2": 1.6
+                "1x": 1.36,
+                "x2": 1.68
               },
               "totals": [
                 {
@@ -141301,70 +141273,70 @@
                   "team": "away",
                   "point": 0.5,
                   "side": "over",
-                  "price": 1.24
+                  "price": 1.27
                 },
                 {
                   "team": "away",
                   "point": 1.0,
                   "side": "over",
-                  "price": 1.5
+                  "price": 1.56
                 },
                 {
                   "team": "away",
                   "point": 1.5,
                   "side": "over",
-                  "price": 2.26
+                  "price": 2.36
                 },
                 {
                   "team": "home",
                   "point": 0.5,
                   "side": "over",
-                  "price": 1.18
+                  "price": 1.17
                 },
                 {
                   "team": "home",
                   "point": 1.0,
                   "side": "over",
-                  "price": 1.35
+                  "price": 1.31
                 },
                 {
                   "team": "home",
                   "point": 1.5,
                   "side": "over",
-                  "price": 1.99
+                  "price": 1.92
                 }
               ],
               "btts": {
-                "yes": 1.54
+                "yes": 1.55
               },
               "spreads": [
                 {
                   "team": "home",
                   "point": 0.0,
-                  "price": 1.72
+                  "price": 1.63
                 },
                 {
                   "team": "home",
                   "point": 1.0,
-                  "price": 1.17
+                  "price": 1.14
                 },
                 {
                   "team": "away",
                   "point": 0.0,
-                  "price": 2.12
+                  "price": 2.28
                 },
                 {
                   "team": "away",
                   "point": 1.0,
-                  "price": 1.28
+                  "price": 1.34
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -141405,8 +141377,8 @@
             "bookmaker": "MELBET",
             "best": {
               "doubleChance": {
-                "1x": 1.36,
-                "x2": 1.57
+                "1x": 1.35,
+                "x2": 1.59
               },
               "totals": [
                 {
@@ -141425,70 +141397,70 @@
                   "team": "away",
                   "point": 0.5,
                   "side": "over",
-                  "price": 1.33
+                  "price": 1.34
                 },
                 {
                   "team": "away",
                   "point": 1.0,
                   "side": "over",
-                  "price": 1.73
+                  "price": 1.75
                 },
                 {
                   "team": "away",
                   "point": 1.5,
                   "side": "over",
-                  "price": 2.69
+                  "price": 2.73
                 },
                 {
                   "team": "home",
                   "point": 0.5,
                   "side": "over",
-                  "price": 1.24
+                  "price": 1.23
                 },
                 {
                   "team": "home",
                   "point": 1.0,
                   "side": "over",
-                  "price": 1.49
+                  "price": 1.48
                 },
                 {
                   "team": "home",
                   "point": 1.5,
                   "side": "over",
-                  "price": 2.27
+                  "price": 2.25
                 }
               ],
               "btts": {
-                "yes": 1.71
+                "yes": 1.72
               },
               "spreads": [
                 {
                   "team": "home",
                   "point": 0.0,
-                  "price": 1.7
+                  "price": 1.67
                 },
                 {
                   "team": "home",
                   "point": 1.0,
-                  "price": 1.13
+                  "price": 1.12
                 },
                 {
                   "team": "away",
                   "point": 0.0,
-                  "price": 2.16
+                  "price": 2.21
                 },
                 {
                   "team": "away",
                   "point": 1.0,
-                  "price": 1.25
+                  "price": 1.26
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:21.258000+00:00",
+            "updatedAt": "2026-11-29T01:44:56.963000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 321.166
+            "bookmakerUpdateAgeSeconds": 297.575
           }
         },
         {
@@ -141596,11 +141568,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -141709,11 +141681,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -141833,11 +141805,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -141879,7 +141851,7 @@
             "best": {
               "doubleChance": {
                 "1x": 1.1,
-                "x2": 2.74
+                "x2": 2.75
               },
               "totals": [
                 {
@@ -141898,19 +141870,19 @@
                   "team": "away",
                   "point": 0.5,
                   "side": "over",
-                  "price": 1.53
+                  "price": 1.54
                 },
                 {
                   "team": "away",
                   "point": 1.0,
                   "side": "over",
-                  "price": 2.43
+                  "price": 2.45
                 },
                 {
                   "team": "away",
                   "point": 1.5,
                   "side": "over",
-                  "price": 3.85
+                  "price": 3.89
                 },
                 {
                   "team": "home",
@@ -141920,31 +141892,31 @@
                 }
               ],
               "btts": {
-                "yes": 1.71
+                "yes": 1.72
               },
               "spreads": [
                 {
                   "team": "home",
                   "point": 0.0,
-                  "price": 1.2
+                  "price": 1.19
                 },
                 {
                   "team": "away",
                   "point": 0.0,
-                  "price": 4.62
+                  "price": 4.69
                 },
                 {
                   "team": "away",
                   "point": 1.0,
-                  "price": 2.11
+                  "price": 2.13
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -142047,11 +142019,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -142154,11 +142126,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -142278,11 +142250,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -142323,8 +142295,8 @@
             "bookmaker": "MELBET",
             "best": {
               "doubleChance": {
-                "1x": 1.24,
-                "x2": 1.97
+                "1x": 1.25,
+                "x2": 1.93
               },
               "totals": [
                 {
@@ -142343,25 +142315,25 @@
                   "team": "away",
                   "point": 0.5,
                   "side": "over",
-                  "price": 1.38
+                  "price": 1.37
                 },
                 {
                   "team": "away",
                   "point": 1.0,
                   "side": "over",
-                  "price": 1.87
+                  "price": 1.83
                 },
                 {
                   "team": "away",
                   "point": 1.5,
                   "side": "over",
-                  "price": 2.93
+                  "price": 2.88
                 },
                 {
                   "team": "home",
                   "point": 0.5,
                   "side": "over",
-                  "price": 1.13
+                  "price": 1.14
                 },
                 {
                   "team": "home",
@@ -142373,40 +142345,40 @@
                   "team": "home",
                   "point": 1.5,
                   "side": "over",
-                  "price": 1.76
+                  "price": 1.77
                 }
               ],
               "btts": {
-                "yes": 1.64
+                "yes": 1.63
               },
               "spreads": [
                 {
                   "team": "home",
                   "point": 0.0,
-                  "price": 1.41
+                  "price": 1.43
                 },
                 {
                   "team": "home",
                   "point": 1.0,
-                  "price": 1.06
+                  "price": 1.07
                 },
                 {
                   "team": "away",
                   "point": 0.0,
-                  "price": 2.91
+                  "price": 2.83
                 },
                 {
                   "team": "away",
                   "point": 1.0,
-                  "price": 1.53
+                  "price": 1.5
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         },
         {
@@ -142526,11 +142498,11 @@
                 }
               ]
             },
-            "updatedAt": "2026-11-28T19:23:22.825000+00:00",
+            "updatedAt": "2026-11-29T01:44:58.603000+00:00",
             "source": "API-Sport / MelBet",
             "freshnessStatus": "fresh",
             "prematchActive": true,
-            "bookmakerUpdateAgeSeconds": 319.599
+            "bookmakerUpdateAgeSeconds": 295.935
           }
         }
       ],
@@ -157709,7 +157681,7 @@
         },
         "homeScore": 1,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_3IrTv6": {
         "id": "m_3IrTv6",
@@ -157752,7 +157724,7 @@
         },
         "homeScore": 2,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_19nSVX": {
         "id": "m_19nSVX",
@@ -157795,7 +157767,7 @@
         },
         "homeScore": 1,
         "awayScore": 4,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_3XXOvK": {
         "id": "m_3XXOvK",
@@ -157838,7 +157810,7 @@
         },
         "homeScore": 2,
         "awayScore": 2,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_4Pdd0e": {
         "id": "m_4Pdd0e",
@@ -157881,7 +157853,7 @@
         },
         "homeScore": 4,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_2FVfvL": {
         "id": "m_2FVfvL",
@@ -157915,7 +157887,7 @@
         },
         "homeScore": 4,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_3xkED2": {
         "id": "m_3xkED2",
@@ -157949,7 +157921,7 @@
         },
         "homeScore": 3,
         "awayScore": 2,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90
@@ -157986,7 +157958,7 @@
         },
         "homeScore": 0,
         "awayScore": 4,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90
@@ -163576,7 +163548,7 @@
         },
         "homeScore": 0,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_3JKUH6": {
         "id": "m_3JKUH6",
@@ -163619,7 +163591,7 @@
         },
         "homeScore": 0,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_4DeisY": {
         "id": "m_4DeisY",
@@ -163662,7 +163634,7 @@
         },
         "homeScore": 1,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_101pSt": {
         "id": "m_101pSt",
@@ -163705,7 +163677,7 @@
         },
         "homeScore": 2,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_2xAkEu": {
         "id": "m_2xAkEu",
@@ -163748,7 +163720,7 @@
         },
         "homeScore": 3,
         "awayScore": 2,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_3ZF56r": {
         "id": "m_3ZF56r",
@@ -163791,7 +163763,7 @@
         },
         "homeScore": 0,
         "awayScore": 3,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_3jVoFq": {
         "id": "m_3jVoFq",
@@ -163825,7 +163797,7 @@
         },
         "homeScore": 1,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_08z59s": {
         "id": "m_08z59s",
@@ -163859,7 +163831,7 @@
         },
         "homeScore": 0,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90
@@ -163899,7 +163871,7 @@
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_3rnAZg": {
         "id": "m_3rnAZg",
@@ -163936,7 +163908,7 @@
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_33dRGf": {
         "id": "m_33dRGf",
@@ -169787,7 +169759,7 @@
         },
         "homeScore": 3,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_1jov2C": {
         "id": "m_1jov2C",
@@ -169830,7 +169802,7 @@
         },
         "homeScore": 1,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_0M5Pz1": {
         "id": "m_0M5Pz1",
@@ -169873,7 +169845,7 @@
         },
         "homeScore": 4,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_1PKq2V": {
         "id": "m_1PKq2V",
@@ -169916,7 +169888,7 @@
         },
         "homeScore": 1,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_4TXXCg": {
         "id": "m_4TXXCg",
@@ -169959,7 +169931,7 @@
         },
         "homeScore": 0,
         "awayScore": 2,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_40elPe": {
         "id": "m_40elPe",
@@ -170002,7 +169974,7 @@
         },
         "homeScore": 5,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_0ZgZVI": {
         "id": "m_0ZgZVI",
@@ -170045,7 +170017,7 @@
         },
         "homeScore": 4,
         "awayScore": 4,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_08lkfg": {
         "id": "m_08lkfg",
@@ -170079,7 +170051,7 @@
         },
         "homeScore": 3,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_398Ugm": {
         "id": "m_398Ugm",
@@ -170113,7 +170085,7 @@
         },
         "homeScore": 0,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90
@@ -170150,7 +170122,7 @@
         },
         "homeScore": 1,
         "awayScore": 2,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90
@@ -170190,7 +170162,7 @@
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_1HNA3N": {
         "id": "m_1HNA3N",
@@ -177031,7 +177003,7 @@
         },
         "homeScore": 1,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_0k03w6": {
         "id": "m_0k03w6",
@@ -177074,7 +177046,7 @@
         },
         "homeScore": 0,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_0aFyPg": {
         "id": "m_0aFyPg",
@@ -177117,7 +177089,7 @@
         },
         "homeScore": 1,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_0vvP0O": {
         "id": "m_0vvP0O",
@@ -177160,7 +177132,7 @@
         },
         "homeScore": 1,
         "awayScore": 5,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_38aXX1": {
         "id": "m_38aXX1",
@@ -177203,7 +177175,7 @@
         },
         "homeScore": 0,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_34jUwH": {
         "id": "m_34jUwH",
@@ -177246,7 +177218,7 @@
         },
         "homeScore": 3,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_0toF5d": {
         "id": "m_0toF5d",
@@ -177280,7 +177252,7 @@
         },
         "homeScore": 3,
         "awayScore": 3,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90
@@ -177317,7 +177289,7 @@
         },
         "homeScore": 2,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90
@@ -177357,7 +177329,7 @@
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_4WDuqr": {
         "id": "m_4WDuqr",
@@ -182218,7 +182190,7 @@
         },
         "homeScore": 3,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_3qap9x": {
         "id": "m_3qap9x",
@@ -182261,7 +182233,7 @@
         },
         "homeScore": 2,
         "awayScore": 3,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_3vBvLr": {
         "id": "m_3vBvLr",
@@ -182304,7 +182276,7 @@
         },
         "homeScore": 1,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_39zXtJ": {
         "id": "m_39zXtJ",
@@ -182347,7 +182319,7 @@
         },
         "homeScore": 1,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_47p1ca": {
         "id": "m_47p1ca",
@@ -182390,7 +182362,7 @@
         },
         "homeScore": 0,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_1waD57": {
         "id": "m_1waD57",
@@ -182433,7 +182405,7 @@
         },
         "homeScore": 0,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_1AvzJo": {
         "id": "m_1AvzJo",
@@ -182476,7 +182448,7 @@
         },
         "homeScore": 1,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_2KbgcS": {
         "id": "m_2KbgcS",
@@ -182510,7 +182482,7 @@
         },
         "homeScore": 2,
         "awayScore": 5,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90
@@ -182550,7 +182522,7 @@
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_4f73g7": {
         "id": "m_4f73g7",
@@ -182587,7 +182559,7 @@
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_1LWSAq": {
         "id": "m_1LWSAq",
@@ -182624,7 +182596,7 @@
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_4g4g9c": {
         "id": "m_4g4g9c",
@@ -187955,7 +187927,7 @@
         },
         "homeScore": 3,
         "awayScore": 2,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_04ixCx": {
         "id": "m_04ixCx",
@@ -188039,7 +188011,7 @@
         },
         "homeScore": 0,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_2PtCYr": {
         "id": "m_2PtCYr",
@@ -188123,7 +188095,7 @@
         },
         "homeScore": 2,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_18ul5S": {
         "id": "m_18ul5S",
@@ -188207,7 +188179,7 @@
         },
         "homeScore": 2,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_35NS0w": {
         "id": "m_35NS0w",
@@ -188241,7 +188213,7 @@
         },
         "homeScore": 3,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90
@@ -188281,7 +188253,7 @@
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_38YPw8": {
         "id": "m_38YPw8",
@@ -191599,7 +191571,7 @@
         },
         "homeScore": 3,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_2WvtVu": {
         "id": "m_2WvtVu",
@@ -191683,7 +191655,7 @@
         },
         "homeScore": 3,
         "awayScore": 2,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_25yFU8": {
         "id": "m_25yFU8",
@@ -191767,7 +191739,7 @@
         },
         "homeScore": 1,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_3N7OsF": {
         "id": "m_3N7OsF",
@@ -191801,7 +191773,7 @@
         },
         "homeScore": 1,
         "awayScore": 3,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90
@@ -191838,7 +191810,7 @@
         },
         "homeScore": 3,
         "awayScore": 4,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90
@@ -194202,7 +194174,7 @@
         },
         "homeScore": 2,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_2fNTjV": {
         "id": "m_2fNTjV",
@@ -194286,7 +194258,7 @@
         },
         "homeScore": 1,
         "awayScore": 5,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_1Kxps6": {
         "id": "m_1Kxps6",
@@ -194320,7 +194292,7 @@
         },
         "homeScore": 3,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90
@@ -196057,7 +196029,7 @@
         },
         "homeScore": 4,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_2mXps3": {
         "id": "m_2mXps3",
@@ -196141,7 +196113,7 @@
         },
         "homeScore": 0,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_1FnTzR": {
         "id": "m_1FnTzR",
@@ -196225,7 +196197,7 @@
         },
         "homeScore": 4,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_3Hzh67": {
         "id": "m_3Hzh67",
@@ -196259,7 +196231,7 @@
         },
         "homeScore": 0,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90
@@ -196296,7 +196268,7 @@
         },
         "homeScore": 5,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90
@@ -196333,7 +196305,7 @@
         },
         "homeScore": 8,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90
@@ -198532,7 +198504,7 @@
         },
         "homeScore": 4,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_3pvUaB": {
         "id": "m_3pvUaB",
@@ -198616,7 +198588,7 @@
         },
         "homeScore": 2,
         "awayScore": 3,
-        "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_1oxRzF": {
         "id": "m_1oxRzF",
@@ -198650,7 +198622,7 @@
         },
         "homeScore": 1,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90
@@ -198690,7 +198662,7 @@
         "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
         "elapsed": 90,
-        "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+        "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
       },
       "m_4BiPXT": {
         "id": "m_4BiPXT",
@@ -200805,7 +200777,7 @@
       },
       "homeScore": 1,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_3IrTv6",
@@ -200848,7 +200820,7 @@
       },
       "homeScore": 2,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_19nSVX",
@@ -200891,7 +200863,7 @@
       },
       "homeScore": 1,
       "awayScore": 4,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_3XXOvK",
@@ -200934,7 +200906,7 @@
       },
       "homeScore": 2,
       "awayScore": 2,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_4Pdd0e",
@@ -200977,7 +200949,7 @@
       },
       "homeScore": 4,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_2FVfvL",
@@ -201011,7 +200983,7 @@
       },
       "homeScore": 4,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_3xkED2",
@@ -201045,7 +201017,7 @@
       },
       "homeScore": 3,
       "awayScore": 2,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90
@@ -201082,7 +201054,7 @@
       },
       "homeScore": 0,
       "awayScore": 4,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90
@@ -201128,7 +201100,7 @@
       },
       "homeScore": 0,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_3JKUH6",
@@ -201171,7 +201143,7 @@
       },
       "homeScore": 0,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_4DeisY",
@@ -201214,7 +201186,7 @@
       },
       "homeScore": 1,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_101pSt",
@@ -201257,7 +201229,7 @@
       },
       "homeScore": 2,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_2xAkEu",
@@ -201300,7 +201272,7 @@
       },
       "homeScore": 3,
       "awayScore": 2,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_3ZF56r",
@@ -201343,7 +201315,7 @@
       },
       "homeScore": 0,
       "awayScore": 3,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_3jVoFq",
@@ -201377,7 +201349,7 @@
       },
       "homeScore": 1,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_08z59s",
@@ -201411,7 +201383,7 @@
       },
       "homeScore": 0,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90
@@ -201451,7 +201423,7 @@
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_3rnAZg",
@@ -201488,7 +201460,7 @@
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_4MACO8",
@@ -201531,7 +201503,7 @@
       },
       "homeScore": 3,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_1jov2C",
@@ -201574,7 +201546,7 @@
       },
       "homeScore": 1,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_0M5Pz1",
@@ -201617,7 +201589,7 @@
       },
       "homeScore": 4,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_1PKq2V",
@@ -201660,7 +201632,7 @@
       },
       "homeScore": 1,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_4TXXCg",
@@ -201703,7 +201675,7 @@
       },
       "homeScore": 0,
       "awayScore": 2,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_40elPe",
@@ -201746,7 +201718,7 @@
       },
       "homeScore": 5,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_0ZgZVI",
@@ -201789,7 +201761,7 @@
       },
       "homeScore": 4,
       "awayScore": 4,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_08lkfg",
@@ -201823,7 +201795,7 @@
       },
       "homeScore": 3,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_398Ugm",
@@ -201857,7 +201829,7 @@
       },
       "homeScore": 0,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90
@@ -201894,7 +201866,7 @@
       },
       "homeScore": 1,
       "awayScore": 2,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90
@@ -201934,7 +201906,7 @@
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_4McNx8",
@@ -201977,7 +201949,7 @@
       },
       "homeScore": 1,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_0k03w6",
@@ -202020,7 +201992,7 @@
       },
       "homeScore": 0,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_0aFyPg",
@@ -202063,7 +202035,7 @@
       },
       "homeScore": 1,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_0vvP0O",
@@ -202106,7 +202078,7 @@
       },
       "homeScore": 1,
       "awayScore": 5,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_38aXX1",
@@ -202149,7 +202121,7 @@
       },
       "homeScore": 0,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_34jUwH",
@@ -202192,7 +202164,7 @@
       },
       "homeScore": 3,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_0toF5d",
@@ -202226,7 +202198,7 @@
       },
       "homeScore": 3,
       "awayScore": 3,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90
@@ -202263,7 +202235,7 @@
       },
       "homeScore": 2,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90
@@ -202303,7 +202275,7 @@
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_3rtQqb",
@@ -202346,7 +202318,7 @@
       },
       "homeScore": 3,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_3qap9x",
@@ -202389,7 +202361,7 @@
       },
       "homeScore": 2,
       "awayScore": 3,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_3vBvLr",
@@ -202432,7 +202404,7 @@
       },
       "homeScore": 1,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_39zXtJ",
@@ -202475,7 +202447,7 @@
       },
       "homeScore": 1,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_47p1ca",
@@ -202518,7 +202490,7 @@
       },
       "homeScore": 0,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_1waD57",
@@ -202561,7 +202533,7 @@
       },
       "homeScore": 0,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_1AvzJo",
@@ -202604,7 +202576,7 @@
       },
       "homeScore": 1,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_2KbgcS",
@@ -202638,7 +202610,7 @@
       },
       "homeScore": 2,
       "awayScore": 5,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90
@@ -202678,7 +202650,7 @@
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_4f73g7",
@@ -202715,7 +202687,7 @@
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_1LWSAq",
@@ -202752,7 +202724,7 @@
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_0B6kF2",
@@ -202836,7 +202808,7 @@
       },
       "homeScore": 3,
       "awayScore": 2,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_04ixCx",
@@ -202920,7 +202892,7 @@
       },
       "homeScore": 0,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_2PtCYr",
@@ -203004,7 +202976,7 @@
       },
       "homeScore": 2,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_18ul5S",
@@ -203088,7 +203060,7 @@
       },
       "homeScore": 2,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_35NS0w",
@@ -203122,7 +203094,7 @@
       },
       "homeScore": 3,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90
@@ -203162,7 +203134,7 @@
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_1MrgIP",
@@ -203246,7 +203218,7 @@
       },
       "homeScore": 3,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_2WvtVu",
@@ -203330,7 +203302,7 @@
       },
       "homeScore": 3,
       "awayScore": 2,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_25yFU8",
@@ -203414,7 +203386,7 @@
       },
       "homeScore": 1,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_3N7OsF",
@@ -203448,7 +203420,7 @@
       },
       "homeScore": 1,
       "awayScore": 3,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90
@@ -203485,7 +203457,7 @@
       },
       "homeScore": 3,
       "awayScore": 4,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90
@@ -203572,7 +203544,7 @@
       },
       "homeScore": 2,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_2fNTjV",
@@ -203656,7 +203628,7 @@
       },
       "homeScore": 1,
       "awayScore": 5,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_1Kxps6",
@@ -203690,7 +203662,7 @@
       },
       "homeScore": 3,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90
@@ -203777,7 +203749,7 @@
       },
       "homeScore": 4,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_2mXps3",
@@ -203861,7 +203833,7 @@
       },
       "homeScore": 0,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_1FnTzR",
@@ -203945,7 +203917,7 @@
       },
       "homeScore": 4,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_3Hzh67",
@@ -203979,7 +203951,7 @@
       },
       "homeScore": 0,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90
@@ -204016,7 +203988,7 @@
       },
       "homeScore": 5,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90
@@ -204053,7 +204025,7 @@
       },
       "homeScore": 8,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90
@@ -204140,7 +204112,7 @@
       },
       "homeScore": 4,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_3pvUaB",
@@ -204224,7 +204196,7 @@
       },
       "homeScore": 2,
       "awayScore": 3,
-      "resultUpdatedAt": "2026-11-28T19:22:38.117709+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     },
     {
       "id": "m_1oxRzF",
@@ -204258,7 +204230,7 @@
       },
       "homeScore": 1,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00",
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00",
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90
@@ -204298,10 +204270,10 @@
       "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
       "elapsed": 90,
-      "resultUpdatedAt": "2026-11-29T00:39:40.519812+00:00"
+      "resultUpdatedAt": "2026-11-29T01:43:46.087762+00:00"
     }
   ],
-  "oddsUpdatedAt": "2026-11-28T19:28:42.424366+00:00",
+  "oddsUpdatedAt": "2026-11-29T01:49:54.538275+00:00",
   "oddsCreditsRemaining": 0,
   "oddsCreditsUsed": 500,
   "oddsErrors": [
@@ -204312,27 +204284,27 @@
     "FL1: 401 Client Error: Unauthorized for url: https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds?apiKey=ca07a7fbaf656cb545abae4fe6dbdf6c&regions=eu&markets=h2h&oddsForma"
   ],
   "oddsCoverage": {
-    "eligible": 83,
-    "visible": 83,
+    "eligible": 82,
+    "visible": 82,
     "excluded": 0,
     "byLeague": {
       "PL": {
-        "eligible": 21,
-        "visible": 21,
+        "eligible": 26,
+        "visible": 26,
         "noCompletePrediction": 0,
         "noFreshActiveMelBet": 0,
         "noMatchingStrategyLine": 0
       },
       "PD": {
-        "eligible": 17,
-        "visible": 17,
+        "eligible": 16,
+        "visible": 16,
         "noCompletePrediction": 0,
         "noFreshActiveMelBet": 0,
         "noMatchingStrategyLine": 0
       },
       "SA": {
-        "eligible": 17,
-        "visible": 17,
+        "eligible": 16,
+        "visible": 16,
         "noCompletePrediction": 0,
         "noFreshActiveMelBet": 0,
         "noMatchingStrategyLine": 0
@@ -204345,8 +204317,8 @@
         "noMatchingStrategyLine": 0
       },
       "FL1": {
-        "eligible": 16,
-        "visible": 16,
+        "eligible": 12,
+        "visible": 12,
         "noCompletePrediction": 0,
         "noFreshActiveMelBet": 0,
         "noMatchingStrategyLine": 0
@@ -204354,7 +204326,7 @@
     }
   },
   "oddsStatus": "ready",
-  "oddsNotice": "В ленте 83 матчей с полным прогнозом и свежей активной линией MelBet.",
+  "oddsNotice": "В ленте 82 матчей с полным прогнозом и свежей активной линией MelBet.",
   "oddsProvider": "API-Sport / MelBet unified snapshots",
   "oddsBookmaker": "melbet"
 }
