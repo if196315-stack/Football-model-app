@@ -91262,12 +91262,12 @@
         {
           "id": "m_0fP1BP",
           "utcDate": "2026-11-30T17:30:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Lecce",
           "away": "Atalanta",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 1,
+          "awayScore": 2,
+          "elapsed": 45,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -91381,7 +91381,10 @@
             "freshnessStatus": "fresh",
             "prematchActive": true,
             "bookmakerUpdateAgeSeconds": 359.709
-          }
+          },
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-11-30T18:33:03.490737+00:00"
         },
         {
           "id": "m_2TYAqN",
@@ -173707,7 +173710,7 @@
         "away": "Atalanta",
         "utcDate": "2026-11-30",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.5180171778893713,
           "x2": 0.7224530446446724,
@@ -173730,8 +173733,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 2,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 45,
+        "resultUpdatedAt": "2026-11-30T18:33:03.490737+00:00"
       },
       "m_2TYAqN": {
         "id": "m_2TYAqN",
