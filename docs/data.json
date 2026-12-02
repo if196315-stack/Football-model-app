@@ -28200,11 +28200,14 @@
           "away": "Coventry City",
           "homeScore": 3,
           "awayScore": 0,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_4AXxqK",
@@ -28214,11 +28217,14 @@
           "away": "Brentford",
           "homeScore": 0,
           "awayScore": 4,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_2a6aiA",
@@ -28228,11 +28234,14 @@
           "away": "Aston Villa",
           "homeScore": 2,
           "awayScore": 2,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_30gNoT",
@@ -28242,11 +28251,14 @@
           "away": "Liverpool",
           "homeScore": 1,
           "awayScore": 1,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_1EvjuD",
@@ -28256,11 +28268,14 @@
           "away": "Newcastle United",
           "homeScore": 0,
           "awayScore": 1,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_38YPw8",
@@ -28270,11 +28285,14 @@
           "away": "Tottenham Hotspur",
           "homeScore": 0,
           "awayScore": 2,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_3ELOjU",
@@ -28284,11 +28302,14 @@
           "away": "AFC Bournemouth",
           "homeScore": 1,
           "awayScore": 2,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_1cmXYH",
@@ -28298,11 +28319,14 @@
           "away": "Hull City",
           "homeScore": 2,
           "awayScore": 3,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_000aNg",
@@ -28312,11 +28336,14 @@
           "away": "Manchester City",
           "homeScore": 2,
           "awayScore": 2,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_2auuWk",
@@ -28326,21 +28353,24 @@
           "away": "Ipswich Town",
           "homeScore": 2,
           "awayScore": 0,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_45PBCV",
           "utcDate": "2026-12-02T19:30:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Manchester City",
           "away": "Leeds United",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 2,
+          "awayScore": 0,
+          "elapsed": 69,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -28365,17 +28395,20 @@
             "modelVersion": "xg-poisson-v2-x2-calibrated",
             "historyMaxDate": "2026-11-22"
           },
-          "predictionWarning": null
+          "predictionWarning": null,
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_1mNrnL",
           "utcDate": "2026-12-02T19:30:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Hull City",
           "away": "Nottingham Forest",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 1,
+          "awayScore": 1,
+          "elapsed": 60,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -28400,17 +28433,20 @@
             "modelVersion": "xg-poisson-v2-x2-calibrated",
             "historyMaxDate": "2026-11-22"
           },
-          "predictionWarning": null
+          "predictionWarning": null,
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_109S60",
           "utcDate": "2026-12-02T19:30:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Chelsea",
           "away": "Crystal Palace",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 0,
+          "awayScore": 1,
+          "elapsed": 70,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -28435,17 +28471,20 @@
             "modelVersion": "xg-poisson-v2-x2-calibrated",
             "historyMaxDate": "2026-11-22"
           },
-          "predictionWarning": null
+          "predictionWarning": null,
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_2ca0e2",
           "utcDate": "2026-12-02T19:30:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Liverpool",
           "away": "Sunderland",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 1,
+          "awayScore": 1,
+          "elapsed": 68,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -28470,17 +28509,20 @@
             "modelVersion": "xg-poisson-v2-x2-calibrated",
             "historyMaxDate": "2026-11-22"
           },
-          "predictionWarning": null
+          "predictionWarning": null,
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_32EZEH",
           "utcDate": "2026-12-02T20:15:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Brentford",
           "away": "Arsenal",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 0,
+          "awayScore": 1,
+          "elapsed": 42,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -28505,17 +28547,20 @@
             "modelVersion": "xg-poisson-v2-x2-calibrated",
             "historyMaxDate": "2026-11-22"
           },
-          "predictionWarning": null
+          "predictionWarning": null,
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_2q2SV8",
           "utcDate": "2026-12-02T20:15:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "AFC Bournemouth",
           "away": "Brighton & Hove Albion",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 0,
+          "awayScore": 0,
+          "elapsed": 42,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -28540,17 +28585,20 @@
             "modelVersion": "xg-poisson-v2-x2-calibrated",
             "historyMaxDate": "2026-11-22"
           },
-          "predictionWarning": null
+          "predictionWarning": null,
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_1J5cPp",
           "utcDate": "2026-12-02T20:15:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Newcastle United",
           "away": "Manchester United",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 1,
+          "awayScore": 0,
+          "elapsed": 42,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -28575,17 +28623,20 @@
             "modelVersion": "xg-poisson-v2-x2-calibrated",
             "historyMaxDate": "2026-11-22"
           },
-          "predictionWarning": null
+          "predictionWarning": null,
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_0clzxH",
           "utcDate": "2026-12-02T20:15:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Aston Villa",
           "away": "Everton",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 0,
+          "awayScore": 1,
+          "elapsed": 41,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -28610,7 +28661,10 @@
             "modelVersion": "xg-poisson-v2-x2-calibrated",
             "historyMaxDate": "2026-11-22"
           },
-          "predictionWarning": null
+          "predictionWarning": null,
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_1sGD9w",
@@ -72956,11 +73010,14 @@
           "away": "Rayo Vallecano",
           "homeScore": 0,
           "awayScore": 1,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_29RFV7",
@@ -72970,11 +73027,14 @@
           "away": "Athletic Club",
           "homeScore": 3,
           "awayScore": 4,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_0Ug8cm",
@@ -72984,11 +73044,14 @@
           "away": "Atlético Madrid",
           "homeScore": 2,
           "awayScore": 3,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_3rnAZg",
@@ -72998,11 +73061,14 @@
           "away": "Deportivo Alavés",
           "homeScore": 1,
           "awayScore": 2,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_33dRGf",
@@ -73012,11 +73078,14 @@
           "away": "Osasuna",
           "homeScore": 1,
           "awayScore": 1,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_4fVjJA",
@@ -73026,11 +73095,14 @@
           "away": "Barcelona",
           "homeScore": 1,
           "awayScore": 5,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_3WXB3J",
@@ -73040,11 +73112,14 @@
           "away": "Villarreal",
           "homeScore": 1,
           "awayScore": 2,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_2Yqjou",
@@ -73054,11 +73129,14 @@
           "away": "Sevilla",
           "homeScore": 2,
           "awayScore": 4,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_3iTvoj",
@@ -73068,11 +73146,14 @@
           "away": "Getafe",
           "homeScore": 0,
           "awayScore": 0,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_44JFxH",
@@ -73082,21 +73163,24 @@
           "away": "Real Madrid",
           "homeScore": 0,
           "awayScore": 4,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_0fuQ35",
           "utcDate": "2026-12-02T20:30:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Barcelona",
           "away": "Atlético Madrid",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 0,
+          "awayScore": 0,
+          "elapsed": 24,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -73121,7 +73205,10 @@
             "modelVersion": "xg-poisson-v2-x2-calibrated",
             "historyMaxDate": "2026-11-22"
           },
-          "predictionWarning": null
+          "predictionWarning": null,
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_3lOups",
@@ -115612,11 +115699,14 @@
           "away": "Parma",
           "homeScore": 3,
           "awayScore": 0,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_1LXkdY",
@@ -115626,11 +115716,14 @@
           "away": "Lazio",
           "homeScore": 1,
           "awayScore": 2,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_1wivS8",
@@ -115640,11 +115733,14 @@
           "away": "Genoa",
           "homeScore": 4,
           "awayScore": 0,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_1HNA3N",
@@ -115654,11 +115750,14 @@
           "away": "Fiorentina",
           "homeScore": 1,
           "awayScore": 0,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_2PpCtR",
@@ -115668,11 +115767,14 @@
           "away": "Napoli",
           "homeScore": 0,
           "awayScore": 0,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_2FQrRd",
@@ -115682,11 +115784,14 @@
           "away": "Monza",
           "homeScore": 4,
           "awayScore": 0,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_45OSSt",
@@ -115696,11 +115801,14 @@
           "away": "Juventus",
           "homeScore": 3,
           "awayScore": 0,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_0fP1BP",
@@ -115710,11 +115818,14 @@
           "away": "Atalanta",
           "homeScore": 1,
           "awayScore": 2,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_2TYAqN",
@@ -115724,11 +115835,14 @@
           "away": "Milan",
           "homeScore": 0,
           "awayScore": 1,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_3cZRHv",
@@ -153656,11 +153770,14 @@
           "away": "Union Berlin",
           "homeScore": 2,
           "awayScore": 1,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_17iYnz",
@@ -153670,11 +153787,14 @@
           "away": "Schalke 04",
           "homeScore": 8,
           "awayScore": 1,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_2u1O22",
@@ -153684,11 +153804,14 @@
           "away": "Elversberg",
           "homeScore": 5,
           "awayScore": 0,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_3Hzh67",
@@ -153698,11 +153821,14 @@
           "away": "Bayern München",
           "homeScore": 0,
           "awayScore": 0,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_3PhJyQ",
@@ -153712,11 +153838,14 @@
           "away": "Eintracht Frankfurt",
           "homeScore": 2,
           "awayScore": 2,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_4WDuqr",
@@ -153726,11 +153855,14 @@
           "away": "RB Leipzig",
           "homeScore": 2,
           "awayScore": 2,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_0MD4hY",
@@ -153740,11 +153872,14 @@
           "away": "Augsburg",
           "homeScore": 0,
           "awayScore": 4,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_2EPZPi",
@@ -153754,11 +153889,14 @@
           "away": "Bayer Leverkusen",
           "homeScore": 1,
           "awayScore": 2,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_3UYsVM",
@@ -191486,11 +191624,14 @@
           "away": "Lens",
           "homeScore": 2,
           "awayScore": 5,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_1LWSAq",
@@ -191500,11 +191641,14 @@
           "away": "Lorient",
           "homeScore": 2,
           "awayScore": 0,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_1m7rKw",
@@ -191514,11 +191658,14 @@
           "away": "Troyes",
           "homeScore": 4,
           "awayScore": 1,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_2UeyHL",
@@ -191528,11 +191675,14 @@
           "away": "Lille",
           "homeScore": 2,
           "awayScore": 1,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_4f73g7",
@@ -191542,11 +191692,14 @@
           "away": "Strasbourg",
           "homeScore": 1,
           "awayScore": 3,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_4g4g9c",
@@ -191556,11 +191709,14 @@
           "away": "Marseille",
           "homeScore": 0,
           "awayScore": 2,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_2M85c1",
@@ -191570,11 +191726,14 @@
           "away": "Rennes",
           "homeScore": 3,
           "awayScore": 2,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_1UrggI",
@@ -191584,11 +191743,14 @@
           "away": "Monaco",
           "homeScore": 1,
           "awayScore": 3,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": null,
-          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG"
+          "predictionWarning": "Недостаточно предматчевой парной истории shot-level xG",
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
         },
         {
           "id": "m_3MY6tQ",
@@ -205549,7 +205711,7 @@
         "away": "Sunderland AFC",
         "utcDate": "2026-12-02T19:30:00Z",
         "predictionCapturedAt": "2026-11-08T09:05:30.365672+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1": 0.5689780033663995,
           "x": 0.2209940742437718,
@@ -205574,8 +205736,12 @@
           "expectedAwayGoals": 1.0774884450162485,
           "strongestSignal": null
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 1,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 68,
+        "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
       },
       "560665": {
         "id": 560665,
@@ -205584,7 +205750,7 @@
         "away": "Crystal Palace FC",
         "utcDate": "2026-12-02T19:30:00Z",
         "predictionCapturedAt": "2026-11-08T09:05:30.365672+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1": 0.52806953466424,
           "x": 0.22107694364320193,
@@ -205616,8 +205782,12 @@
             "baselineMatches": 4556
           }
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 0,
+        "awayScore": 1,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 70,
+        "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
       },
       "560666": {
         "id": 560666,
@@ -205626,7 +205796,7 @@
         "away": "Everton FC",
         "utcDate": "2026-12-02T20:15:00Z",
         "predictionCapturedAt": "2026-11-08T09:05:30.365672+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1": 0.5485210782471233,
           "x": 0.22587501797487067,
@@ -205651,8 +205821,12 @@
           "expectedAwayGoals": 1.1161027564610038,
           "strongestSignal": null
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 0,
+        "awayScore": 1,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 41,
+        "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
       },
       "560667": {
         "id": 560667,
@@ -205661,7 +205835,7 @@
         "away": "Arsenal FC",
         "utcDate": "2026-12-02T20:15:00Z",
         "predictionCapturedAt": "2026-11-08T09:05:30.365672+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1": 0.2301262541316612,
           "x": 0.2311141468892724,
@@ -205686,8 +205860,12 @@
           "expectedAwayGoals": 1.8026105797193617,
           "strongestSignal": null
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 0,
+        "awayScore": 1,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 42,
+        "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
       },
       "560670": {
         "id": 560670,
@@ -205696,7 +205874,7 @@
         "away": "Manchester United FC",
         "utcDate": "2026-12-02T20:15:00Z",
         "predictionCapturedAt": "2026-11-08T09:05:30.365672+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1": 0.3736481190876485,
           "x": 0.22756572153503765,
@@ -205728,8 +205906,12 @@
             "baselineMatches": 4556
           }
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 0,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 42,
+        "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
       },
       "560671": {
         "id": 560671,
@@ -205738,7 +205920,7 @@
         "away": "Brighton & Hove Albion FC",
         "utcDate": "2026-12-02T20:15:00Z",
         "predictionCapturedAt": "2026-11-08T09:05:30.365672+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1": 0.4095311803956129,
           "x": 0.2293368233302829,
@@ -205770,8 +205952,12 @@
             "baselineMatches": 4556
           }
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 0,
+        "awayScore": 0,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 42,
+        "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
       },
       "560676": {
         "id": 560676,
@@ -220518,7 +220704,7 @@
         "away": "Crystal Palace",
         "utcDate": "2026-12-02",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.7175023442933002,
           "x2": 0.4961240103933561,
@@ -220541,8 +220727,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 0,
+        "awayScore": 1,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 70,
+        "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
       },
       "m_45PBCV": {
         "id": "m_45PBCV",
@@ -220551,7 +220741,7 @@
         "away": "Leeds United",
         "utcDate": "2026-12-02",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.7631749926772357,
           "x2": 0.45004749356672274,
@@ -220574,8 +220764,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 2,
+        "awayScore": 0,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 69,
+        "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
       },
       "m_2q2SV8": {
         "id": "m_2q2SV8",
@@ -220584,7 +220778,7 @@
         "away": "Brighton & Hove Albion",
         "utcDate": "2026-12-02",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.6846510701661997,
           "x2": 0.5433725717630977,
@@ -220607,8 +220801,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 0,
+        "awayScore": 0,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 42,
+        "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
       },
       "m_1J5cPp": {
         "id": "m_1J5cPp",
@@ -220617,7 +220815,7 @@
         "away": "Manchester United",
         "utcDate": "2026-12-02",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.6137348752779304,
           "x2": 0.6181913358320985,
@@ -220640,8 +220838,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 0,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 42,
+        "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
       },
       "m_32EZEH": {
         "id": "m_32EZEH",
@@ -220650,7 +220852,7 @@
         "away": "Arsenal",
         "utcDate": "2026-12-02",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.5211295267555567,
           "x2": 0.7527870844786264,
@@ -220673,8 +220875,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 0,
+        "awayScore": 1,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 42,
+        "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
       },
       "m_0clzxH": {
         "id": "m_0clzxH",
@@ -220683,7 +220889,7 @@
         "away": "Everton",
         "utcDate": "2026-12-02",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.6708794814151045,
           "x2": 0.571884804986777,
@@ -220706,8 +220912,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 0,
+        "awayScore": 1,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 41,
+        "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
       },
       "m_1sGD9w": {
         "id": "m_1sGD9w",
@@ -226506,10 +226716,10 @@
         },
         "homeScore": 0,
         "awayScore": 4,
-        "scoreStatusFinal": false,
+        "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
-        "elapsed": 42,
-        "resultUpdatedAt": "2026-12-02T20:47:43.833936+00:00"
+        "elapsed": 90,
+        "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
       },
       "m_0fuQ35": {
         "id": "m_0fuQ35",
@@ -226518,7 +226728,7 @@
         "away": "Atlético Madrid",
         "utcDate": "2026-12-02",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.8738048653369863,
           "x2": 0.253533856620038,
@@ -226541,8 +226751,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 0,
+        "awayScore": 0,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 24,
+        "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
       },
       "m_28uqzt": {
         "id": "m_28uqzt",
@@ -250853,7 +251067,7 @@
         "away": "Nottingham Forest",
         "utcDate": "2026-12-02",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.5863493662361164,
           "x2": 0.6782370407649697,
@@ -250876,8 +251090,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 1,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 60,
+        "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
       },
       "m_2ca0e2": {
         "id": "m_2ca0e2",
@@ -250886,7 +251104,7 @@
         "away": "Sunderland",
         "utcDate": "2026-12-02",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.7325255013704699,
           "x2": 0.49820245901461196,
@@ -250909,8 +251127,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 1,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 68,
+        "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
       },
       "m_0e2RrY": {
         "id": "m_0e2RrY",
@@ -264591,10 +264813,10 @@
       },
       "homeScore": 0,
       "awayScore": 4,
-      "scoreStatusFinal": false,
+      "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
-      "elapsed": 42,
-      "resultUpdatedAt": "2026-12-02T20:47:43.833936+00:00"
+      "elapsed": 90,
+      "resultUpdatedAt": "2026-12-02T20:57:31.728512+00:00"
     },
     {
       "id": "m_4MACO8",
