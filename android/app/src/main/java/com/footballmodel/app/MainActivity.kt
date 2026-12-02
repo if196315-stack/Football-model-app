@@ -2756,6 +2756,49 @@ class MainActivity : Activity() {
             if (BetSettlement.isSettledStatus(bet.optString("status"))) completedBets.add(bet) else openBets.add(bet)
         }
 
+        val marketNames = mapOf(
+            "1x" to "1X",
+            "x2" to "X2",
+            "over25" to "ТБ 2,5",
+            "homeOver15" to "ИТБ 1,5 хозяев",
+            "awayOver15" to "ИТБ 1,5 гостей",
+            "homeOver05" to "ИТБ 0,5 хозяев",
+            "awayOver05" to "ИТБ 0,5 гостей",
+            "bttsYes" to "ОЗ Да",
+            "bttsNo" to "ОЗ Нет",
+            "COUPON" to "Экспресс"
+        )
+        fun marketName(key: String): String = marketNames[key] ?: bets.let { allBets ->
+            (0 until allBets.length()).asSequence()
+                .mapNotNull { allBets.optJSONObject(it) }
+                .firstOrNull { it.optString("marketKey") == key }
+                ?.optString("market")
+                ?.takeIf { it.isNotBlank() }
+        } ?: key
+        val savedMarketFilter = settingsPrefs
+            .getStringSet("history_market_filter_keys", emptySet())
+            .orEmpty()
+            .toSet()
+        val availableMarketKeys = (0 until bets.length())
+            .mapNotNull { bets.optJSONObject(it)?.optString("marketKey")?.takeIf(String::isNotBlank) }
+            .plus(savedMarketFilter)
+            .distinct()
+            .sortedWith(compareBy<String> { marketNames.containsKey(it).not() }.thenBy { marketName(it) })
+        fun matchesMarketFilter(bet: JSONObject): Boolean {
+            if (savedMarketFilter.isEmpty()) return true
+            val key = bet.optString("marketKey")
+            if (key in savedMarketFilter) return true
+            if (key == "COUPON") {
+                val selections = bet.optJSONArray("selections") ?: return false
+                return (0 until selections.length()).any { index ->
+                    selections.optJSONObject(index)?.optString("marketKey") in savedMarketFilter
+                }
+            }
+            return false
+        }
+        val filteredOpenBets = openBets.filter(::matchesMarketFilter)
+        val filteredCompletedBets = completedBets.filter(::matchesMarketFilter)
+
         fun renderBetSection(title: String, items: List<JSONObject>, emptyText: String) {
             if (items.isEmpty()) {
                 val emptySection = card()
@@ -2927,7 +2970,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
         }
         listOf("ОЖИДАЮТ" to "Ожидает расчёта", "COMPLETED" to "Завершённые").forEach { (key, title) ->
-            val count = if (key == "ОЖИДАЮТ") openBets.size else completedBets.size
+            val count = if (key == "ОЖИДАЮТ") filteredOpenBets.size else filteredCompletedBets.size
             val tab = TextView(this).apply {
                 text = "$title · $count"
                 textSize = 12f
@@ -2954,6 +2997,68 @@ class MainActivity : Activity() {
             historyTabs.addView(tab, LinearLayout.LayoutParams(-2, -2).apply { setMargins(0, dp(8), dp(7), dp(12)) })
         }
         matchesContainer.addView(historyTabs)
+
+        val marketFilterRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, dp(4), 0, dp(10))
+        }
+        addText(marketFilterRow, "РЫНКИ", 10, true, muted)
+        val filterButton = TextView(this).apply {
+            text = if (savedMarketFilter.isEmpty()) "Все рынки" else "Выбрано: ${savedMarketFilter.size}"
+            textSize = 11f
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            setPadding(dp(13), dp(10), dp(13), dp(10))
+            setTextColor(if (savedMarketFilter.isEmpty()) muted else Color.rgb(28, 31, 36))
+            background = if (savedMarketFilter.isEmpty()) rounded(surface, 14)
+                else GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                    intArrayOf(Color.rgb(244, 211, 145), Color.rgb(196, 151, 76))).apply {
+                    cornerRadius = dp(14).toFloat()
+                }
+            setOnClickListener {
+                val draftSelection = savedMarketFilter.toMutableSet()
+                val labels = availableMarketKeys.map(::marketName).toTypedArray()
+                val checked = availableMarketKeys.map { it in draftSelection }.toBooleanArray()
+                AlertDialog.Builder(this@MainActivity)
+                    .setTitle("Выбор рынков")
+                    .setMultiChoiceItems(labels, checked) { _, which, isChecked ->
+                        val key = availableMarketKeys[which]
+                        if (isChecked) draftSelection.add(key) else draftSelection.remove(key)
+                    }
+                    .setPositiveButton("Применить") { _, _ ->
+                        val previousScrollY = mainScrollView.scrollY
+                        settingsPrefs.edit()
+                            .putStringSet("history_market_filter_keys", draftSelection.toSet())
+                            .apply()
+                        tabViewCache.clear()
+                        renderedKey = null
+                        animateContentRefresh {
+                            render()
+                            mainScrollView.post { mainScrollView.scrollTo(0, previousScrollY) }
+                        }
+                    }
+                    .setNeutralButton("Все рынки") { _, _ ->
+                        val previousScrollY = mainScrollView.scrollY
+                        settingsPrefs.edit()
+                            .putStringSet("history_market_filter_keys", emptySet())
+                            .apply()
+                        tabViewCache.clear()
+                        renderedKey = null
+                        animateContentRefresh {
+                            render()
+                            mainScrollView.post { mainScrollView.scrollTo(0, previousScrollY) }
+                        }
+                    }
+                    .setNegativeButton("Отмена", null)
+                    .show()
+            }
+        }
+        marketFilterRow.addView(filterButton, LinearLayout.LayoutParams(-2, -2).apply {
+            setMargins(dp(10), 0, 0, 0)
+        })
+        matchesContainer.addView(marketFilterRow)
+
         if (selectedHistoryTab == "ОЖИДАЮТ") {
             val sortRow = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -3002,19 +3107,19 @@ class MainActivity : Activity() {
             // Resolve and parse each kickoff once instead of doing match lookup
             // from inside the O(n log n) sort comparator.
             val sortedOpenBets = if (selectedSort == "created") {
-                openBets.sortedWith(byCreated)
+                filteredOpenBets.sortedWith(byCreated)
             } else {
-                openBets.map { it to betKickoffTimestamp(it) }
+                filteredOpenBets.map { it to betKickoffTimestamp(it) }
                     .sortedWith(compareBy<Pair<JSONObject, Long?>> { it.second ?: Long.MAX_VALUE }
                         .thenBy { it.first.optLong("createdAt", Long.MAX_VALUE) })
                     .map { it.first }
             }
-            renderBetSection("ОТКРЫТЫЕ СТАВКИ", sortedOpenBets,
-                "Ставок, ожидающих расчёта, пока нет.")
+            renderBetSection("ОТКРЫТЫЕ СТАВКИ", sortedOpenBets.filter(::matchesMarketFilter),
+                if (savedMarketFilter.isEmpty()) "Ставок, ожидающих расчёта, пока нет." else "Нет открытых ставок по выбранным рынкам.")
         } else {
             // Completed history: newest match kickoff first. Resolve each timestamp once;
             // undated records stay at the bottom, with creation time and id as tie-breakers.
-            val sortedCompletedBets = completedBets.map { it to betKickoffTimestamp(it) }
+            val sortedCompletedBets = filteredCompletedBets.map { it to betKickoffTimestamp(it) }
                 .sortedWith(
                     compareByDescending<Pair<JSONObject, Long?>> { it.second ?: Long.MIN_VALUE }
                         .thenByDescending { it.first.optLong("createdAt", 0L) }
@@ -3022,7 +3127,7 @@ class MainActivity : Activity() {
                 )
                 .map { it.first }
             renderBetSection("ЗАВЕРШЁННЫЕ", sortedCompletedBets,
-                "Завершённых ставок пока нет.")
+                if (savedMarketFilter.isEmpty()) "Завершённых ставок пока нет." else "Нет завершённых ставок по выбранным рынкам.")
         }
     }
 
