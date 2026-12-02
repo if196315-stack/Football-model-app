@@ -4582,7 +4582,7 @@ class MainActivity : Activity() {
         val openSignals = if (savedTopMarketFilter.isEmpty()) allOpenSignals else
             allOpenSignals.filter { entry ->
                 val (item, signal, _) = entry
-                marketKeyForAutoSignal(signal, item.first) in savedTopMarketFilter
+                marketKeyForAutoSignal(signal, item.first)?.let { it in savedTopMarketFilter } == true
             }
 
         val marketFilterRow = LinearLayout(this).apply {
