@@ -28351,12 +28351,12 @@
         {
           "id": "m_2auuWk",
           "utcDate": "2026-12-01T20:00:00Z",
-          "status": "IN_PLAY",
+          "status": "FINISHED",
           "home": "Coventry City",
           "away": "Ipswich Town",
-          "homeScore": 1,
+          "homeScore": 2,
           "awayScore": 0,
-          "elapsed": 45,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -28382,9 +28382,9 @@
             "historyMaxDate": "2026-11-22"
           },
           "predictionWarning": null,
-          "scoreStatusFinal": false,
+          "scoreStatusFinal": true,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-12-01T21:00:29.328643+00:00"
+          "resultUpdatedAt": "2026-12-02T00:22:11.332966+00:00"
         },
         {
           "id": "m_45PBCV",
@@ -254092,7 +254092,7 @@
         "away": "Ipswich Town",
         "utcDate": "2026-12-01",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "IN_PLAY",
+        "status": "FINISHED",
         "prediction": {
           "1x": 0.7405258565887811,
           "x2": 0.4926736632782148,
@@ -254115,12 +254115,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": 1,
+        "homeScore": 2,
         "awayScore": 0,
-        "scoreStatusFinal": false,
+        "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
-        "elapsed": 45,
-        "resultUpdatedAt": "2026-12-01T21:00:29.328643+00:00"
+        "elapsed": 90,
+        "resultUpdatedAt": "2026-12-02T00:22:11.332966+00:00"
       },
       "m_1mNrnL": {
         "id": "m_1mNrnL",
@@ -269989,6 +269989,43 @@
       "resultProvider": "API-Sport",
       "elapsed": 90,
       "resultUpdatedAt": "2026-12-01T20:51:39.429531+00:00"
+    },
+    {
+      "id": "m_2auuWk",
+      "league": "Англия · Премьер-лига",
+      "home": "Coventry City",
+      "away": "Ipswich Town",
+      "utcDate": "2026-12-01",
+      "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
+      "status": "FINISHED",
+      "prediction": {
+        "1x": 0.7405258565887811,
+        "x2": 0.4926736632782148,
+        "over15": 0.7690809904208267,
+        "over25": 0.5307692735221994,
+        "over35": 0.3082706953572101,
+        "homeOver05": 0.8110410912924102,
+        "homeOver15": 0.4961929010186191,
+        "homeOver25": 0.2338888276179779,
+        "homeOver35": 0.08820289802179657,
+        "awayOver05": 0.6784845697275047,
+        "awayOver15": 0.31365787884882246,
+        "awayOver25": 0.10667167873910445,
+        "awayOver35": 0.028381926176186595,
+        "bttsYes": 0.5502788658568569,
+        "bttsNo": 0.4497211341431431,
+        "expectedHomeGoals": 1.666226,
+        "expectedAwayGoals": 1.13471,
+        "strongestSignal": null,
+        "modelVersion": "xg-poisson-v2-x2-calibrated",
+        "historyMaxDate": "2026-11-22"
+      },
+      "homeScore": 2,
+      "awayScore": 0,
+      "scoreStatusFinal": true,
+      "resultProvider": "API-Sport",
+      "elapsed": 90,
+      "resultUpdatedAt": "2026-12-02T00:22:11.332966+00:00"
     },
     {
       "id": "m_1MrgIP",
