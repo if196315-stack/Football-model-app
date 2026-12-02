@@ -4542,7 +4542,7 @@ class MainActivity : Activity() {
         // Render one independent card for each eligible market. Keep the match
         // chronology from collectAiCandidates; within the same kickoff, Kelly order
         // from eligibleTopSignals puts the strongest market first; cards remain chronological.
-        val openSignals = sorted.flatMap { item ->
+        val allOpenSignals = sorted.flatMap { item ->
             val (match, league, bundle) = item
             val signals = mutableListOf<JSONObject>()
             bundle.optJSONObject("primary")?.let { signals.add(it) }
@@ -4558,6 +4558,98 @@ class MainActivity : Activity() {
                 Triple(item, signal, signals.indexOf(signal) == 0)
             }
         }
+        val topMarketNames = linkedMapOf(
+            "1x" to "1X",
+            "x2" to "X2",
+            "over25" to "ТБ 2,5",
+            "homeOver15" to "ИТБ 1,5 хозяев",
+            "awayOver15" to "ИТБ 1,5 гостей",
+            "homeOver05" to "ИТБ 0,5 хозяев",
+            "awayOver05" to "ИТБ 0,5 гостей",
+            "bttsYes" to "ОЗ Да",
+            "bttsNo" to "ОЗ Нет"
+        )
+        val savedTopMarketFilter = settingsPrefs
+            .getStringSet("top_market_filter_keys", emptySet())
+            .orEmpty()
+            .toSet()
+        val availableTopMarketKeys = (allOpenSignals.mapNotNull { entry ->
+            val (item, signal, _) = entry
+            marketKeyForAutoSignal(signal, item.first)
+        } + savedTopMarketFilter).distinct()
+            .sortedWith(compareBy<String> { topMarketNames.containsKey(it).not() }
+                .thenBy { topMarketNames[it] ?: it })
+        val openSignals = if (savedTopMarketFilter.isEmpty()) allOpenSignals else
+            allOpenSignals.filter { entry ->
+                val (item, signal, _) = entry
+                marketKeyForAutoSignal(signal, item.first) in savedTopMarketFilter
+            }
+
+        val marketFilterRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, dp(4), 0, dp(10))
+        }
+        addText(marketFilterRow, "РЫНКИ", 10, true, muted)
+        val topFilterButton = TextView(this).apply {
+            text = if (savedTopMarketFilter.isEmpty()) "Все рынки" else "Выбрано: ${savedTopMarketFilter.size}"
+            textSize = 11f
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            setPadding(dp(13), dp(10), dp(13), dp(10))
+            setTextColor(if (savedTopMarketFilter.isEmpty()) muted else Color.rgb(28, 31, 36))
+            background = if (savedTopMarketFilter.isEmpty()) rounded(surface, 14)
+                else GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                    intArrayOf(Color.rgb(244, 211, 145), Color.rgb(196, 151, 76))).apply {
+                    cornerRadius = dp(14).toFloat()
+                }
+            setOnClickListener {
+                val draftSelection = savedTopMarketFilter.toMutableSet()
+                val labels = availableTopMarketKeys.map { topMarketNames[it] ?: it }.toTypedArray()
+                val checked = availableTopMarketKeys.map { it in draftSelection }.toBooleanArray()
+                AlertDialog.Builder(this@MainActivity)
+                    .setTitle("Рынки ТОП")
+                    .setMultiChoiceItems(labels, checked) { _, which, isChecked ->
+                        val key = availableTopMarketKeys[which]
+                        if (isChecked) draftSelection.add(key) else draftSelection.remove(key)
+                    }
+                    .setPositiveButton("Применить") { _, _ ->
+                        val previousScrollY = mainScrollView.scrollY
+                        settingsPrefs.edit()
+                            .putStringSet("top_market_filter_keys", draftSelection.toSet())
+                            .apply()
+                        tabViewCache.remove("desk|ОЖИДАЮТ")
+                        tabViewCache.remove("desk|OPEN")
+                        tabViewCache.remove("desk|PENDING")
+                        renderedKey = null
+                        animateContentRefresh {
+                            render()
+                            mainScrollView.post { mainScrollView.scrollTo(0, previousScrollY) }
+                        }
+                    }
+                    .setNeutralButton("Все рынки") { _, _ ->
+                        val previousScrollY = mainScrollView.scrollY
+                        settingsPrefs.edit()
+                            .putStringSet("top_market_filter_keys", emptySet())
+                            .apply()
+                        tabViewCache.remove("desk|ОЖИДАЮТ")
+                        tabViewCache.remove("desk|OPEN")
+                        tabViewCache.remove("desk|PENDING")
+                        renderedKey = null
+                        animateContentRefresh {
+                            render()
+                            mainScrollView.post { mainScrollView.scrollTo(0, previousScrollY) }
+                        }
+                    }
+                    .setNegativeButton("Отмена", null)
+                    .show()
+            }
+        }
+        marketFilterRow.addView(topFilterButton, LinearLayout.LayoutParams(-2, -2).apply {
+            setMargins(dp(10), 0, 0, 0)
+        })
+        matchesContainer.addView(marketFilterRow)
+
         var openSignalsCount = openSignals.size
         val openIntroCountView = label("НОВЫЕ СИГНАЛЫ · $openSignalsCount", 10, true, gold).apply {
             typeface = Typeface.MONOSPACE
