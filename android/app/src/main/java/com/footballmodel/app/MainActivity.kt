@@ -2791,7 +2791,7 @@ class MainActivity : Activity() {
             if (key == "COUPON") {
                 val selections = bet.optJSONArray("selections") ?: return false
                 return (0 until selections.length()).any { index ->
-                    selections.optJSONObject(index)?.optString("marketKey") in savedMarketFilter
+                    selections.optJSONObject(index)?.optString("marketKey").orEmpty() in savedMarketFilter
                 }
             }
             return false
