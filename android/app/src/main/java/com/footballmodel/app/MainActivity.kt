@@ -2315,7 +2315,6 @@ class MainActivity : Activity() {
             risk.addView(runRow)
 
             terminalBreakdown(matchesContainer, "РЕЗУЛЬТАТЫ ПО РЫНКАМ", report.byMarket, 12, true)
-            renderMarketProbabilityRoi(matchesContainer, "ROI ПО РЫНКАМ И ВЕРОЯТНОСТЯМ", topRoiRows, "TOP")
         }
         restorePendingStatsScrollPosition()
     }
