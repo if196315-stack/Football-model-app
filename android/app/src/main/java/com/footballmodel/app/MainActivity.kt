@@ -1261,6 +1261,13 @@ class MainActivity : Activity() {
     private fun selectTab(tab: String) {
         if (currentTab == tab) return
         if (tab == "matches" && !isLineSectionVisible()) return
+        if (tab == "stats") {
+            // Every fresh entry starts from TOP / all-time, without changing the shared market filter.
+            selectedStatsSource = "TOP"
+            selectedStatsPeriod = "ALL"
+            tabViewCache.remove("stats|ALL")
+            tabScrollPositions.remove("stats|ALL")
+        }
         val availableTabs = navigationTabs()
         currentTab = tab
         val generation = ++tabRenderGeneration
@@ -1502,8 +1509,8 @@ class MainActivity : Activity() {
     @Volatile private var statsMetricsError: String? = null
     private val statsCalculationInProgress = AtomicBoolean(false)
     private var selectedStatsPeriod = "ALL"
-    // Include all saved single bets by default, including imported UEFA paper rows.
-    private var selectedStatsSource = "ALL"
+    // Open the statistics screen on the TOP report by default.
+    private var selectedStatsSource = "TOP"
     private data class StatsBetInput(
         val id: String, val betDay: String, val date: String, val createdAt: Long,
         val source: String, val status: String, val stake: Double, val odds: Double,
