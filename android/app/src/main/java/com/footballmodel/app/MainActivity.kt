@@ -2244,7 +2244,7 @@ class MainActivity : Activity() {
             }
             val pendingSummary = BetAnalyticsCalculator.summarizePendingTop(topPendingRecords)
             val second = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            terminalMetric(second, "ОБОРОТ", fmt(summaryOverall.turnover), Color.WHITE)
+            terminalMetric(second, "В ОБОРОТЕ", fmt(summaryOverall.turnover), Color.WHITE)
             terminalMetric(second, "СРЕДНИЙ КЭФ.", if (summaryOverall.averageOdds > 0) String.format(Locale.US, "%.2f", summaryOverall.averageOdds) else "—", Color.WHITE)
             terminalMetric(second, "ОТКРЫТЫЕ СТАВКИ", pendingSummary.count.toString(), gold)
             hero.addView(second)
