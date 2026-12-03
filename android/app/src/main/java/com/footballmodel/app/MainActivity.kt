@@ -2303,13 +2303,15 @@ class MainActivity : Activity() {
                 chartTopDaily.map { (day, totals) -> AnalyticsPoint(day, totals.first, totals.second) })
             val risk = terminalSection(matchesContainer, "РИСКИ И СЕРИИ", "МАКСИМАЛЬНАЯ ПРОСАДКА ПРИБЫЛИ · НЕ ИЗМЕНЕНИЕ ДЕНЕЖНОГО БАЛАНСА")
             val riskRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            terminalMetric(riskRow, "МАКС. ПРОСАДКА", fmt(report.maxDrawdown), Color.rgb(210, 112, 108))
-            terminalMetric(riskRow, "ПРОСАДКА, %", String.format(Locale.US, "%.1f%%", report.maxDrawdownPercent), Color.rgb(210, 112, 108))
-            terminalMetric(riskRow, "ТЕКУЩАЯ СЕРИЯ", report.currentStreak, Color.WHITE)
+            // Risk and streak metrics use the same filtered TOP report as the
+            // overall-result card, so all statistics blocks stay in sync.
+            terminalMetric(riskRow, "МАКС. ПРОСАДКА", fmt(summaryReport.maxDrawdown), Color.rgb(210, 112, 108))
+            terminalMetric(riskRow, "ПРОСАДКА, %", String.format(Locale.US, "%.1f%%", summaryReport.maxDrawdownPercent), Color.rgb(210, 112, 108))
+            terminalMetric(riskRow, "ТЕКУЩАЯ СЕРИЯ", summaryReport.currentStreak, Color.WHITE)
             risk.addView(riskRow)
             val runRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            terminalMetric(runRow, "ЛУЧШАЯ СЕРИЯ ПОБЕД", report.longestWinStreak.toString(), accent)
-            terminalMetric(runRow, "ХУДШАЯ СЕРИЯ ПОРАЖЕНИЙ", report.longestLossStreak.toString(), Color.rgb(210, 112, 108))
+            terminalMetric(runRow, "ЛУЧШАЯ СЕРИЯ ПОБЕД", summaryReport.longestWinStreak.toString(), accent)
+            terminalMetric(runRow, "ХУДШАЯ СЕРИЯ ПОРАЖЕНИЙ", summaryReport.longestLossStreak.toString(), Color.rgb(210, 112, 108))
             risk.addView(runRow)
 
             terminalBreakdown(matchesContainer, "РЕЗУЛЬТАТЫ ПО РЫНКАМ", report.byMarket, 12, true)
