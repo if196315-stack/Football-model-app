@@ -2206,7 +2206,6 @@ class MainActivity : Activity() {
             terminalMetric(heroRow, "РАССЧИТАНО", summaryOverall.settled.toString(), Color.WHITE)
             hero.addView(heroRow)
             val topRoiRows = mutableListOf<JSONObject>()
-            val topPendingRecords = mutableListOf<AnalyticsBet>()
             for (index in 0 until bets.length()) {
                 val bet = bets.optJSONObject(index) ?: continue
                 if (!bet.optString("source").equals("AI_MANUAL", ignoreCase = true)) continue
@@ -2221,16 +2220,6 @@ class MainActivity : Activity() {
                 } else StatsPredictionScope.matchDateMillis(bet.optString("date"))
                 val day = periodDate ?: continue
                 if (day !in periodBounds.first..periodBounds.second) continue
-                if (status == "PENDING" &&
-                    (savedChartMarketFilter.isEmpty() || bet.optString("marketKey") in savedChartMarketFilter)) {
-                    topPendingRecords.add(AnalyticsBet(
-                        bet.optString("id"), day, bet.optString("source"), status,
-                        bet.optDouble("stake", Double.NaN), bet.optDouble("odds", Double.NaN),
-                        bet.optString("market"), bet.optString("league"),
-                        bet.optString("marketKey") == "COUPON",
-                        marketKey = bet.optString("marketKey")
-                    ))
-                }
                 if (bet.optString("marketKey") !in statsRoiMarketLabels.keys) continue
                 if (bet.optString("marketKey") == "COUPON") continue
                 val odds = bet.optDouble("odds", Double.NaN)
@@ -2242,7 +2231,11 @@ class MainActivity : Activity() {
                     .put("odds", odds).put("stake", stake).put("status", status)
                     .put("result", when (status) { "WON" -> "WIN"; "LOST" -> "LOSS"; "PUSH" -> "PUSH"; else -> "" }))
             }
-            val pendingSummary = BetAnalyticsCalculator.summarizePendingTop(topPendingRecords)
+            // Reuse the exact TOP-eligible, period-scoped and market-filtered snapshot
+            // used by the overall result so pending counts cannot drift from turnover.
+            val pendingSummary = BetAnalyticsCalculator.summarizePendingTop(
+                filteredTopRecords.filter { it.status == "PENDING" }
+            )
             val second = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             terminalMetric(second, "В ОБОРОТЕ", fmt(summaryOverall.turnover), Color.WHITE)
             terminalMetric(second, "СРЕДНИЙ КЭФ.", if (summaryOverall.averageOdds > 0) String.format(Locale.US, "%.2f", summaryOverall.averageOdds) else "—", Color.WHITE)
