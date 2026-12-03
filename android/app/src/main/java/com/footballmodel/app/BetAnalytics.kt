@@ -176,13 +176,15 @@ internal object BetAnalyticsCalculator {
     }
 
     /**
-     * Summarize only valid, unique, open TOP singles from active markets.
-     * Count, gross payout and net profit deliberately share one eligibility rule.
+     * Summarize valid, unique, open TOP singles from active markets.
+     * Uses the same TOP source eligibility as calculate(): AI_MANUAL, UEFA_PAPER,
+     * or an explicitly selected TOP signal. Count and payout share one rule.
      */
     fun summarizePendingTop(records: List<AnalyticsBet>, from: Long = Long.MIN_VALUE, to: Long = Long.MAX_VALUE): PendingTopSummary {
         val unique = LinkedHashMap<String, AnalyticsBet>()
         records.forEach { bet ->
-            if (!bet.source.equals("AI_MANUAL", true) ||
+            if (!(bet.source.equals("AI_MANUAL", true) ||
+                    bet.source.equals("UEFA_PAPER", true) || bet.isTopSignal) ||
                 !bet.status.equals("PENDING", true) ||
                 bet.isCoupon ||
                 !ActiveMarketRules.contains(bet.marketKey) ||
