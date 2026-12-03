@@ -2254,13 +2254,13 @@ class MainActivity : Activity() {
             hero.addView(pendingPotential)
             hero.addView(label("Открытые ставки и возможная выплата рассчитаны за выбранный период по тем же правилам отбора, что и статистика ТОП.", 9, false, muted))
             val bankRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            terminalMetric(bankRow, "СРЕДНЯЯ СТАВКА", if (report.overall.averageStake > 0) fmt(report.overall.averageStake) else "—", Color.WHITE)
-            terminalMetric(bankRow, "РАСЧЁТНЫЙ БАНК", if (hasInitialBankroll()) fmt(currentBankroll()) else "НЕ ЗАДАН", gold)
+            terminalMetric(bankRow, "СРЕДНЯЯ СТАВКА", if (summaryOverall.averageStake > 0) fmt(summaryOverall.averageStake) else "—", Color.WHITE)
+            terminalMetric(bankRow, "ТЕКУЩАЯ СЕРИЯ", summaryReport.currentStreak, Color.WHITE)
             hero.addView(bankRow)
-            hero.addView(label(
-                "Это текущий остаток: стартовый банк + чистая прибыль рассчитанных ставок − проигранные и зарезервированные открытые ставки. Считается по всем ставкам за всё время и не меняется при выборе периода.",
-                9, false, muted
-            ))
+            val streakRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            terminalMetric(streakRow, "ЛУЧШАЯ СЕРИЯ ПОБЕД", summaryReport.longestWinStreak.toString(), accent)
+            terminalMetric(streakRow, "ХУДШАЯ СЕРИЯ ПОРАЖЕНИЙ", summaryReport.longestLossStreak.toString(), Color.rgb(210, 112, 108))
+            hero.addView(streakRow)
 
             // Rebuild only the chart series from the same eligible settled TOP records,
             // adding the market predicate without changing the report or its other metrics.
@@ -2301,18 +2301,7 @@ class MainActivity : Activity() {
             }
             addTerminalEquityChart(matchesContainer,
                 chartTopDaily.map { (day, totals) -> AnalyticsPoint(day, totals.first, totals.second) })
-            val risk = terminalSection(matchesContainer, "РИСКИ И СЕРИИ", "МАКСИМАЛЬНАЯ ПРОСАДКА ПРИБЫЛИ · НЕ ИЗМЕНЕНИЕ ДЕНЕЖНОГО БАЛАНСА")
-            val riskRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            // Risk and streak metrics use the same filtered TOP report as the
-            // overall-result card, so all statistics blocks stay in sync.
-            terminalMetric(riskRow, "МАКС. ПРОСАДКА", fmt(summaryReport.maxDrawdown), Color.rgb(210, 112, 108))
-            terminalMetric(riskRow, "ПРОСАДКА, %", String.format(Locale.US, "%.1f%%", summaryReport.maxDrawdownPercent), Color.rgb(210, 112, 108))
-            terminalMetric(riskRow, "ТЕКУЩАЯ СЕРИЯ", summaryReport.currentStreak, Color.WHITE)
-            risk.addView(riskRow)
-            val runRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            terminalMetric(runRow, "ЛУЧШАЯ СЕРИЯ ПОБЕД", summaryReport.longestWinStreak.toString(), accent)
-            terminalMetric(runRow, "ХУДШАЯ СЕРИЯ ПОРАЖЕНИЙ", summaryReport.longestLossStreak.toString(), Color.rgb(210, 112, 108))
-            risk.addView(runRow)
+
 
             terminalBreakdown(matchesContainer, "РЕЗУЛЬТАТЫ ПО РЫНКАМ", report.byMarket, 12, true)
         }
