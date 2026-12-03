@@ -2015,6 +2015,67 @@ class MainActivity : Activity() {
             }
             controls.addView(row)
         }
+
+        // This preference is intentionally separate from the TOP and BETS screen filters.
+        val savedChartMarketFilter = settingsPrefs
+            .getStringSet("stats_chart_market_filter_keys", emptySet())
+            .orEmpty()
+            .toSet()
+        val chartMarketRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, dp(4), 0, dp(2))
+        }
+        addText(chartMarketRow, "РЫНКИ ГРАФИКА", 9, true, muted)
+        val chartMarketButton = TextView(this).apply {
+            text = if (savedChartMarketFilter.isEmpty()) "Все рынки" else "Выбрано: ${savedChartMarketFilter.size}"
+            textSize = 10f
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            setPadding(dp(12), dp(9), dp(12), dp(9))
+            setTextColor(if (savedChartMarketFilter.isEmpty()) muted else Color.rgb(28, 31, 36))
+            background = if (savedChartMarketFilter.isEmpty()) rounded(surface, 14)
+                else GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                    intArrayOf(Color.rgb(244, 211, 145), Color.rgb(196, 151, 76))).apply {
+                    cornerRadius = dp(14).toFloat()
+                }
+            setOnClickListener {
+                val keys = statsRoiMarketLabels.keys.toList()
+                val draft = savedChartMarketFilter.toMutableSet()
+                val labels = keys.map { statsRoiMarketLabels[it] ?: it }.toTypedArray()
+                val checked = keys.map { it in draft }.toBooleanArray()
+                AlertDialog.Builder(this@MainActivity)
+                    .setTitle("Рынки графика")
+                    .setMultiChoiceItems(labels, checked) { _, which, isChecked ->
+                        if (isChecked) draft.add(keys[which]) else draft.remove(keys[which])
+                    }
+                    .setPositiveButton("Применить") { _, _ ->
+                        val previousScrollY = mainScrollView.scrollY
+                        settingsPrefs.edit().putStringSet("stats_chart_market_filter_keys", draft.toSet()).apply()
+                        renderedKey = null
+                        animateContentRefresh {
+                            render()
+                            mainScrollView.post { mainScrollView.scrollTo(0, previousScrollY) }
+                        }
+                    }
+                    .setNeutralButton("Все рынки") { _, _ ->
+                        val previousScrollY = mainScrollView.scrollY
+                        settingsPrefs.edit().putStringSet("stats_chart_market_filter_keys", emptySet()).apply()
+                        renderedKey = null
+                        animateContentRefresh {
+                            render()
+                            mainScrollView.post { mainScrollView.scrollTo(0, previousScrollY) }
+                        }
+                    }
+                    .setNegativeButton("Отмена", null)
+                    .show()
+            }
+        }
+        chartMarketRow.addView(chartMarketButton, LinearLayout.LayoutParams(-2, -2).apply {
+            setMargins(dp(10), 0, 0, 0)
+        })
+        controls.addView(chartMarketRow)
+
         val report = cached!!.current
         if (selectedStatsSource == "TOP") statsBetCalculationError?.let { code ->
             val warning = terminalSection(matchesContainer, "ПРЕДУПРЕЖДЕНИЕ О ДАННЫХ")
@@ -2082,6 +2143,8 @@ class MainActivity : Activity() {
             // records and eligibility rules used by the market ROI breakdown below.
             val dailyRoiTotals = sortedMapOf<Long, Pair<Double, Double>>()
             roiRows.forEach { row ->
+                val marketKey = row.optString("market_key")
+                if (savedChartMarketFilter.isNotEmpty() && marketKey !in savedChartMarketFilter) return@forEach
                 val probability = row.optDouble("model_probability", Double.NaN)
                 val price = row.optDouble("price", Double.NaN)
                 val profitUnits = row.optDouble("profit_units", Double.NaN)
@@ -2163,7 +2226,44 @@ class MainActivity : Activity() {
                 9, false, muted
             ))
 
-            addTerminalEquityChart(matchesContainer, report.overall.points)
+            // Rebuild only the chart series from the same eligible settled TOP records,
+            // adding the market predicate without changing the report or its other metrics.
+            val chartTopDaily = sortedMapOf<Long, Pair<Double, Double>>()
+            val chartTopSelections = topPredictionSelections()
+            val chartTopSeen = mutableSetOf<String>()
+            for (index in 0 until bets.length()) {
+                val bet = bets.optJSONObject(index) ?: continue
+                val source = bet.optString("source")
+                val marketKey = bet.optString("marketKey")
+                val matchId = bet.optString("matchId").trim()
+                val isTopSignal = matchId.isNotBlank() &&
+                    StatsPredictionScope.key(matchId, marketKey) in chartTopSelections
+                if (source.equals("AI_AUTO", true) ||
+                    !(source.equals("AI_MANUAL", true) || source.equals("UEFA_PAPER", true) || isTopSignal)) continue
+                if (marketKey !in statsRoiMarketLabels.keys ||
+                    (savedChartMarketFilter.isNotEmpty() && marketKey !in savedChartMarketFilter)) continue
+                if (bet.optString("marketKey") == "COUPON") continue
+                val status = bet.optString("status").uppercase(Locale.ROOT)
+                if (status !in setOf("WON", "LOST", "PUSH")) continue
+                val day = StatsPredictionScope.matchDateMillis(bet.optString("date")) ?: continue
+                if (day !in periodBounds.first..periodBounds.second) continue
+                val odds = bet.optDouble("odds", Double.NaN)
+                val stake = bet.optDouble("stake", Double.NaN)
+                if (!odds.isFinite() || odds <= 1.0 || !stake.isFinite() || stake <= 0.0) continue
+                val id = bet.optString("id").ifBlank {
+                    "${day}|${source}|${status}|${stake}|${odds}|${marketKey}|${bet.optString("league")}"
+                }
+                if (!chartTopSeen.add(id)) continue
+                val profit = when (status) {
+                    "WON" -> stake * (odds - 1.0)
+                    "LOST" -> -stake
+                    else -> 0.0
+                }
+                val previous = chartTopDaily[day] ?: (0.0 to 0.0)
+                chartTopDaily[day] = (previous.first + profit) to (previous.second + stake)
+            }
+            addTerminalEquityChart(matchesContainer,
+                chartTopDaily.map { (day, totals) -> AnalyticsPoint(day, totals.first, totals.second) })
             val risk = terminalSection(matchesContainer, "РИСКИ И СЕРИИ", "МАКСИМАЛЬНАЯ ПРОСАДКА ПРИБЫЛИ · НЕ ИЗМЕНЕНИЕ ДЕНЕЖНОГО БАЛАНСА")
             val riskRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             terminalMetric(riskRow, "МАКС. ПРОСАДКА", fmt(report.maxDrawdown), Color.rgb(210, 112, 108))
