@@ -2240,7 +2240,7 @@ class MainActivity : Activity() {
                     StatsPredictionScope.key(matchId, marketKey) in chartTopSelections
                 if (source.equals("AI_AUTO", true) ||
                     !(source.equals("AI_MANUAL", true) || source.equals("UEFA_PAPER", true) || isTopSignal)) continue
-                if (marketKey !in statsRoiMarketLabels.keys ||
+                if (marketKey.isBlank() ||
                     (savedChartMarketFilter.isNotEmpty() && marketKey !in savedChartMarketFilter)) continue
                 if (bet.optString("marketKey") == "COUPON") continue
                 val status = bet.optString("status").uppercase(Locale.ROOT)
@@ -2250,8 +2250,9 @@ class MainActivity : Activity() {
                 val odds = bet.optDouble("odds", Double.NaN)
                 val stake = bet.optDouble("stake", Double.NaN)
                 if (!odds.isFinite() || odds <= 1.0 || !stake.isFinite() || stake <= 0.0) continue
+                val isCoupon = marketKey == "COUPON"
                 val id = bet.optString("id").ifBlank {
-                    "${day}|${source}|${status}|${stake}|${odds}|${marketKey}|${bet.optString("league")}"
+                    "${day}|${source}|${status}|${stake}|${odds}|${bet.optString("market")}|${bet.optString("league")}|${isCoupon}"
                 }
                 if (!chartTopSeen.add(id)) continue
                 val profit = when (status) {
