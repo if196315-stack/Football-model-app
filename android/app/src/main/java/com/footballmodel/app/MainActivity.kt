@@ -2160,16 +2160,51 @@ class MainActivity : Activity() {
                 showRoi = true)
             renderMarketProbabilityRoi(matchesContainer, "ROI ПО РЫНКАМ И ВЕРОЯТНОСТЯМ", roiRows, "ALL")
         } else {
+            val periodBounds = statsPeriodBounds(selectedStatsPeriod, now)
+            // Apply the same independent market selection to the TOP summary card.
+            // Rebuild its report from the exact TOP-eligible bet snapshot; leave the
+            // main report untouched so risk history and the full market breakdown stay intact.
+            val filteredTopRecords = mutableListOf<AnalyticsBet>()
+            val summaryTopSelections = topPredictionSelections()
+            for (index in 0 until bets.length()) {
+                val bet = bets.optJSONObject(index) ?: continue
+                val source = bet.optString("source")
+                val marketKey = bet.optString("marketKey")
+                val matchId = bet.optString("matchId").trim()
+                val isTopSignal = matchId.isNotBlank() &&
+                    StatsPredictionScope.key(matchId, marketKey) in summaryTopSelections
+                if (source.equals("AI_AUTO", true) ||
+                    !(source.equals("AI_MANUAL", true) || source.equals("UEFA_PAPER", true) || isTopSignal)) continue
+                if (savedChartMarketFilter.isNotEmpty() && marketKey !in savedChartMarketFilter) continue
+                val status = bet.optString("status").uppercase(Locale.ROOT)
+                val day = if (status == "PENDING") {
+                    StatsPredictionScope.matchDateMillis(bet.optString("betDay"))
+                        ?: bet.optLong("createdAt", 0L).takeIf { it > 0L }?.let {
+                            StatsPredictionScope.matchDateMillis(SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
+                                timeZone = java.util.TimeZone.getTimeZone("UTC")
+                            }.format(Date(it)))
+                        }
+                } else StatsPredictionScope.matchDateMillis(bet.optString("date"))
+                if (day == null || day !in periodBounds.first..periodBounds.second) continue
+                filteredTopRecords.add(AnalyticsBet(
+                    bet.optString("id"), day, source, status,
+                    bet.optDouble("stake", Double.NaN), bet.optDouble("odds", Double.NaN),
+                    bet.optString("market"), bet.optString("league"),
+                    marketKey == "COUPON", isTopSignal = isTopSignal, marketKey = marketKey
+                ))
+            }
+            val summaryReport = if (savedChartMarketFilter.isEmpty()) report else
+                BetAnalyticsCalculator.calculate(filteredTopRecords, periodBounds.first, periodBounds.second, "TOP")
+            val summaryOverall = summaryReport.overall
             val hero = terminalSection(matchesContainer, "ОБЩИЙ РЕЗУЛЬТАТ", "ТОЛЬКО СТАВКИ, ПОДТВЕРЖДЁННЫЕ ИЗ РАЗДЕЛА ТОП")
-            val pnlColor = if (report.overall.profit >= 0) accent else Color.rgb(210, 112, 108)
-            hero.addView(label((if (report.overall.profit > 0) "+" else "") + fmt(report.overall.profit), 29, true, pnlColor).apply { typeface = Typeface.create("monospace", Typeface.BOLD) })
+            val pnlColor = if (summaryOverall.profit >= 0) accent else Color.rgb(210, 112, 108)
+            hero.addView(label((if (summaryOverall.profit > 0) "+" else "") + fmt(summaryOverall.profit), 29, true, pnlColor).apply { typeface = Typeface.create("monospace", Typeface.BOLD) })
             hero.addView(label("ЧИСТАЯ ПРИБЫЛЬ / УБЫТОК", 9, true, muted).apply { typeface = Typeface.MONOSPACE })
             val heroRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            terminalMetric(heroRow, "ROI · ДОХОДНОСТЬ", String.format(Locale.US, "%.2f%%", report.overall.roi), pnlColor)
-            terminalMetric(heroRow, "ДОЛЯ ПОБЕД", String.format(Locale.US, "%.1f%%", report.overall.winRate), Color.WHITE)
-            terminalMetric(heroRow, "РАССЧИТАНО", report.overall.settled.toString(), Color.WHITE)
+            terminalMetric(heroRow, "ROI · ДОХОДНОСТЬ", String.format(Locale.US, "%.2f%%", summaryOverall.roi), pnlColor)
+            terminalMetric(heroRow, "ДОЛЯ ПОБЕД", String.format(Locale.US, "%.1f%%", summaryOverall.winRate), Color.WHITE)
+            terminalMetric(heroRow, "РАССЧИТАНО", summaryOverall.settled.toString(), Color.WHITE)
             hero.addView(heroRow)
-            val periodBounds = statsPeriodBounds(selectedStatsPeriod, now)
             val topRoiRows = mutableListOf<JSONObject>()
             val topPendingRecords = mutableListOf<AnalyticsBet>()
             for (index in 0 until bets.length()) {
@@ -2186,7 +2221,8 @@ class MainActivity : Activity() {
                 } else StatsPredictionScope.matchDateMillis(bet.optString("date"))
                 val day = periodDate ?: continue
                 if (day !in periodBounds.first..periodBounds.second) continue
-                if (status == "PENDING") {
+                if (status == "PENDING" &&
+                    (savedChartMarketFilter.isEmpty() || bet.optString("marketKey") in savedChartMarketFilter)) {
                     topPendingRecords.add(AnalyticsBet(
                         bet.optString("id"), day, bet.optString("source"), status,
                         bet.optDouble("stake", Double.NaN), bet.optDouble("odds", Double.NaN),
@@ -2208,8 +2244,8 @@ class MainActivity : Activity() {
             }
             val pendingSummary = BetAnalyticsCalculator.summarizePendingTop(topPendingRecords)
             val second = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            terminalMetric(second, "ОБОРОТ", fmt(report.overall.turnover), Color.WHITE)
-            terminalMetric(second, "СРЕДНИЙ КЭФ.", if (report.overall.averageOdds > 0) String.format(Locale.US, "%.2f", report.overall.averageOdds) else "—", Color.WHITE)
+            terminalMetric(second, "ОБОРОТ", fmt(summaryOverall.turnover), Color.WHITE)
+            terminalMetric(second, "СРЕДНИЙ КЭФ.", if (summaryOverall.averageOdds > 0) String.format(Locale.US, "%.2f", summaryOverall.averageOdds) else "—", Color.WHITE)
             terminalMetric(second, "ОТКРЫТЫЕ СТАВКИ", pendingSummary.count.toString(), gold)
             hero.addView(second)
             val pendingPotential = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
