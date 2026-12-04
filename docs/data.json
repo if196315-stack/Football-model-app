@@ -72837,12 +72837,12 @@
         {
           "id": "m_3lOups",
           "utcDate": "2026-12-04T20:00:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Deportivo Alavés",
           "away": "Espanyol",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 1,
+          "awayScore": 1,
+          "elapsed": 45,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -73227,7 +73227,10 @@
                 "yes": "MELBET"
               }
             }
-          }
+          },
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-04T20:52:54.373947+00:00"
         },
         {
           "id": "m_3vr3oj",
@@ -115433,9 +115436,9 @@
           "status": "IN_PLAY",
           "home": "Bologna",
           "away": "Roma",
-          "homeScore": 0,
+          "homeScore": 1,
           "awayScore": 0,
-          "elapsed": 13,
+          "elapsed": 50,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -115463,7 +115466,7 @@
           "predictionWarning": null,
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-12-04T19:59:19.523368+00:00"
+          "resultUpdatedAt": "2026-12-04T20:52:54.373947+00:00"
         },
         {
           "id": "m_2BX2E8",
@@ -153108,7 +153111,7 @@
           "away": "Paderborn",
           "homeScore": 1,
           "awayScore": 0,
-          "elapsed": 29,
+          "elapsed": 63,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -153136,7 +153139,7 @@
           "predictionWarning": null,
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-12-04T19:59:19.523368+00:00"
+          "resultUpdatedAt": "2026-12-04T20:52:54.373947+00:00"
         },
         {
           "id": "m_1rTgKX",
@@ -190774,8 +190777,8 @@
           "home": "Toulouse",
           "away": "Paris Saint-Germain",
           "homeScore": 0,
-          "awayScore": 0,
-          "elapsed": 13,
+          "awayScore": 2,
+          "elapsed": 49,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -190803,7 +190806,7 @@
           "predictionWarning": null,
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-12-04T19:59:19.523368+00:00"
+          "resultUpdatedAt": "2026-12-04T20:52:54.373947+00:00"
         },
         {
           "id": "m_3v8yI3",
@@ -218117,11 +218120,11 @@
           "strongestSignal": null
         },
         "homeScore": 0,
-        "awayScore": 0,
+        "awayScore": 2,
         "scoreStatusFinal": false,
         "resultProvider": "API-Sport",
-        "elapsed": 13,
-        "resultUpdatedAt": "2026-12-04T19:59:19.523368+00:00"
+        "elapsed": 49,
+        "resultUpdatedAt": "2026-12-04T20:52:54.373947+00:00"
       },
       "559596": {
         "id": 559596,
@@ -231672,12 +231675,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": 0,
+        "homeScore": 1,
         "awayScore": 0,
         "scoreStatusFinal": false,
         "resultProvider": "API-Sport",
-        "elapsed": 13,
-        "resultUpdatedAt": "2026-12-04T19:59:19.523368+00:00"
+        "elapsed": 50,
+        "resultUpdatedAt": "2026-12-04T20:52:54.373947+00:00"
       },
       "m_46PtPd": {
         "id": "m_46PtPd",
@@ -244069,11 +244072,11 @@
           "historyMaxDate": "2026-11-22"
         },
         "homeScore": 0,
-        "awayScore": 0,
+        "awayScore": 2,
         "scoreStatusFinal": false,
         "resultProvider": "API-Sport",
-        "elapsed": 13,
-        "resultUpdatedAt": "2026-12-04T19:59:19.523368+00:00"
+        "elapsed": 49,
+        "resultUpdatedAt": "2026-12-04T20:52:54.373947+00:00"
       },
       "m_3v8yI3": {
         "id": "m_3v8yI3",
@@ -257717,8 +257720,8 @@
         "awayScore": 0,
         "scoreStatusFinal": false,
         "resultProvider": "API-Sport",
-        "elapsed": 29,
-        "resultUpdatedAt": "2026-12-04T19:59:19.523368+00:00"
+        "elapsed": 63,
+        "resultUpdatedAt": "2026-12-04T20:52:54.373947+00:00"
       },
       "m_1rTgKX": {
         "id": "m_1rTgKX",
