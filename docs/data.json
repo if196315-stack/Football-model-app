@@ -28491,12 +28491,12 @@
         {
           "id": "m_2nz4Kg",
           "utcDate": "2026-12-05T12:30:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Chelsea",
           "away": "Liverpool",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 0,
+          "awayScore": 0,
+          "elapsed": 14,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -28610,7 +28610,10 @@
             "freshnessStatus": "fresh",
             "prematchActive": true,
             "bookmakerUpdateAgeSeconds": 342.985
-          }
+          },
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-05T12:45:11.707979+00:00"
         },
         {
           "id": "m_2fT1u0",
@@ -144863,7 +144866,7 @@
         "away": "Liverpool FC",
         "utcDate": "2026-12-05T12:30:00Z",
         "predictionCapturedAt": "2026-11-08T09:05:30.365672+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1": 0.44651088179108434,
           "x": 0.23349165766419994,
@@ -144895,8 +144898,12 @@
             "baselineMatches": 4556
           }
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 0,
+        "awayScore": 0,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 14,
+        "resultUpdatedAt": "2026-12-05T12:45:11.707979+00:00"
       },
       "560679": {
         "id": 560679,
@@ -159864,7 +159871,7 @@
         "away": "Liverpool",
         "utcDate": "2026-12-05",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.6145164099865306,
           "x2": 0.6339977093159852,
@@ -159887,8 +159894,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 0,
+        "awayScore": 0,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 14,
+        "resultUpdatedAt": "2026-12-05T12:45:11.707979+00:00"
       },
       "m_0SwdA8": {
         "id": "m_0SwdA8",
