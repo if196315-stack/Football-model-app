@@ -59906,12 +59906,12 @@
         {
           "id": "m_4Vrs6K",
           "utcDate": "2026-12-06T13:00:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Osasuna",
           "away": "Elche",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 1,
+          "awayScore": 0,
+          "elapsed": 13,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -60025,7 +60025,10 @@
             "freshnessStatus": "fresh",
             "prematchActive": true,
             "bookmakerUpdateAgeSeconds": 291.628
-          }
+          },
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-06T13:15:18.075499+00:00"
         },
         {
           "id": "m_0qKSVy",
@@ -89900,9 +89903,9 @@
           "status": "IN_PLAY",
           "home": "Genoa",
           "away": "Torino",
-          "homeScore": 1,
+          "homeScore": 2,
           "awayScore": 1,
-          "elapsed": 37,
+          "elapsed": 85,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -90019,7 +90022,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-12-06T12:08:54.949180+00:00"
+          "resultUpdatedAt": "2026-12-06T13:15:18.075499+00:00"
         },
         {
           "id": "m_4akXHp",
@@ -164283,7 +164286,7 @@
         "away": "Elche",
         "utcDate": "2026-12-06",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.7735962495299904,
           "x2": 0.433394253466721,
@@ -164306,8 +164309,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 0,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 13,
+        "resultUpdatedAt": "2026-12-06T13:15:18.075499+00:00"
       },
       "m_0qKSVy": {
         "id": "m_0qKSVy",
@@ -170562,12 +170569,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": 1,
+        "homeScore": 2,
         "awayScore": 1,
         "scoreStatusFinal": false,
         "resultProvider": "API-Sport",
-        "elapsed": 37,
-        "resultUpdatedAt": "2026-12-06T12:08:54.949180+00:00"
+        "elapsed": 85,
+        "resultUpdatedAt": "2026-12-06T13:15:18.075499+00:00"
       },
       "m_4akXHp": {
         "id": "m_4akXHp",
