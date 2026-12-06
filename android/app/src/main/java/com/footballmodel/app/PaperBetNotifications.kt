@@ -14,7 +14,7 @@ import org.json.JSONObject
 import java.util.Locale
 
 internal object PaperBetNotifications {
-    private const val CHANNEL_ID = "auto_paper_bets"
+    private const val CHANNEL_ID = "auto_paper_bets_sound_v1"
     private const val CHANNEL_NAME = "Автоматические paper-ставки"
     private const val PERMISSION_REQUEST_CODE = 7301
 
@@ -29,6 +29,7 @@ internal object PaperBetNotifications {
             ).apply {
                 description = "Уведомления о новых автоматических бумажных ставках IQ Match"
                 enableVibration(true)
+                NotificationSound.configureChannel(this, context)
             }
             manager.createNotificationChannel(channel)
         }
@@ -72,7 +73,7 @@ internal object PaperBetNotifications {
         } else {
             Notification.Builder(context)
         }
-        val notification = builder
+        val notification = NotificationSound.apply(builder, context)
             .setSmallIcon(R.drawable.ic_notification)
             .setLargeIcon(NotificationIcon.large(context))
             .setContentTitle(title)
