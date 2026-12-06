@@ -89897,12 +89897,12 @@
         {
           "id": "m_1KsliJ",
           "utcDate": "2026-12-06T11:30:00Z",
-          "status": "SCHEDULED",
+          "status": "IN_PLAY",
           "home": "Genoa",
           "away": "Torino",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 1,
+          "awayScore": 1,
+          "elapsed": 37,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -90016,7 +90016,10 @@
             "freshnessStatus": "fresh",
             "prematchActive": true,
             "bookmakerUpdateAgeSeconds": 291.628
-          }
+          },
+          "scoreStatusFinal": false,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-06T12:08:54.949180+00:00"
         },
         {
           "id": "m_4akXHp",
@@ -170536,7 +170539,7 @@
         "away": "Torino",
         "utcDate": "2026-12-06",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "IN_PLAY",
         "prediction": {
           "1x": 0.6875979647797286,
           "x2": 0.592497293125522,
@@ -170559,8 +170562,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 1,
+        "scoreStatusFinal": false,
+        "resultProvider": "API-Sport",
+        "elapsed": 37,
+        "resultUpdatedAt": "2026-12-06T12:08:54.949180+00:00"
       },
       "m_4akXHp": {
         "id": "m_4akXHp",
