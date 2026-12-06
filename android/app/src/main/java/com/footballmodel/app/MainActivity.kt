@@ -2776,19 +2776,77 @@ class MainActivity : Activity() {
             if (matchLookupCache.containsKey(bet)) matchLookupCache[bet]
             else rawMatchLookup(bet).also { matchLookupCache[bet] = it }
         }
-        // Bet records may contain only a calendar date; use the current fixture
-        // as the source of truth for both ordering and the displayed kickoff.
+
+        // Display-only fallback: historical bet names can differ from provider
+        // names by suffixes such as FC/AFC, while the archived fixture still has
+        // the authoritative exact UTC kickoff. Keep settlement matching strict.
+        val kickoffDisplayMatches = buildList {
+            val competitions = j.optJSONArray("competitions")
+            if (competitions != null) for (i in 0 until competitions.length()) {
+                val rows = competitions.optJSONObject(i)?.optJSONArray("matches") ?: continue
+                for (k in 0 until rows.length()) rows.optJSONObject(k)?.let(::add)
+            }
+            val archived = j.optJSONArray("evaluationMatches")
+            if (archived != null) for (i in 0 until archived.length()) archived.optJSONObject(i)?.let(::add)
+        }.distinctBy { match ->
+            match.optString("id").takeIf { it.isNotBlank() }
+                ?: "${MatchIdentity.matchDate(match)}|${match.optString("home")}|${match.optString("away")}"
+        }
+
+        fun kickoffTeamKey(value: String): String =
+            normalizedTeamName(value)
+                .replace(Regex("\\b(football club|fc|afc|cf|sc|fk|club)\\b"), " ")
+                .replace(Regex("[^\\p{L}\\p{N}]"), "")
+
+        fun kickoffDatesClose(first: String, second: String): Boolean {
+            val a = first.take(10)
+            val b = second.take(10)
+            if (a.isBlank() || b.isBlank()) return false
+            if (a == b) return true
+            fun dayMillis(value: String): Long? = try {
+                SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).apply {
+                    isLenient = false
+                    timeZone = java.util.TimeZone.getTimeZone("UTC")
+                }.parse(value)?.time
+            } catch (_: Exception) { null }
+            val aMillis = dayMillis(a) ?: return false
+            val bMillis = dayMillis(b) ?: return false
+            return kotlin.math.abs(aMillis - bMillis) <= 86_400_000L
+        }
+
+        fun findDisplayMatch(bet: JSONObject): JSONObject? {
+            findIndexedMatch(bet)?.let { return it }
+            val betId = bet.optString("matchId").trim()
+            val betDate = MatchIdentity.betDate(bet)
+            if (betId.isNotBlank()) {
+                val byId = kickoffDisplayMatches.filter { candidate ->
+                    candidate.optString("id").trim() == betId &&
+                        kickoffDatesClose(betDate, MatchIdentity.matchDate(candidate))
+                }
+                byId.singleOrNull()?.let { return it }
+            }
+            val home = kickoffTeamKey(bet.optString("home"))
+            val away = kickoffTeamKey(bet.optString("away"))
+            if (home.isBlank() || away.isBlank()) return null
+            return kickoffDisplayMatches.filter { candidate ->
+                kickoffTeamKey(candidate.optString("home")) == home &&
+                    kickoffTeamKey(candidate.optString("away")) == away &&
+                    kickoffDatesClose(betDate, MatchIdentity.matchDate(candidate))
+            }.singleOrNull()
+        }
+
+        // Prefer the provider's exact kickoff for display and chronological sorting.
         fun betKickoffTimestamp(bet: JSONObject): Long? {
             if (bet.optString("marketKey") == "COUPON") {
                 val selections = bet.optJSONArray("selections")
                 val legKickoffs = (0 until (selections?.length() ?: 0)).mapNotNull { index ->
                     val leg = selections?.optJSONObject(index) ?: return@mapNotNull null
-                    findIndexedMatch(leg)?.let { kickoffTimestamp(it) }
+                    findDisplayMatch(leg)?.let { kickoffTimestamp(it) }
                         ?: kickoffTimestamp(leg)
                 }
                 return legKickoffs.minOrNull() ?: kickoffTimestamp(bet)
             }
-            return findIndexedMatch(bet)?.let { kickoffTimestamp(it) }
+            return findDisplayMatch(bet)?.let { kickoffTimestamp(it) }
                 ?: kickoffTimestamp(bet)
         }
 
@@ -2947,12 +3005,12 @@ class MainActivity : Activity() {
                     else -> Color.YELLOW
                 }
                 val isCoupon = bet.optString("marketKey") == "COUPON"
-                val fixtureForDisplay = if (isCoupon) null else findIndexedMatch(bet)
+                val fixtureForDisplay = if (isCoupon) null else findDisplayMatch(bet)
                 val couponKickoff = if (isCoupon) {
                     val selections = bet.optJSONArray("selections")
                     (0 until (selections?.length() ?: 0)).mapNotNull { index ->
                         val leg = selections?.optJSONObject(index) ?: return@mapNotNull null
-                        findIndexedMatch(leg)?.let { it to (kickoffTimestamp(it) ?: Long.MAX_VALUE) }
+                        findDisplayMatch(leg)?.let { it to (kickoffTimestamp(it) ?: Long.MAX_VALUE) }
                     }.minByOrNull { it.second }?.first
                 } else null
                 // Preserve the original kickoff precision: date-only records must stay date-only.
