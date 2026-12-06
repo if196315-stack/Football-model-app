@@ -13,6 +13,10 @@ import java.text.Normalizer
  */
 internal object UefaPaperBetImporter {
     private const val SETTLED_PAPER_STAKE_RUB = 25.0
+    // Compile ICU-backed regexes once; normalizeText is called repeatedly while
+    // scanning imported bets and feed fixtures on the main thread.
+    private val combiningMarksRegex = Regex("\\p{Mn}+")
+    private val nonAlphaNumericRegex = Regex("[^a-z0-9]+")
     private val excludedPaperSignalIds = setOf("a479aac3d5a7864b151b", "3fb2b309c84e0dafad4f", "c3b279f109074fcbbf0c", "28ecfccda8f24626566b", "a4492587108500498f80", "865839eb433e43cd854d", "f1fba97b5a003a622528", "d23779ab177afc4ee37f", "16998bfe36cf27b25488", "6e819e3d7241a187e90b", "49b06e91a7cdf8f8d5f7", "cccf6eeab148e7fa93c1", "cc5974e18a0d3dac1d31", "1764459527a687260408", "96fdf99e060263db4b46", "287e91d9779c510cd458", "d6d6a3fb0afcea50c5d5", "c21445264fae412d3fe4", "5de14027cb524ab68011")
 
     fun sync(bets: JSONArray, feed: JSONObject): Boolean {
@@ -302,8 +306,8 @@ internal object UefaPaperBetImporter {
 
     private fun normalizeText(value: String): String = Normalizer.normalize(
         value.trim().lowercase(java.util.Locale.ROOT), Normalizer.Form.NFD
-    ).replace(Regex("\\p{Mn}+"), "")
-        .replace(Regex("[^a-z0-9]+"), " ")
+    ).replace(combiningMarksRegex, "")
+        .replace(nonAlphaNumericRegex, " ")
         .trim()
 
     private fun marketKey(signal: JSONObject): String? {
