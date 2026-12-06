@@ -2955,17 +2955,11 @@ class MainActivity : Activity() {
                         findIndexedMatch(leg)?.let { it to (kickoffTimestamp(it) ?: Long.MAX_VALUE) }
                     }.minByOrNull { it.second }?.first
                 } else null
-                // Use the same kickoff formatter and timezone as the Line cards.
-                // Resolve the timestamp from the live fixture (or coupon legs) first,
-                // then format that exact instant instead of falling back to a date-only label.
-                val kickoffForDisplay = betKickoffTimestamp(bet)?.let { timestamp ->
-                    // Pass an explicit UTC ISO datetime so this exact instant is
-                    // always formatted as a kickoff time, including 00:00 UTC.
-                    val utcKickoff = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
-                        .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
-                        .format(Date(timestamp))
-                    kickoffLabel(JSONObject().put("utcDate", utcKickoff))
-                } ?: (fixtureForDisplay ?: couponKickoff ?: bet).let { kickoffLabel(it) }
+                // Preserve the original kickoff precision: date-only records must stay date-only.
+                // Converting a date-only epoch to an ISO datetime would fabricate 00:00 UTC
+                // (05:00 in Yekaterinburg) and make it look like a real kickoff time.
+                val kickoffForDisplay = (fixtureForDisplay ?: couponKickoff ?: bet)
+                    .let { kickoffLabel(it) }
                     .takeUnless { it == "Дата и время начала не указаны" }
                     ?: date(bet.optString("kickoff").ifBlank { bet.optString("date") })
                 addText(box, displayLeagueName(bet.optString("league")) + " · " + kickoffForDisplay, 10, false, muted)
