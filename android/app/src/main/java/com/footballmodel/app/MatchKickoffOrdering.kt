@@ -52,13 +52,14 @@ internal object MatchKickoffOrdering {
     // SimpleDateFormat is mutable and not thread-safe. Keep one formatter per
     // pattern per calling thread so parsing never constructs ICU formatters in a
     // hot path and background callers cannot race with one another.
-    private val threadParsers = ThreadLocal.withInitial {
-        patterns.associateWith { pattern ->
-            SimpleDateFormat(pattern, Locale.US).apply {
-                isLenient = false
-                timeZone = utc
+    private val threadParsers = object : ThreadLocal<Map<String, SimpleDateFormat>>() {
+        override fun initialValue(): Map<String, SimpleDateFormat> =
+            patterns.associateWith { pattern ->
+                SimpleDateFormat(pattern, Locale.US).apply {
+                    isLenient = false
+                    timeZone = utc
+                }
             }
-        }
     }
 
     private fun parse(raw: String): Long? {
