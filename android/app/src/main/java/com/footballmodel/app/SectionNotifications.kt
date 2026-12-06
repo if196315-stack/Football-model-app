@@ -15,7 +15,7 @@ import java.security.MessageDigest
 internal object SectionNotifications {
     const val UNREAD_KEY = "section_report_observations_unread"
     private const val FINGERPRINT_KEY = "section_report_observations_fingerprint"
-    private const val CHANNEL_ID = "iq_match_report_observations"
+    private const val CHANNEL_ID = "iq_match_report_observations_sound_v1"
     private const val CHANNEL_NAME = "Отчёт и наблюдения"
     private const val NOTIFICATION_ID = 7303
     private const val PERMISSION_REQUEST_CODE = 7303
@@ -27,6 +27,7 @@ internal object SectionNotifications {
             val channel = NotificationChannel(CHANNEL_ID, CHANNEL_NAME, NotificationManager.IMPORTANCE_DEFAULT).apply {
                 description = "Новая информация в едином разделе «Отчёт и наблюдения»"
                 enableVibration(true)
+                NotificationSound.configureChannel(this, context)
             }
             manager.createNotificationChannel(channel)
         }
@@ -76,7 +77,7 @@ internal object SectionNotifications {
         }
         val pendingIntent = PendingIntent.getActivity(context, NOTIFICATION_ID, openApp, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) Notification.Builder(context, CHANNEL_ID) else Notification.Builder(context)
-        val notification = builder
+        val notification = NotificationSound.apply(builder, context)
             .setSmallIcon(R.drawable.ic_notification)
             .setLargeIcon(NotificationIcon.large(context))
             .setContentTitle("Новое в отчёте и наблюдениях")
