@@ -2832,23 +2832,34 @@ class MainActivity : Activity() {
                 .replace(Regex("\\b(football club|fc|afc|cf|sc|fk|club)\\b"), " ")
                 .replace(Regex("[^\\p{L}\\p{N}]"), "")
 
-        fun kickoffDatesClose(first: String, second: String): Boolean {
-            val a = first.take(10)
-            val b = second.take(10)
-            if (a.isBlank() || b.isBlank()) return false
-            if (a == b) return true
-            fun dayMillis(value: String): Long? = try {
+        // Cache parsed UTC calendar days: completed-history matching can compare
+        // many bets against the same archive dates during a single render.
+        val kickoffDayMillisCache = HashMap<String, Long?>()
+        fun kickoffDayMillis(value: String): Long? {
+            if (kickoffDayMillisCache.containsKey(value)) return kickoffDayMillisCache[value]
+            val parsed = try {
                 SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).apply {
                     isLenient = false
                     timeZone = java.util.TimeZone.getTimeZone("UTC")
                 }.parse(value)?.time
             } catch (_: Exception) { null }
-            val aMillis = dayMillis(a) ?: return false
-            val bMillis = dayMillis(b) ?: return false
+            kickoffDayMillisCache[value] = parsed
+            return parsed
+        }
+
+        fun kickoffDatesClose(first: String, second: String): Boolean {
+            val a = first.take(10)
+            val b = second.take(10)
+            if (a.isBlank() || b.isBlank()) return false
+            if (a == b) return true
+            val aMillis = kickoffDayMillis(a) ?: return false
+            val bMillis = kickoffDayMillis(b) ?: return false
             return kotlin.math.abs(aMillis - bMillis) <= 86_400_000L
         }
 
-        fun findDisplayMatch(bet: JSONObject): JSONObject? {
+        // Sorting and row rendering both resolve the same bet; reuse its result.
+        val displayMatchCache = java.util.IdentityHashMap<JSONObject, JSONObject?>()
+        fun resolveDisplayMatch(bet: JSONObject): JSONObject? {
             val strictMatch = findIndexedMatch(bet)
             if (strictMatch != null && hasExactKickoffTime(strictMatch)) return strictMatch
             val betId = bet.optString("matchId").trim()
@@ -2874,6 +2885,10 @@ class MainActivity : Activity() {
                 ?: teamCandidates.singleOrNull()
             if (byTeams != null && (hasExactKickoffTime(byTeams) || strictMatch == null)) return byTeams
             return strictMatch ?: byTeams
+        }
+        fun findDisplayMatch(bet: JSONObject): JSONObject? {
+            if (displayMatchCache.containsKey(bet)) return displayMatchCache[bet]
+            return resolveDisplayMatch(bet).also { displayMatchCache[bet] = it }
         }
 
         // Prefer the provider's exact kickoff for display and chronological sorting.
