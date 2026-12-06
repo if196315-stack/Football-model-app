@@ -2777,10 +2777,24 @@ class MainActivity : Activity() {
             else rawMatchLookup(bet).also { matchLookupCache[bet] = it }
         }
 
-        // Display-only fallback: historical bet names can differ from provider
-        // names by suffixes such as FC/AFC, while the archived fixture still has
-        // the authoritative exact UTC kickoff. Keep settlement matching strict.
+        // Display-only fallback: also consult the long-lived prediction archive.
+        // Prefer an archived exact kickoff over a date-only row for the same fixture.
+        fun hasExactKickoffTime(match: JSONObject): Boolean {
+            val dateFields = listOf(
+                match.optString("utcDate"), match.optString("dateEvent"),
+                match.optString("kickoff"), match.optString("date")
+            )
+            if (dateFields.any { it.contains(Regex("T\\d{2}:\\d{2}")) }) return true
+            val millis = kickoffTimestamp(match) ?: return false
+            return millis > 0L && millis % 86_400_000L != 0L
+        }
+
         val kickoffDisplayMatches = buildList {
+            val predictionArchive = j.optJSONObject("predictionArchive")?.optJSONObject("matches")
+            if (predictionArchive != null) {
+                val keys = predictionArchive.keys()
+                while (keys.hasNext()) predictionArchive.optJSONObject(keys.next())?.let(::add)
+            }
             val competitions = j.optJSONArray("competitions")
             if (competitions != null) for (i in 0 until competitions.length()) {
                 val rows = competitions.optJSONObject(i)?.optJSONArray("matches") ?: continue
@@ -2788,7 +2802,7 @@ class MainActivity : Activity() {
             }
             val archived = j.optJSONArray("evaluationMatches")
             if (archived != null) for (i in 0 until archived.length()) archived.optJSONObject(i)?.let(::add)
-        }.distinctBy { match ->
+        }.sortedByDescending(::hasExactKickoffTime).distinctBy { match ->
             match.optString("id").takeIf { it.isNotBlank() }
                 ?: "${MatchIdentity.matchDate(match)}|${match.optString("home")}|${match.optString("away")}"
         }
@@ -2815,39 +2829,48 @@ class MainActivity : Activity() {
         }
 
         fun findDisplayMatch(bet: JSONObject): JSONObject? {
-            findIndexedMatch(bet)?.let { return it }
+            val strictMatch = findIndexedMatch(bet)
+            if (strictMatch != null && hasExactKickoffTime(strictMatch)) return strictMatch
             val betId = bet.optString("matchId").trim()
             val betDate = MatchIdentity.betDate(bet)
             if (betId.isNotBlank()) {
                 val byId = kickoffDisplayMatches.filter { candidate ->
                     candidate.optString("id").trim() == betId &&
                         kickoffDatesClose(betDate, MatchIdentity.matchDate(candidate))
-                }
-                byId.singleOrNull()?.let { return it }
+                }.singleOrNull()
+                if (byId != null && (hasExactKickoffTime(byId) || strictMatch == null)) return byId
             }
             val home = kickoffTeamKey(bet.optString("home"))
             val away = kickoffTeamKey(bet.optString("away"))
-            if (home.isBlank() || away.isBlank()) return null
-            return kickoffDisplayMatches.filter { candidate ->
+            if (home.isBlank() || away.isBlank()) return strictMatch
+            val byTeams = kickoffDisplayMatches.filter { candidate ->
                 kickoffTeamKey(candidate.optString("home")) == home &&
                     kickoffTeamKey(candidate.optString("away")) == away &&
                     kickoffDatesClose(betDate, MatchIdentity.matchDate(candidate))
             }.singleOrNull()
+            if (byTeams != null && (hasExactKickoffTime(byTeams) || strictMatch == null)) return byTeams
+            return strictMatch ?: byTeams
         }
 
         // Prefer the provider's exact kickoff for display and chronological sorting.
+        fun preferredKickoffSource(bet: JSONObject, fixture: JSONObject?): JSONObject =
+            when {
+                fixture != null && hasExactKickoffTime(fixture) -> fixture
+                hasExactKickoffTime(bet) -> bet
+                fixture != null -> fixture
+                else -> bet
+            }
+
         fun betKickoffTimestamp(bet: JSONObject): Long? {
             if (bet.optString("marketKey") == "COUPON") {
                 val selections = bet.optJSONArray("selections")
                 val legKickoffs = (0 until (selections?.length() ?: 0)).mapNotNull { index ->
                     val leg = selections?.optJSONObject(index) ?: return@mapNotNull null
-                    findDisplayMatch(leg)?.let { kickoffTimestamp(it) }
-                        ?: kickoffTimestamp(leg)
+                    kickoffTimestamp(preferredKickoffSource(leg, findDisplayMatch(leg)))
                 }
                 return legKickoffs.minOrNull() ?: kickoffTimestamp(bet)
             }
-            return findDisplayMatch(bet)?.let { kickoffTimestamp(it) }
-                ?: kickoffTimestamp(bet)
+            return kickoffTimestamp(preferredKickoffSource(bet, findDisplayMatch(bet)))
         }
 
         // Import and settle only when the feed or bet data actually changes.
@@ -2889,12 +2912,18 @@ class MainActivity : Activity() {
                     val fixtureKickoff = match.optString("utcDate").ifBlank {
                         match.optString("dateEvent").ifBlank { match.optString("kickoff") }
                     }
-                    if (fixtureKickoff.isNotBlank() && bet.optString("kickoff") != fixtureKickoff) {
+                    val fixtureHasExactKickoff = hasExactKickoffTime(match)
+                    val betAlreadyHasExactKickoff = hasExactKickoffTime(bet)
+                    if (fixtureKickoff.isNotBlank() &&
+                        (fixtureHasExactKickoff || !betAlreadyHasExactKickoff) &&
+                        bet.optString("kickoff") != fixtureKickoff) {
                         bet.put("kickoff", fixtureKickoff)
                         changed = true
                     }
                     val fixtureTimestamp = kickoffTimestamp(match) ?: 0L
-                    if (fixtureTimestamp > 0L && bet.optLong("startTimestamp", 0L) != fixtureTimestamp) {
+                    if (fixtureTimestamp > 0L &&
+                        (fixtureHasExactKickoff || !betAlreadyHasExactKickoff) &&
+                        bet.optLong("startTimestamp", 0L) != fixtureTimestamp) {
                         bet.put("startTimestamp", fixtureTimestamp)
                         changed = true
                     }
@@ -3010,13 +3039,13 @@ class MainActivity : Activity() {
                     val selections = bet.optJSONArray("selections")
                     (0 until (selections?.length() ?: 0)).mapNotNull { index ->
                         val leg = selections?.optJSONObject(index) ?: return@mapNotNull null
-                        findDisplayMatch(leg)?.let { it to (kickoffTimestamp(it) ?: Long.MAX_VALUE) }
+                        val source = preferredKickoffSource(leg, findDisplayMatch(leg))
+                        source to (kickoffTimestamp(source) ?: Long.MAX_VALUE)
                     }.minByOrNull { it.second }?.first
                 } else null
-                // Preserve the original kickoff precision: date-only records must stay date-only.
-                // Converting a date-only epoch to an ISO datetime would fabricate 00:00 UTC
-                // (05:00 in Yekaterinburg) and make it look like a real kickoff time.
-                val kickoffForDisplay = (fixtureForDisplay ?: couponKickoff ?: bet)
+                // An exact kickoff stored on the bet (including its original date field)
+                // must win over a date-only fixture snapshot from the current feed.
+                val kickoffForDisplay = preferredKickoffSource(bet, fixtureForDisplay ?: couponKickoff)
                     .let { kickoffLabel(it) }
                     .takeUnless { it == "Дата и время начала не указаны" }
                     ?: date(bet.optString("kickoff").ifBlank { bet.optString("date") })
