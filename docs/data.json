@@ -72215,9 +72215,9 @@
           "status": "IN_PLAY",
           "home": "Atlético Madrid",
           "away": "Real Betis",
-          "homeScore": 1,
-          "awayScore": 0,
-          "elapsed": 28,
+          "homeScore": 2,
+          "awayScore": 4,
+          "elapsed": 64,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -72605,7 +72605,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-12-06T20:30:50.460356+00:00"
+          "resultUpdatedAt": "2026-12-06T21:27:20.056173+00:00"
         },
         {
           "id": "m_4ZGP6b",
@@ -112271,9 +112271,9 @@
           "status": "IN_PLAY",
           "home": "Milan",
           "away": "Parma",
-          "homeScore": 0,
+          "homeScore": 1,
           "awayScore": 0,
-          "elapsed": 44,
+          "elapsed": 84,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -112638,7 +112638,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-12-06T20:30:50.460356+00:00"
+          "resultUpdatedAt": "2026-12-06T21:27:20.056173+00:00"
         },
         {
           "id": "m_301fHR",
@@ -182519,7 +182519,7 @@
           "away": "Nice",
           "homeScore": 0,
           "awayScore": 0,
-          "elapsed": 45,
+          "elapsed": 84,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -182907,7 +182907,7 @@
           },
           "scoreStatusFinal": false,
           "resultProvider": "API-Sport",
-          "resultUpdatedAt": "2026-12-06T20:30:50.460356+00:00"
+          "resultUpdatedAt": "2026-12-06T21:27:20.056173+00:00"
         },
         {
           "id": "m_2CxXPa",
@@ -214594,12 +214594,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": 1,
-        "awayScore": 0,
+        "homeScore": 2,
+        "awayScore": 4,
         "scoreStatusFinal": false,
         "resultProvider": "API-Sport",
-        "elapsed": 28,
-        "resultUpdatedAt": "2026-12-06T20:30:50.460356+00:00"
+        "elapsed": 64,
+        "resultUpdatedAt": "2026-12-06T21:27:20.056173+00:00"
       },
       "m_4Vrs6K": {
         "id": "m_4Vrs6K",
@@ -233487,8 +233487,8 @@
         "awayScore": 0,
         "scoreStatusFinal": false,
         "resultProvider": "API-Sport",
-        "elapsed": 45,
-        "resultUpdatedAt": "2026-12-06T20:30:50.460356+00:00"
+        "elapsed": 84,
+        "resultUpdatedAt": "2026-12-06T21:27:20.056173+00:00"
       },
       "m_2CxXPa": {
         "id": "m_2CxXPa",
@@ -244971,12 +244971,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": 0,
+        "homeScore": 1,
         "awayScore": 0,
         "scoreStatusFinal": false,
         "resultProvider": "API-Sport",
-        "elapsed": 44,
-        "resultUpdatedAt": "2026-12-06T20:30:50.460356+00:00"
+        "elapsed": 84,
+        "resultUpdatedAt": "2026-12-06T21:27:20.056173+00:00"
       },
       "m_2QD1uW": {
         "id": "m_2QD1uW",
