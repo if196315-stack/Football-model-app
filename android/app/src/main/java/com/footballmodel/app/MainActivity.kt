@@ -77,6 +77,9 @@ class MainActivity : Activity() {
     private val matchLookupLock = Any()
     @Volatile private var matchLookupFeed: JSONObject? = null
     @Volatile private var matchLookupCache: ((JSONObject) -> JSONObject?)? = null
+    // Reuse the archived fixture list between Bets/Open/Completed renders.
+    private var kickoffDisplayMatchesFeed: JSONObject? = null
+    private var kickoffDisplayMatchesCache: List<JSONObject> = emptyList()
     @Volatile private var aiCandidatesCacheKey: String? = null
     @Volatile private var aiCandidatesCache: List<Triple<JSONObject, String, JSONObject>> = emptyList()
     private val aiCandidateRefreshInProgress = AtomicBoolean(false)
@@ -2779,32 +2782,49 @@ class MainActivity : Activity() {
 
         // Display-only fallback: also consult the long-lived prediction archive.
         // Prefer an archived exact kickoff over a date-only row for the same fixture.
-        fun hasExactKickoffTime(match: JSONObject): Boolean {
-            val dateFields = listOf(
-                match.optString("utcDate"), match.optString("dateEvent"),
-                match.optString("kickoff"), match.optString("date")
-            )
-            if (dateFields.any { it.contains(Regex("T\\d{2}:\\d{2}")) }) return true
-            val millis = kickoffTimestamp(match) ?: return false
-            return millis > 0L && millis % 86_400_000L != 0L
-        }
+        val exactKickoffCache = java.util.IdentityHashMap<JSONObject, Boolean>()
+        fun hasExactKickoffTime(match: JSONObject): Boolean =
+            exactKickoffCache[match] ?: run {
+                val dateFields = listOf(
+                    match.optString("utcDate"), match.optString("dateEvent"),
+                    match.optString("kickoff"), match.optString("date")
+                )
+                val exact = dateFields.any { it.contains(Regex("T\\d{2}:\\d{2}")) } ||
+                    (kickoffTimestamp(match)?.let { it > 0L && it % 86_400_000L != 0L } == true)
+                exactKickoffCache[match] = exact
+                exact
+            }
 
-        val kickoffDisplayMatches = buildList {
-            val predictionArchive = j.optJSONObject("predictionArchive")?.optJSONObject("matches")
-            if (predictionArchive != null) {
-                val keys = predictionArchive.keys()
-                while (keys.hasNext()) predictionArchive.optJSONObject(keys.next())?.let(::add)
+        // Sorting previously called hasExactKickoffTime from the comparator. That
+        // reparsed dates O(n log n) times on the UI thread. Compute the flag once
+        // per fixture and retain the sorted archive for this feed snapshot.
+        val kickoffDisplayMatches = if (kickoffDisplayMatchesFeed === j) {
+            kickoffDisplayMatchesCache
+        } else {
+            val collected = buildList {
+                val predictionArchive = j.optJSONObject("predictionArchive")?.optJSONObject("matches")
+                if (predictionArchive != null) {
+                    val keys = predictionArchive.keys()
+                    while (keys.hasNext()) predictionArchive.optJSONObject(keys.next())?.let(::add)
+                }
+                val competitions = j.optJSONArray("competitions")
+                if (competitions != null) for (i in 0 until competitions.length()) {
+                    val rows = competitions.optJSONObject(i)?.optJSONArray("matches") ?: continue
+                    for (k in 0 until rows.length()) rows.optJSONObject(k)?.let(::add)
+                }
+                val archived = j.optJSONArray("evaluationMatches")
+                if (archived != null) for (i in 0 until archived.length()) archived.optJSONObject(i)?.let(::add)
             }
-            val competitions = j.optJSONArray("competitions")
-            if (competitions != null) for (i in 0 until competitions.length()) {
-                val rows = competitions.optJSONObject(i)?.optJSONArray("matches") ?: continue
-                for (k in 0 until rows.length()) rows.optJSONObject(k)?.let(::add)
-            }
-            val archived = j.optJSONArray("evaluationMatches")
-            if (archived != null) for (i in 0 until archived.length()) archived.optJSONObject(i)?.let(::add)
-        }.sortedByDescending(::hasExactKickoffTime).distinctBy { match ->
-            match.optString("id").takeIf { it.isNotBlank() }
-                ?: "${MatchIdentity.matchDate(match)}|${match.optString("home")}|${match.optString("away")}"
+            collected.map { match -> match to hasExactKickoffTime(match) }
+                .sortedByDescending { it.second }
+                .map { it.first }
+                .distinctBy { match ->
+                    match.optString("id").takeIf { it.isNotBlank() }
+                        ?: "${MatchIdentity.matchDate(match)}|${match.optString("home")}|${match.optString("away")}"
+                }.also {
+                    kickoffDisplayMatchesCache = it
+                    kickoffDisplayMatchesFeed = j
+                }
         }
 
         fun kickoffTeamKey(value: String): String =
