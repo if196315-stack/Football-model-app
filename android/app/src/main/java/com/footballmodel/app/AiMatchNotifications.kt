@@ -16,7 +16,7 @@ import android.os.Build
 internal object AiMatchNotifications {
     private const val PREFS = "ai_match_notifications"
     private const val SEEN_IDS_KEY = "seen_candidate_match_ids"
-    private const val CHANNEL_ID = "iq_top_new_signal"
+    private const val CHANNEL_ID = "iq_top_new_signal_sound_v1"
     private const val CHANNEL_NAME = "Новые сигналы в ТОП"
     private const val NOTIFICATION_ID = 7304
 
@@ -65,6 +65,7 @@ internal object AiMatchNotifications {
             val channel = NotificationChannel(CHANNEL_ID, CHANNEL_NAME, NotificationManager.IMPORTANCE_DEFAULT).apply {
                 description = "Новые рынки, прошедшие фильтры раздела ТОП"
                 enableVibration(true)
+                NotificationSound.configureChannel(this, context)
             }
             manager.createNotificationChannel(channel)
         }
@@ -84,7 +85,7 @@ internal object AiMatchNotifications {
             } else {
                 Notification.Builder(context)
             }
-            val notification = builder
+            val notification = NotificationSound.apply(builder, context)
                 .setSmallIcon(R.drawable.ic_notification)
                 .setLargeIcon(NotificationIcon.large(context))
                 .setContentTitle("🔥 Новый сигнал в ТОП!")
