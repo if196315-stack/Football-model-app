@@ -17,8 +17,8 @@ android {
         applicationId 'com.footballmodel.app'
         minSdk 23
         targetSdk 35
-        versionCode 102
-        versionName '3.34'
+        versionCode 103
+        versionName '3.35'
     }
 
     signingConfigs {
@@ -39,6 +39,23 @@ android {
             }
         }
     }
+}
+
+android.sourceSets.main.res.srcDir("$buildDir/generated/notificationSound/res")
+
+tasks.register('generateNotificationSoundResource') {
+    def encodedSound = file("src/main/res/raw/notification_sound.mp3.b64")
+    def generatedSound = file("$buildDir/generated/notificationSound/res/raw/notification_sound.mp3")
+    inputs.file(encodedSound)
+    outputs.file(generatedSound)
+    doLast {
+        generatedSound.parentFile.mkdirs()
+        generatedSound.bytes = java.util.Base64.decoder.decode(encodedSound.text.trim())
+    }
+}
+
+tasks.named('preBuild').configure {
+    dependsOn tasks.named('generateNotificationSoundResource')
 }
 
 kotlin {
