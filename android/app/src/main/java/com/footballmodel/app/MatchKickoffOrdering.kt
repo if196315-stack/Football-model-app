@@ -49,16 +49,25 @@ internal object MatchKickoffOrdering {
     fun comparator(): Comparator<JSONObject> =
         compareBy<JSONObject> { timestamp(it) ?: Long.MAX_VALUE }
 
+    // SimpleDateFormat is mutable and not thread-safe. Keep one formatter per
+    // pattern per calling thread so parsing never constructs ICU formatters in a
+    // hot path and background callers cannot race with one another.
+    private val threadParsers = ThreadLocal.withInitial {
+        patterns.associateWith { pattern ->
+            SimpleDateFormat(pattern, Locale.US).apply {
+                isLenient = false
+                timeZone = utc
+            }
+        }
+    }
+
     private fun parse(raw: String): Long? {
+        val parsers = threadParsers.get()
         for (pattern in patterns) {
             try {
-                val parser = SimpleDateFormat(pattern, Locale.US).apply {
-                    isLenient = false
-                    timeZone = utc
-                }
-                // SimpleDateFormat.parse(String) accepts trailing garbage. Require
-                // the whole field to match so a date-only pattern cannot silently
-                // turn "2026-11-26T18:45" into midnight.
+                val parser = parsers[pattern] ?: continue
+                // Require the whole field to match; date-only patterns must not
+                // silently truncate a date-time value to midnight.
                 val position = ParsePosition(0)
                 val parsed = parser.parse(raw, position)
                 if (parsed != null && position.index == raw.length) return parsed.time
