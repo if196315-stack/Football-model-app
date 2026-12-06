@@ -142,6 +142,10 @@ internal object CrashDiagnostics {
         val isStallReport = reportFile == stallFile
         val report = try { reportFile.readText(Charsets.UTF_8) } catch (_: Throwable) { return }
         if (report.isBlank()) return
+        val dismissalPrefs = activity.getSharedPreferences("crash_diagnostics", Context.MODE_PRIVATE)
+        val dismissalKey = "dismissed_${reportFile.name}"
+        val reportSignature = report.hashCode().toString()
+        if (dismissalPrefs.getString(dismissalKey, null) == reportSignature) return
 
         AlertDialog.Builder(activity)
             .setTitle(if (isStallReport) "Отчёт о зависании" else "Отчёт о предыдущем сбое")
@@ -157,11 +161,14 @@ internal object CrashDiagnostics {
                     }
                     activity.startActivity(Intent.createChooser(share, "Отправить отчёт"))
                     reportFile.delete()
+                    dismissalPrefs.edit().remove(dismissalKey).apply()
                 } catch (_: Throwable) {
                     Toast.makeText(activity, "Не удалось открыть меню отправки отчёта.", Toast.LENGTH_LONG).show()
                 }
             }
-            .setNegativeButton("Позже", null)
+            .setNegativeButton("Позже") { _, _ ->
+                dismissalPrefs.edit().putString(dismissalKey, reportSignature).apply()
+            }
             .show()
     }
 }
