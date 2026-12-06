@@ -2834,20 +2834,24 @@ class MainActivity : Activity() {
             val betId = bet.optString("matchId").trim()
             val betDate = MatchIdentity.betDate(bet)
             if (betId.isNotBlank()) {
-                val byId = kickoffDisplayMatches.filter { candidate ->
+                val byIdCandidates = kickoffDisplayMatches.filter { candidate ->
                     candidate.optString("id").trim() == betId &&
                         kickoffDatesClose(betDate, MatchIdentity.matchDate(candidate))
-                }.singleOrNull()
+                }
+                val byId = byIdCandidates.filter(::hasExactKickoffTime).singleOrNull()
+                    ?: byIdCandidates.singleOrNull()
                 if (byId != null && (hasExactKickoffTime(byId) || strictMatch == null)) return byId
             }
             val home = kickoffTeamKey(bet.optString("home"))
             val away = kickoffTeamKey(bet.optString("away"))
             if (home.isBlank() || away.isBlank()) return strictMatch
-            val byTeams = kickoffDisplayMatches.filter { candidate ->
+            val teamCandidates = kickoffDisplayMatches.filter { candidate ->
                 kickoffTeamKey(candidate.optString("home")) == home &&
                     kickoffTeamKey(candidate.optString("away")) == away &&
                     kickoffDatesClose(betDate, MatchIdentity.matchDate(candidate))
-            }.singleOrNull()
+            }
+            val byTeams = teamCandidates.filter(::hasExactKickoffTime).singleOrNull()
+                ?: teamCandidates.singleOrNull()
             if (byTeams != null && (hasExactKickoffTime(byTeams) || strictMatch == null)) return byTeams
             return strictMatch ?: byTeams
         }
