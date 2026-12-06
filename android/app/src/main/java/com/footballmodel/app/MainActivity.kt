@@ -2782,6 +2782,11 @@ class MainActivity : Activity() {
 
         // Display-only fallback: also consult the long-lived prediction archive.
         // Prefer an archived exact kickoff over a date-only row for the same fixture.
+        val kickoffTimestampCache = java.util.IdentityHashMap<JSONObject, Long?>()
+        fun cachedKickoffTimestamp(match: JSONObject): Long? {
+            if (kickoffTimestampCache.containsKey(match)) return kickoffTimestampCache[match]
+            return kickoffTimestamp(match).also { kickoffTimestampCache[match] = it }
+        }
         val exactKickoffCache = java.util.IdentityHashMap<JSONObject, Boolean>()
         fun hasExactKickoffTime(match: JSONObject): Boolean =
             exactKickoffCache[match] ?: run {
@@ -2790,7 +2795,7 @@ class MainActivity : Activity() {
                     match.optString("kickoff"), match.optString("date")
                 )
                 val exact = dateFields.any { it.contains(Regex("T\\d{2}:\\d{2}")) } ||
-                    (kickoffTimestamp(match)?.let { it > 0L && it % 86_400_000L != 0L } == true)
+                    (cachedKickoffTimestamp(match)?.let { it > 0L && it % 86_400_000L != 0L } == true)
                 exactKickoffCache[match] = exact
                 exact
             }
@@ -2905,11 +2910,11 @@ class MainActivity : Activity() {
                 val selections = bet.optJSONArray("selections")
                 val legKickoffs = (0 until (selections?.length() ?: 0)).mapNotNull { index ->
                     val leg = selections?.optJSONObject(index) ?: return@mapNotNull null
-                    kickoffTimestamp(preferredKickoffSource(leg, findDisplayMatch(leg)))
+                    cachedKickoffTimestamp(preferredKickoffSource(leg, findDisplayMatch(leg)))
                 }
-                return legKickoffs.minOrNull() ?: kickoffTimestamp(bet)
+                return legKickoffs.minOrNull() ?: cachedKickoffTimestamp(bet)
             }
-            return kickoffTimestamp(preferredKickoffSource(bet, findDisplayMatch(bet)))
+            return cachedKickoffTimestamp(preferredKickoffSource(bet, findDisplayMatch(bet)))
         }
 
         // Import and settle only when the feed or bet data actually changes.
@@ -2959,7 +2964,7 @@ class MainActivity : Activity() {
                         bet.put("kickoff", fixtureKickoff)
                         changed = true
                     }
-                    val fixtureTimestamp = kickoffTimestamp(match) ?: 0L
+                    val fixtureTimestamp = cachedKickoffTimestamp(match) ?: 0L
                     if (fixtureTimestamp > 0L &&
                         (fixtureHasExactKickoff || !betAlreadyHasExactKickoff) &&
                         bet.optLong("startTimestamp", 0L) != fixtureTimestamp) {
@@ -2969,7 +2974,7 @@ class MainActivity : Activity() {
                 }
                 val matchStatus = match?.let(BetSettlement::matchStatus)
                     ?.ifBlank { "SCHEDULED" } ?: "SCHEDULED"
-                val kickoffMillis = match?.let { kickoffTimestamp(it) } ?: kickoffTimestamp(bet)
+                val kickoffMillis = match?.let { cachedKickoffTimestamp(it) } ?: cachedKickoffTimestamp(bet)
                 val nowMillis = System.currentTimeMillis()
                 val kickoffInFuture = kickoffMillis?.let { it > nowMillis } == true
                 val kickoffRecentlyPassed = BetSettlement.isKickoffWithinReopenWindow(kickoffMillis, nowMillis)
@@ -3079,7 +3084,7 @@ class MainActivity : Activity() {
                     (0 until (selections?.length() ?: 0)).mapNotNull { index ->
                         val leg = selections?.optJSONObject(index) ?: return@mapNotNull null
                         val source = preferredKickoffSource(leg, findDisplayMatch(leg))
-                        source to (kickoffTimestamp(source) ?: Long.MAX_VALUE)
+                        source to (cachedKickoffTimestamp(source) ?: Long.MAX_VALUE)
                     }.minByOrNull { it.second }?.first
                 } else null
                 // An exact kickoff stored on the bet (including its original date field)
