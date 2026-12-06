@@ -44,7 +44,7 @@ android {
 android.sourceSets.main.res.srcDir("$buildDir/generated/notificationSound/res")
 
 tasks.register('generateNotificationSoundResource') {
-    def encodedSound = file("src/main/res/raw/notification_sound.mp3.b64")
+    def encodedSound = file("notification_sound.mp3.b64")
     def generatedSound = file("$buildDir/generated/notificationSound/res/raw/notification_sound.mp3")
     inputs.file(encodedSound)
     outputs.file(generatedSound)
