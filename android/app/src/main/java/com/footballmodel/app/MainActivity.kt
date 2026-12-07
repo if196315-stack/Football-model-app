@@ -2201,6 +2201,7 @@ class MainActivity : Activity() {
             val warning = terminalSection(matchesContainer, "ПРЕДУПРЕЖДЕНИЕ О ДАННЫХ")
             warning.addView(label("Расчёт завершён с ошибкой: " + code + ". Проверьте исходную историю.", 11, true, gold))
         }
+        val periodBounds = statsPeriodBounds(selectedStatsPeriod, now)
         if (selectedStatsSource == "ALL") {
             // ALL is based on the settled archive of the eight prediction markets,
             // never on saved paper bets. TOP retains its existing AI_MANUAL calculation.
@@ -2248,7 +2249,6 @@ class MainActivity : Activity() {
             if (roiData == null) {
                 summaryCard.addView(label("Архив исторических коэффициентов пока недоступен. Текущие коэффициенты вместо исторических не используются.", 9, true, gold))
             }
-            val periodBounds = statsPeriodBounds(selectedStatsPeriod, now)
             val roiRows = mutableListOf<JSONObject>()
             val archivedRows = roiData?.optJSONArray("records") ?: JSONArray()
             for (index in 0 until archivedRows.length()) {
@@ -2320,7 +2320,9 @@ class MainActivity : Activity() {
             // Reuse the exact TOP-eligible, period-scoped and market-filtered snapshot
             // used by the overall result so pending counts cannot drift from turnover.
             val pendingSummary = BetAnalyticsCalculator.summarizePendingTop(
-                filteredTopRecords.filter { it.status == "PENDING" }
+                topFilteredAnalyticsRecords(selectedStatsPeriod, now),
+                periodBounds.first,
+                periodBounds.second
             )
             val second = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             terminalMetric(second, "В ОБОРОТЕ", fmt(pendingSummary.stake), Color.WHITE)
@@ -4322,7 +4324,7 @@ class MainActivity : Activity() {
     }
 
     // One source of truth for the TOP report in Statistics and the persistent header.
-    private fun topFilteredAnalyticsReport(period: String, now: Long): BetAnalyticsReport {
+    private fun topFilteredAnalyticsRecords(period: String, now: Long): List<AnalyticsBet> {
         val periodBounds = statsPeriodBounds(period, now)
         val marketFilter = settingsPrefs.getStringSet("stats_chart_market_filter_keys", emptySet()).orEmpty()
         val preset = selectedTopFilter()
@@ -4363,7 +4365,12 @@ class MainActivity : Activity() {
                 marketKey == "COUPON", isTopSignal = isTopSignal, marketKey = marketKey
             ))
         }
-        return BetAnalyticsCalculator.calculate(records, periodBounds.first, periodBounds.second, "TOP")
+        return records
+    }
+
+    private fun topFilteredAnalyticsReport(period: String, now: Long): BetAnalyticsReport {
+        val bounds = statsPeriodBounds(period, now)
+        return BetAnalyticsCalculator.calculate(topFilteredAnalyticsRecords(period, now), bounds.first, bounds.second, "TOP")
     }
 
     private fun aiPaperRoiPercent(): Pair<Double?, Int> {
