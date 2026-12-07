@@ -1613,7 +1613,7 @@ class MainActivity : Activity() {
             edge.isFinite() && edge >= preset.edgePp && ev.isFinite() && ev >= preset.ev
     }
 
-    private fun renderTopFilterPerformanceStats(parent: LinearLayout, now: Long, marketFilter: Set<String>) {
+    private fun renderTopFilterPerformanceStats(parent: LinearLayout, now: Long, marketFilter: Set<String>): LinearLayout {
         val preset = selectedTopFilter()
         val bounds = statsPeriodBounds(selectedStatsPeriod, now)
         val archive = try { JSONArray(aiSignalPrefs.getString("signals", "[]") ?: "[]") } catch (_: Exception) { JSONArray() }
@@ -1742,8 +1742,9 @@ class MainActivity : Activity() {
         }
         addBreakdown("ХОЗЯЕВА / ГОСТИ / ДРУГИЕ РЫНКИ", listOf("Хозяева" to home, "Гости" to away, "Другие рынки" to other))
         addBreakdown("ДИАПАЗОНЫ КОЭФФИЦИЕНТОВ", oddsSlices.entries.map { it.key to it.value })
-        addTerminalEquityChart(parent, equity.map { (day, totals) -> AnalyticsPoint(day, totals.first, totals.second) },
+        addTerminalEquityChart(section, equity.map { (day, totals) -> AnalyticsPoint(day, totals.first, totals.second) },
             startingBalance = 100.0)
+        return section
     }
 
     private fun styleStatsFilterButton(button: TextView, selected: Boolean) {
@@ -2212,7 +2213,8 @@ class MainActivity : Activity() {
             .getStringSet("stats_chart_market_filter_keys", emptySet())
             .orEmpty()
             .toSet()
-        if (selectedStatsSource == "TOP") renderTopFilterPerformanceStats(matchesContainer, now, savedChartMarketFilter)
+        val topStatsSection = if (selectedStatsSource == "TOP")
+            renderTopFilterPerformanceStats(matchesContainer, now, savedChartMarketFilter) else null
         val periods = listOf(listOf("WEEK" to "7 ДН", "MONTH" to "1 МЕС", "QUARTER" to "3 МЕС"),
             listOf("HALF" to "6 МЕС", "YEAR" to "1 ГОД", "ALL" to "ВСЁ ВРЕМЯ"))
         periods.forEach { options ->
@@ -2386,6 +2388,15 @@ class MainActivity : Activity() {
                 if (source.equals("AI_AUTO", true) ||
                     !(source.equals("AI_MANUAL", true) || source.equals("UEFA_PAPER", true) || isTopSignal)) continue
                 if (savedChartMarketFilter.isNotEmpty() && marketKey !in savedChartMarketFilter) continue
+                val qualityProbability = bet.optDouble("probability", Double.NaN)
+                val qualityOdds = bet.optDouble("odds", Double.NaN)
+                val qualityEdge = bet.optDouble("edgePp", Double.NaN)
+                val qualityEv = bet.optDouble("expectedValue", qualityProbability * qualityOdds - 1.0)
+                val activePreset = selectedTopFilter()
+                if (!qualityProbability.isFinite() || !qualityOdds.isFinite() || qualityOdds < 1.50 ||
+                    !qualityEdge.isFinite() || !qualityEv.isFinite() ||
+                    qualityProbability < activePreset.probability ||
+                    qualityEdge < activePreset.edgePp || qualityEv < activePreset.ev) continue
                 val status = bet.optString("status").uppercase(Locale.ROOT)
                 val day = if (status == "PENDING") {
                     StatsPredictionScope.matchDateMillis(bet.optString("betDay"))
@@ -2403,10 +2414,11 @@ class MainActivity : Activity() {
                     marketKey == "COUPON", isTopSignal = isTopSignal, marketKey = marketKey
                 ))
             }
-            val summaryReport = if (savedChartMarketFilter.isEmpty()) report else
-                BetAnalyticsCalculator.calculate(filteredTopRecords, periodBounds.first, periodBounds.second, "TOP")
+            val summaryReport = BetAnalyticsCalculator.calculate(
+                filteredTopRecords, periodBounds.first, periodBounds.second, "TOP")
             val summaryOverall = summaryReport.overall
-            val hero = terminalSection(matchesContainer, "ОБЩИЙ РЕЗУЛЬТАТ", "ТОЛЬКО СТАВКИ, ПОДТВЕРЖДЁННЫЕ ИЗ РАЗДЕЛА ТОП")
+            val hero = terminalSection(topStatsSection ?: matchesContainer, "ФАКТИЧЕСКИЙ РЕЗУЛЬТАТ",
+                "СТАВКИ ТОП · ТОТ ЖЕ ФИЛЬТР КАЧЕСТВА, РЫНКИ И ПЕРИОД")
             val pnlColor = if (summaryOverall.profit >= 0) accent else Color.rgb(210, 112, 108)
             hero.addView(label((if (summaryOverall.profit > 0) "+" else "") + fmt(summaryOverall.profit), 29, true, pnlColor).apply { typeface = Typeface.create("monospace", Typeface.BOLD) })
             hero.addView(label("ЧИСТАЯ ПРИБЫЛЬ / УБЫТОК", 9, true, muted).apply { typeface = Typeface.MONOSPACE })
@@ -2488,7 +2500,14 @@ class MainActivity : Activity() {
                 if (day !in periodBounds.first..periodBounds.second) continue
                 val odds = bet.optDouble("odds", Double.NaN)
                 val stake = bet.optDouble("stake", Double.NaN)
-                if (!odds.isFinite() || odds <= 1.0 || !stake.isFinite() || stake <= 0.0) continue
+                val probability = bet.optDouble("probability", Double.NaN)
+                val edge = bet.optDouble("edgePp", Double.NaN)
+                val ev = bet.optDouble("expectedValue", probability * odds - 1.0)
+                val activePreset = selectedTopFilter()
+                if (!odds.isFinite() || odds < 1.50 || !stake.isFinite() || stake <= 0.0 ||
+                    !probability.isFinite() || probability < activePreset.probability ||
+                    !edge.isFinite() || edge < activePreset.edgePp ||
+                    !ev.isFinite() || ev < activePreset.ev) continue
                 val isCoupon = marketKey == "COUPON"
                 val id = bet.optString("id").ifBlank {
                     "${day}|${source}|${status}|${stake}|${odds}|${bet.optString("market")}|${bet.optString("league")}|${isCoupon}"
@@ -2502,11 +2521,10 @@ class MainActivity : Activity() {
                 val previous = chartTopDaily[day] ?: (0.0 to 0.0)
                 chartTopDaily[day] = (previous.first + profit) to (previous.second + stake)
             }
-            addTerminalEquityChart(matchesContainer,
+            addTerminalEquityChart(topStatsSection ?: matchesContainer,
                 chartTopDaily.map { (day, totals) -> AnalyticsPoint(day, totals.first, totals.second) })
 
-
-            terminalBreakdown(matchesContainer, "РЕЗУЛЬТАТЫ ПО РЫНКАМ", report.byMarket, 12, true)
+            terminalBreakdown(topStatsSection ?: matchesContainer, "РЕЗУЛЬТАТЫ ПО РЫНКАМ", summaryReport.byMarket, 12, true)
         }
         restorePendingStatsScrollPosition()
     }
