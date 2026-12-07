@@ -19,6 +19,7 @@ android {
         targetSdk 35
         versionCode 118
         versionName '3.50'
+        // Trigger signed Android release workflow for v3.50
     }
 
     signingConfigs {
