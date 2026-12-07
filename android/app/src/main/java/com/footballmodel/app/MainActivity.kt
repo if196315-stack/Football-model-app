@@ -1555,6 +1555,194 @@ class MainActivity : Activity() {
         UiMotion.animateTextChange(view, text)
     }
 
+    private data class TopFilterPreset(
+        val key: String, val label: String, val probability: Double, val edgePp: Double, val ev: Double
+    )
+    private val topFilterPresets = listOf(
+        TopFilterPreset("basic", "Базовый", 0.60, 5.0, 0.06),
+        TopFilterPreset("enhanced", "Усиленный", 0.65, 7.0, 0.07),
+        TopFilterPreset("strict", "Строгий", 0.70, 8.0, 0.08)
+    )
+    private fun selectedTopFilterKey(): String =
+        settingsPrefs.getString("top_quality_filter", "basic")?.takeIf { key -> topFilterPresets.any { it.key == key } } ?: "basic"
+    private fun selectedTopFilter(): TopFilterPreset = topFilterPresets.first { it.key == selectedTopFilterKey() }
+
+    private fun selectTopFilter(key: String) {
+        if (topFilterPresets.none { it.key == key } || key == selectedTopFilterKey()) return
+        val previousScrollY = if (::mainScrollView.isInitialized) mainScrollView.scrollY else 0
+        settingsPrefs.edit().putString("top_quality_filter", key).apply()
+        tabViewCache.clear()
+        renderedKey = null
+        animateContentRefresh {
+            render()
+            mainScrollView.post { mainScrollView.scrollTo(0, previousScrollY) }
+        }
+    }
+
+    private fun addTopFilterSelector(parent: LinearLayout, heading: String) {
+        addText(parent, heading, 10, true, muted)
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        topFilterPresets.forEach { preset ->
+            val button = TextView(this).apply {
+                text = preset.label
+                gravity = Gravity.CENTER
+                textSize = 10f
+                typeface = Typeface.DEFAULT_BOLD
+                setPadding(dp(5), dp(10), dp(5), dp(10))
+                styleStatsFilterButton(this, selectedTopFilterKey() == preset.key)
+                setOnClickListener { selectTopFilter(preset.key) }
+            }
+            row.addView(button, LinearLayout.LayoutParams(0, dp(44), 1f).apply {
+                setMargins(dp(3), dp(5), dp(3), dp(5))
+            })
+        }
+        parent.addView(row)
+        val preset = selectedTopFilter()
+        addText(parent, String.format(Locale.US,
+            "Вероятность ≥ %.0f%% · Edge ≥ %.0f п.п. · EV ≥ %.0f%% · коэффициент ≥ 1,50",
+            preset.probability * 100.0, preset.edgePp, preset.ev * 100.0), 10, false, muted)
+    }
+
+    private fun topSignalPassesFilter(signal: JSONObject, match: JSONObject, preset: TopFilterPreset = selectedTopFilter()): Boolean {
+        val odds = topSignalOdds(signal, match, minOdds = 1.50) ?: return false
+        val probability = signal.optDouble("modelProbability", Double.NaN)
+        val edge = if (signal.optBoolean("paperOnly")) signal.optDouble("edgePp", Double.NaN)
+            else (probability - 1.0 / odds) * 100.0 + signal.optDouble("formAdjustmentPp", 0.0)
+        val ev = probability * odds - 1.0
+        return probability.isFinite() && probability >= preset.probability &&
+            edge.isFinite() && edge >= preset.edgePp && ev.isFinite() && ev >= preset.ev
+    }
+
+    private fun renderTopFilterPerformanceStats(parent: LinearLayout, now: Long) {
+        val preset = selectedTopFilter()
+        val bounds = statsPeriodBounds(selectedStatsPeriod, now)
+        val archive = try { JSONArray(aiSignalPrefs.getString("signals", "[]") ?: "[]") } catch (_: Exception) { JSONArray() }
+        data class Slice(var total: Int = 0, var wins: Int = 0, var losses: Int = 0, var pending: Int = 0,
+                         var profit: Double = 0.0, var turnover: Double = 0.0, var oddsTotal: Double = 0.0,
+                         var oddsCount: Int = 0) {
+            val settled: Int get() = wins + losses
+            val roi: Double get() = if (turnover > 0.0) profit / turnover * 100.0 else 0.0
+        }
+        val overall = Slice()
+        val home = Slice()
+        val away = Slice()
+        val other = Slice()
+        val oddsSlices = linkedMapOf("1.50–1.69" to Slice(), "1.70–1.89" to Slice(), "1.90+" to Slice())
+        val equity = sortedMapOf<Long, Pair<Double, Double>>()
+        var missingData = 0
+
+        fun utcDay(timestamp: Long): Long {
+            val calendar = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC"), Locale.US)
+            calendar.timeInMillis = timestamp
+            calendar.set(java.util.Calendar.HOUR_OF_DAY, 0)
+            calendar.set(java.util.Calendar.MINUTE, 0)
+            calendar.set(java.util.Calendar.SECOND, 0)
+            calendar.set(java.util.Calendar.MILLISECOND, 0)
+            return calendar.timeInMillis
+        }
+        fun add(slice: Slice, status: String, odds: Double, profit: Double) {
+            slice.total++
+            if (status == "PENDING") { slice.pending++; return }
+            when (status) {
+                "WON" -> slice.wins++
+                "LOST" -> slice.losses++
+                else -> return
+            }
+            slice.profit += profit
+            slice.turnover += 1.0
+            slice.oddsTotal += odds
+            slice.oddsCount++
+        }
+
+        for (i in 0 until archive.length()) {
+            val row = archive.optJSONObject(i) ?: continue
+            val status = row.optString("status").uppercase(Locale.ROOT)
+            if (status !in setOf("PENDING", "WON", "LOST")) continue
+            val matchDay = StatsPredictionScope.matchDateMillis(row.optString("kickoff"))
+                ?: row.optLong("capturedAt", 0L).takeIf { it > 0L }?.let(::utcDay)
+                ?: continue
+            if (matchDay !in bounds.first..bounds.second) continue
+            val probability = row.optDouble("modelProbability", Double.NaN)
+            val odds = row.optDouble("price", Double.NaN)
+            val edge = row.optDouble("edgePp", Double.NaN)
+            val ev = row.optDouble("expectedValue", probability * odds - 1.0)
+            if (!probability.isFinite() || !odds.isFinite() || odds < 1.50 ||
+                !edge.isFinite() || !ev.isFinite()) {
+                missingData++
+                continue
+            }
+            if (probability < preset.probability || edge < preset.edgePp || ev < preset.ev) continue
+            val profit = when (status) {
+                "WON" -> row.optDouble("profitUnits", odds - 1.0)
+                "LOST" -> row.optDouble("profitUnits", -1.0)
+                else -> 0.0
+            }
+            add(overall, status, odds, profit)
+            val side = row.optString("side")
+            val team = side.substringAfter("·", "").trim()
+            when {
+                side.startsWith("ИТБ", true) && team.equals(row.optString("home").trim(), true) -> add(home, status, odds, profit)
+                side.startsWith("ИТБ", true) && team.equals(row.optString("away").trim(), true) -> add(away, status, odds, profit)
+                else -> add(other, status, odds, profit)
+            }
+            val oddsBand = when {
+                odds < 1.70 -> "1.50–1.69"
+                odds < 1.90 -> "1.70–1.89"
+                else -> "1.90+"
+            }
+            add(oddsSlices.getValue(oddsBand), status, odds, profit)
+            if (status != "PENDING") {
+                val settledAt = row.optLong("settledAt", 0L).takeIf { it > 0L } ?: matchDay
+                val day = utcDay(settledAt)
+                val previous = equity[day] ?: (0.0 to 0.0)
+                equity[day] = (previous.first + profit) to (previous.second + 1.0)
+            }
+        }
+
+        val section = terminalSection(parent, "СТАТИСТИКА ТОП · " + preset.label.uppercase(Locale.ROOT),
+            "АРХИВ ПЕРВЫХ СИГНАЛОВ · ПЕРИОД: " + selectedStatsPeriod)
+        addTopFilterSelector(section, "ВЫБРАТЬ ФИЛЬТР")
+        val first = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        terminalMetric(first, "ПРОГНОЗОВ", overall.total.toString(), Color.WHITE)
+        terminalMetric(first, "РАССЧИТАНО", overall.settled.toString(), Color.WHITE)
+        terminalMetric(first, "ОЖИДАЮТ", overall.pending.toString(), gold)
+        section.addView(first)
+        val second = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        terminalMetric(second, "ПОБЕДЫ", overall.wins.toString(), accent)
+        terminalMetric(second, "ПОРАЖЕНИЯ", overall.losses.toString(), Color.rgb(210, 112, 108))
+        terminalMetric(second, "ПРОХОД", if (overall.settled > 0) String.format(Locale.US, "%.1f%%", overall.wins * 100.0 / overall.settled) else "—", Color.WHITE)
+        section.addView(second)
+        val third = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        terminalMetric(third, "ПРИБЫЛЬ", String.format(Locale.US, "%+.2f ед.", overall.profit),
+            if (overall.profit >= 0.0) accent else Color.rgb(210, 112, 108))
+        terminalMetric(third, "ROI", if (overall.settled > 0) String.format(Locale.US, "%+.2f%%", overall.roi) else "—",
+            if (overall.profit >= 0.0) accent else Color.rgb(210, 112, 108))
+        terminalMetric(third, "СР. КЭФ.", if (overall.oddsCount > 0) String.format(Locale.US, "%.2f", overall.oddsTotal / overall.oddsCount) else "—", Color.WHITE)
+        section.addView(third)
+        section.addView(label("Условная модельная статистика: 1 единица на каждый сигнал. Это сравнение фильтров по архиву прогнозов, а не фактические суммы поставленных ставок. Старые сигналы без Edge исключены: " + missingData + ".", 9, false, muted))
+
+        fun addBreakdown(title: String, slices: List<Pair<String, Slice>>) {
+            val card = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(9), dp(7), dp(9), dp(7))
+                background = rounded(Color.rgb(13, 25, 41), 10)
+            }
+            card.addView(label(title, 9, true, cyan))
+            slices.forEach { (name, slice) ->
+                val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+                row.addView(label(name, 9, true, Color.WHITE), LinearLayout.LayoutParams(0, -2, 1.1f))
+                row.addView(label(slice.settled.toString() + " · " + slice.wins + "/" + slice.losses, 9, false, muted).apply { gravity = Gravity.END }, LinearLayout.LayoutParams(dp(82), -2))
+                row.addView(label(if (slice.settled > 0) String.format(Locale.US, "%+.2f", slice.profit) else "—", 9, true, if (slice.profit >= 0) accent else Color.rgb(210, 112, 108)).apply { gravity = Gravity.END }, LinearLayout.LayoutParams(dp(62), -2))
+                row.addView(label(if (slice.settled > 0) String.format(Locale.US, "%+.1f%%", slice.roi) else "—", 9, true, if (slice.profit >= 0) accent else Color.rgb(210, 112, 108)).apply { gravity = Gravity.END }, LinearLayout.LayoutParams(dp(62), -2))
+                card.addView(row)
+            }
+            parent.addView(card, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(5) })
+        }
+        addBreakdown("ХОЗЯЕВА / ГОСТИ / ДРУГИЕ РЫНКИ", listOf("Хозяева" to home, "Гости" to away, "Другие рынки" to other))
+        addBreakdown("ДИАПАЗОНЫ КОЭФФИЦИЕНТОВ", oddsSlices.entries.map { it.key to it.value })
+        addTerminalEquityChart(parent, equity.map { (day, totals) -> AnalyticsPoint(day, totals.first, totals.second) })
+    }
+
     private fun styleStatsFilterButton(button: TextView, selected: Boolean) {
         button.setTextColor(if (selected) Color.rgb(28, 22, 13) else Color.WHITE)
         button.background = GradientDrawable(
@@ -1970,6 +2158,7 @@ class MainActivity : Activity() {
 
     private fun renderBetPerformanceStats(json: JSONObject) {
         val now = System.currentTimeMillis()
+        renderTopFilterPerformanceStats(matchesContainer, now)
         // Keep the analytics cache key stable for the whole local calendar day.
         // Including bounds.first (which contains the current time down to milliseconds)
         // caused every render to invalidate a calculation that had just completed.
