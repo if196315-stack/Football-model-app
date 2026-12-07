@@ -1624,22 +1624,7 @@ class MainActivity : Activity() {
             val roi: Double get() = if (turnover > 0.0) profit / turnover * 100.0 else 0.0
         }
         val overall = Slice()
-        val home = Slice()
-        val away = Slice()
-        val other = Slice()
-        val oddsSlices = linkedMapOf("1.50–1.69" to Slice(), "1.70–1.89" to Slice(), "1.90+" to Slice())
-        val equity = sortedMapOf<Long, Pair<Double, Double>>()
         var missingData = 0
-
-        fun utcDay(timestamp: Long): Long {
-            val calendar = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC"), Locale.US)
-            calendar.timeInMillis = timestamp
-            calendar.set(java.util.Calendar.HOUR_OF_DAY, 0)
-            calendar.set(java.util.Calendar.MINUTE, 0)
-            calendar.set(java.util.Calendar.SECOND, 0)
-            calendar.set(java.util.Calendar.MILLISECOND, 0)
-            return calendar.timeInMillis
-        }
         fun add(slice: Slice, status: String, odds: Double, profit: Double) {
             slice.total++
             if (status == "PENDING") { slice.pending++; return }
@@ -1680,25 +1665,6 @@ class MainActivity : Activity() {
                 else -> 0.0
             }
             add(overall, status, odds, profit)
-            val side = row.optString("side")
-            val team = side.substringAfter("·", "").trim()
-            when {
-                side.startsWith("ИТБ", true) && team.equals(row.optString("home").trim(), true) -> add(home, status, odds, profit)
-                side.startsWith("ИТБ", true) && team.equals(row.optString("away").trim(), true) -> add(away, status, odds, profit)
-                else -> add(other, status, odds, profit)
-            }
-            val oddsBand = when {
-                odds < 1.70 -> "1.50–1.69"
-                odds < 1.90 -> "1.70–1.89"
-                else -> "1.90+"
-            }
-            add(oddsSlices.getValue(oddsBand), status, odds, profit)
-            if (status != "PENDING") {
-                val settledAt = row.optLong("settledAt", 0L).takeIf { it > 0L } ?: matchDay
-                val day = utcDay(settledAt)
-                val previous = equity[day] ?: (0.0 to 0.0)
-                equity[day] = (previous.first + profit) to (previous.second + 1.0)
-            }
         }
 
         val section = terminalSection(parent, "СТАТИСТИКА ТОП · " + preset.label.uppercase(Locale.ROOT),
@@ -1723,27 +1689,6 @@ class MainActivity : Activity() {
         section.addView(third)
         section.addView(label("Условная модельная статистика: 1 единица на каждый сигнал; график банка начинается со 100 единиц. Это сравнение фильтров по архиву прогнозов, а не фактические суммы поставленных ставок. Старые сигналы без Edge исключены: " + missingData + ".", 9, false, muted))
 
-        fun addBreakdown(title: String, slices: List<Pair<String, Slice>>) {
-            val card = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(dp(9), dp(7), dp(9), dp(7))
-                background = rounded(Color.rgb(13, 25, 41), 10)
-            }
-            card.addView(label(title, 9, true, cyan))
-            slices.forEach { (name, slice) ->
-                val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-                row.addView(label(name, 9, true, Color.WHITE), LinearLayout.LayoutParams(0, -2, 1.1f))
-                row.addView(label(slice.settled.toString() + " · " + slice.wins + "/" + slice.losses, 9, false, muted).apply { gravity = Gravity.END }, LinearLayout.LayoutParams(dp(82), -2))
-                row.addView(label(if (slice.settled > 0) String.format(Locale.US, "%+.2f", slice.profit) else "—", 9, true, if (slice.profit >= 0) accent else Color.rgb(210, 112, 108)).apply { gravity = Gravity.END }, LinearLayout.LayoutParams(dp(62), -2))
-                row.addView(label(if (slice.settled > 0) String.format(Locale.US, "%+.1f%%", slice.roi) else "—", 9, true, if (slice.profit >= 0) accent else Color.rgb(210, 112, 108)).apply { gravity = Gravity.END }, LinearLayout.LayoutParams(dp(62), -2))
-                card.addView(row)
-            }
-            section.addView(card, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(5) })
-        }
-        addBreakdown("ХОЗЯЕВА / ГОСТИ / ДРУГИЕ РЫНКИ", listOf("Хозяева" to home, "Гости" to away, "Другие рынки" to other))
-        addBreakdown("ДИАПАЗОНЫ КОЭФФИЦИЕНТОВ", oddsSlices.entries.map { it.key to it.value })
-        addTerminalEquityChart(section, equity.map { (day, totals) -> AnalyticsPoint(day, totals.first, totals.second) },
-            startingBalance = 100.0)
         return section
     }
 
