@@ -111,6 +111,7 @@ class MainActivity : Activity() {
     private var cachedHeaderBankroll = 0.0
     private var cachedHeaderAiRoi: Pair<Double?, Int> = null to 0
     private var cachedHeaderAllRoi: Pair<Double?, Int> = null to 0
+    private var cachedHeaderTopFilterKey: String? = null
     // Last feed/bet snapshot already imported and settled for the history screen.
     private var historyPreparedFeed: JSONObject? = null
     private var historyPreparedBetsSnapshot: String? = null
@@ -1581,6 +1582,11 @@ class MainActivity : Activity() {
         val previousScrollY = if (::mainScrollView.isInitialized) mainScrollView.scrollY else 0
         settingsPrefs.edit().putString("top_quality_filter", key).apply()
         headerFinancialsDirty = true
+        cachedHeaderTopFilterKey = null
+        // Refresh the persistent TOP ROI immediately as well as the report below.
+        // The header always represents TOP, even when the statistics source selector
+        // is set to another source.
+        refreshHeaderFinancials()
         // Only the statistics report depends on this filter. Keep other tab caches
         // intact and rebuild without the global fade/translation animation.
         tabViewCache.remove("stats|ALL")
@@ -4340,7 +4346,9 @@ class MainActivity : Activity() {
     }
 
     private fun aiPaperRoiPercent(): Pair<Double?, Int> {
-        if (selectedStatsSource != "TOP") return null to 0
+        // The persistent header is always TOP ROI, independent of the source
+        // selected for the lower statistics report. Quality, period and market
+        // filters are shared with the TOP report through this single calculation.
         val report = topFilteredAnalyticsReport(selectedStatsPeriod, System.currentTimeMillis()).overall
         return (if (report.turnover > 0.0) report.roi else null) to report.settled
     }
@@ -4398,10 +4406,12 @@ class MainActivity : Activity() {
 
     private fun refreshHeaderFinancials() {
         if (!::headerBalanceView.isInitialized || !::headerAiRoiView.isInitialized || !::headerAllRoiView.isInitialized) return
-        if (headerFinancialsDirty) {
+        val topFilterKey = selectedTopFilterKey()
+        if (headerFinancialsDirty || cachedHeaderTopFilterKey != topFilterKey) {
             cachedHeaderBankroll = currentBankroll()
             cachedHeaderAiRoi = aiPaperRoiPercent()
             cachedHeaderAllRoi = allRoiPercent()
+            cachedHeaderTopFilterKey = topFilterKey
             headerFinancialsDirty = false
         }
         UiMotion.animateTextChange(headerBalanceView,
