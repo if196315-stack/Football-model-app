@@ -95,6 +95,16 @@ class BetAnalyticsCalculatorTest {
         assertEquals(0, report.duplicateRecords)
     }
 
+    @Test fun topStatisticsDoNotDiscardSingleBetsBecauseOfCouponMetadataFlag() {
+        val report = BetAnalyticsCalculator.calculate(listOf(
+            bet("top-flagged", source = "AI_MANUAL", status = "WON",
+                stake = 10.0, odds = 2.0, coupon = true)
+        ), 0L, 10_000L, source = "TOP")
+        assertEquals(1, report.overall.settled)
+        assertEquals(10.0, report.overall.turnover, 0.0001)
+        assertEquals(10.0, report.overall.profit, 0.0001)
+    }
+
     @Test fun pendingTopSummaryUsesOneEligibilityRuleForCountAndPayout() {
         val rows = listOf(
             bet("valid-1", source = "AI_MANUAL", status = "PENDING", stake = 25.0, odds = 2.0),
