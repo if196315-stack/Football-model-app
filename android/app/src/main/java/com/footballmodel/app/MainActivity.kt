@@ -331,7 +331,10 @@ class MainActivity : Activity() {
             View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
         )
         val brandHeight = brand.measuredHeight
-        top.addView(crest, LinearLayout.LayoutParams(brandHeight, brandHeight).apply { rightMargin = dp(11) })
+        top.addView(crest, LinearLayout.LayoutParams(brandHeight, brandHeight).apply {
+            rightMargin = dp(11)
+            topMargin = dp(2)
+        })
         top.addView(brand, LinearLayout.LayoutParams(0, -2, 1f))
         val headerRight = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
