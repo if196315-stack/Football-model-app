@@ -1977,8 +1977,10 @@ class MainActivity : Activity() {
                     if (showRoi) if (totalTurnover > 0.0) totalProfit / totalTurnover * 100.0 else 0.0
                     else totalProfit + (startingBalance ?: 0.0)
                 }
-                val rawLow = minOf(0.0, values.minOrNull() ?: 0.0)
-                val rawHigh = maxOf(0.0, values.maxOrNull() ?: 0.0)
+                val rawLow = if (startingBalance != null) values.minOrNull() ?: startingBalance
+                    else minOf(0.0, values.minOrNull() ?: 0.0)
+                val rawHigh = if (startingBalance != null) values.maxOrNull() ?: startingBalance
+                    else maxOf(0.0, values.maxOrNull() ?: 0.0)
                 val rawSpan = (rawHigh - rawLow).coerceAtLeast(1.0)
                 val roughStep = rawSpan / 4.0
                 val magnitude = Math.pow(10.0, kotlin.math.floor(kotlin.math.log10(roughStep)))
