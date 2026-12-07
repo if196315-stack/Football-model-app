@@ -1567,12 +1567,13 @@ class MainActivity : Activity() {
         val key: String, val label: String, val probability: Double, val edgePp: Double, val ev: Double
     )
     private val topFilterPresets = listOf(
+        TopFilterPreset("all", "Все", 0.0, 0.0, 0.0),
         TopFilterPreset("basic", "Базовый", 0.60, 5.0, 0.06),
         TopFilterPreset("enhanced", "Усиленный", 0.65, 7.0, 0.07),
         TopFilterPreset("strict", "Строгий", 0.70, 8.0, 0.08)
     )
     private fun selectedTopFilterKey(): String =
-        settingsPrefs.getString("top_quality_filter", "basic")?.takeIf { key -> topFilterPresets.any { it.key == key } } ?: "basic"
+        settingsPrefs.getString("top_quality_filter", "all")?.takeIf { key -> topFilterPresets.any { it.key == key } } ?: "all"
     private fun selectedTopFilter(): TopFilterPreset = topFilterPresets.first { it.key == selectedTopFilterKey() }
 
     private fun selectTopFilter(key: String) {
@@ -1610,9 +1611,14 @@ class MainActivity : Activity() {
         }
         parent.addView(row)
         val preset = selectedTopFilter()
-        addText(parent, String.format(Locale.US,
-            "Вероятность ≥ %.0f%% · Edge ≥ %.0f п.п. · EV ≥ %.0f%% · коэффициент ≥ 1,50",
-            preset.probability * 100.0, preset.edgePp, preset.ev * 100.0), 10, false, muted)
+        val hint = if (preset.key == "all") {
+            "Все подходящие ставки TOP без фильтра по вероятности, Edge и EV"
+        } else {
+            String.format(Locale.US,
+                "Вероятность ≥ %.0f%% · Edge ≥ %.0f п.п. · EV ≥ %.0f%% · коэффициент ≥ 1,50",
+                preset.probability * 100.0, preset.edgePp, preset.ev * 100.0)
+        }
+        addText(parent, hint, 10, false, muted)
     }
 
     private fun topFilterTierLabel(probability: Double, edgePp: Double, ev: Double, odds: Double): String {
@@ -1638,10 +1644,12 @@ class MainActivity : Activity() {
     }
 
     private fun renderTopFilterPerformanceStats(parent: LinearLayout, now: Long, marketFilter: Set<String>): LinearLayout {
-        // Actual results include all eligible saved TOP bets, regardless of
-        // signal-quality tier. Market and period controls still scope the report.
-        return terminalSection(parent, "ФАКТИЧЕСКИЙ РЕЗУЛЬТАТ",
-            "ВСЕ ЗАВЕРШЁННЫЕ СТАВКИ ТОП · ФИЛЬТРЫ РЫНКОВ И ПЕРИОДА")
+        // The "Все" preset preserves the complete eligible outcome report;
+        // quality presets narrow the same saved TOP set without changing history.
+        val section = terminalSection(parent, "ФАКТИЧЕСКИЙ РЕЗУЛЬТАТ",
+            "СТАВКИ ТОП · ФИЛЬТР КАЧЕСТВА, РЫНКИ И ПЕРИОД")
+        addTopFilterSelector(section, "УРОВЕНЬ СТРОГОСТИ")
+        return section
     }
 
     private fun styleStatsFilterButton(button: TextView, selected: Boolean) {
@@ -4295,10 +4303,16 @@ class MainActivity : Activity() {
             if (source.equals("AI_AUTO", true) ||
                 !(source.equals("AI_MANUAL", true) || source.equals("UEFA_PAPER", true) || isTopSignal)) continue
             if (marketFilter.isNotEmpty() && marketKey !in marketFilter) continue
-            // The TOP statistics report is an outcome report, not a quality-screened
-            // signal report: include every eligible saved TOP bet regardless of
-            // probability/edge/EV tier or whether those metadata fields are present.
             val odds = bet.optDouble("odds", Double.NaN)
+            val preset = selectedTopFilter()
+            if (preset.key != "all") {
+                val probability = bet.optDouble("probability", Double.NaN)
+                val edge = bet.optDouble("edgePp", Double.NaN)
+                val ev = bet.optDouble("expectedValue", probability * odds - 1.0)
+                if (!probability.isFinite() || odds < 1.50 ||
+                    !edge.isFinite() || !ev.isFinite() ||
+                    probability < preset.probability || edge < preset.edgePp || ev < preset.ev) continue
+            }
             val status = bet.optString("status").uppercase(Locale.ROOT)
             if (status !in setOf("PENDING", "WON", "LOST", "PUSH")) continue
             val day = if (status == "PENDING") {
