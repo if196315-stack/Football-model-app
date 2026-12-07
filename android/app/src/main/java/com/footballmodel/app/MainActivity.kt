@@ -1659,7 +1659,7 @@ class MainActivity : Activity() {
             val status = row.optString("status").uppercase(Locale.ROOT)
             if (status !in setOf("PENDING", "WON", "LOST")) continue
             val matchDay = StatsPredictionScope.matchDateMillis(row.optString("kickoff"))
-                ?: row.optLong("capturedAt", 0L).takeIf { it > 0L }?.let(::utcDay)
+                ?: row.optLong("capturedAt", 0L).takeIf { it > 0L }?.let { utcDay(it) }
                 ?: continue
             if (matchDay !in bounds.first..bounds.second) continue
             val probability = row.optDouble("modelProbability", Double.NaN)
@@ -1719,7 +1719,7 @@ class MainActivity : Activity() {
             if (overall.profit >= 0.0) accent else Color.rgb(210, 112, 108))
         terminalMetric(third, "СР. КЭФ.", if (overall.oddsCount > 0) String.format(Locale.US, "%.2f", overall.oddsTotal / overall.oddsCount) else "—", Color.WHITE)
         section.addView(third)
-        section.addView(label("Условная модельная статистика: 1 единица на каждый сигнал. Это сравнение фильтров по архиву прогнозов, а не фактические суммы поставленных ставок. Старые сигналы без Edge исключены: " + missingData + ".", 9, false, muted))
+        section.addView(label("Условная модельная статистика: 1 единица на каждый сигнал; график банка начинается со 100 единиц. Это сравнение фильтров по архиву прогнозов, а не фактические суммы поставленных ставок. Старые сигналы без Edge исключены: " + missingData + ".", 9, false, muted))
 
         fun addBreakdown(title: String, slices: List<Pair<String, Slice>>) {
             val card = LinearLayout(this).apply {
