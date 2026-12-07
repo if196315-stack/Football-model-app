@@ -1579,6 +1579,7 @@ class MainActivity : Activity() {
         if (topFilterPresets.none { it.key == key } || key == selectedTopFilterKey()) return
         val previousScrollY = if (::mainScrollView.isInitialized) mainScrollView.scrollY else 0
         settingsPrefs.edit().putString("top_quality_filter", key).apply()
+        headerFinancialsDirty = true
         // Only the statistics report depends on this filter. Keep other tab caches
         // intact and rebuild without the global fade/translation animation.
         tabViewCache.remove("stats|ALL")
@@ -1672,6 +1673,7 @@ class MainActivity : Activity() {
         // Keep the current report and layout visible while the next filter is calculated.
         tabScrollPositions["stats|ALL"] = mainScrollView.scrollY
         update()
+        headerFinancialsDirty = true
         statsBetCacheGeneration.incrementAndGet()
         updateStatsFilterButtonStyles()
         val now = System.currentTimeMillis()
@@ -2168,6 +2170,7 @@ class MainActivity : Activity() {
                     .setPositiveButton("Применить") { _, _ ->
                         val previousScrollY = mainScrollView.scrollY
                         settingsPrefs.edit().putStringSet("stats_chart_market_filter_keys", draft.toSet()).apply()
+                        headerFinancialsDirty = true
                         renderedKey = null
                         animateContentRefresh {
                             render()
@@ -2177,6 +2180,7 @@ class MainActivity : Activity() {
                     .setNeutralButton("Все рынки") { _, _ ->
                         val previousScrollY = mainScrollView.scrollY
                         settingsPrefs.edit().putStringSet("stats_chart_market_filter_keys", emptySet()).apply()
+                        headerFinancialsDirty = true
                         renderedKey = null
                         animateContentRefresh {
                             render()
@@ -2276,50 +2280,7 @@ class MainActivity : Activity() {
                 showRoi = true)
             renderMarketProbabilityRoi(matchesContainer, "ROI ПО РЫНКАМ И ВЕРОЯТНОСТЯМ", roiRows, "ALL")
         } else {
-            val periodBounds = statsPeriodBounds(selectedStatsPeriod, now)
-            // Apply the same independent market selection to the TOP summary card.
-            // Rebuild its report from the exact TOP-eligible bet snapshot; leave the
-            // main report untouched so risk history and the full market breakdown stay intact.
-            val filteredTopRecords = mutableListOf<AnalyticsBet>()
-            val summaryTopSelections = topPredictionSelections()
-            for (index in 0 until bets.length()) {
-                val bet = bets.optJSONObject(index) ?: continue
-                val source = bet.optString("source")
-                val marketKey = bet.optString("marketKey")
-                val matchId = bet.optString("matchId").trim()
-                val isTopSignal = matchId.isNotBlank() &&
-                    StatsPredictionScope.key(matchId, marketKey) in summaryTopSelections
-                if (source.equals("AI_AUTO", true) ||
-                    !(source.equals("AI_MANUAL", true) || source.equals("UEFA_PAPER", true) || isTopSignal)) continue
-                if (savedChartMarketFilter.isNotEmpty() && marketKey !in savedChartMarketFilter) continue
-                val qualityProbability = bet.optDouble("probability", Double.NaN)
-                val qualityOdds = bet.optDouble("odds", Double.NaN)
-                val qualityEdge = bet.optDouble("edgePp", Double.NaN)
-                val qualityEv = bet.optDouble("expectedValue", qualityProbability * qualityOdds - 1.0)
-                val activePreset = selectedTopFilter()
-                if (!qualityProbability.isFinite() || !qualityOdds.isFinite() || qualityOdds < 1.50 ||
-                    !qualityEdge.isFinite() || !qualityEv.isFinite() ||
-                    qualityProbability < activePreset.probability ||
-                    qualityEdge < activePreset.edgePp || qualityEv < activePreset.ev) continue
-                val status = bet.optString("status").uppercase(Locale.ROOT)
-                val day = if (status == "PENDING") {
-                    StatsPredictionScope.matchDateMillis(bet.optString("betDay"))
-                        ?: bet.optLong("createdAt", 0L).takeIf { it > 0L }?.let {
-                            StatsPredictionScope.matchDateMillis(SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
-                                timeZone = java.util.TimeZone.getTimeZone("UTC")
-                            }.format(Date(it)))
-                        }
-                } else StatsPredictionScope.matchDateMillis(bet.optString("date"))
-                if (day == null || day !in periodBounds.first..periodBounds.second) continue
-                filteredTopRecords.add(AnalyticsBet(
-                    bet.optString("id"), day, source, status,
-                    bet.optDouble("stake", Double.NaN), bet.optDouble("odds", Double.NaN),
-                    bet.optString("market"), bet.optString("league"),
-                    marketKey == "COUPON", isTopSignal = isTopSignal, marketKey = marketKey
-                ))
-            }
-            val summaryReport = BetAnalyticsCalculator.calculate(
-                filteredTopRecords, periodBounds.first, periodBounds.second, "TOP")
+            val summaryReport = topFilteredAnalyticsReport(selectedStatsPeriod, now)
             val summaryOverall = summaryReport.overall
             val hero = topStatsSection ?: matchesContainer
             val pnlColor = if (summaryOverall.profit >= 0) accent else Color.rgb(210, 112, 108)
@@ -4360,25 +4321,54 @@ class MainActivity : Activity() {
         return bank.coerceAtLeast(0.0)
     }
 
-    private fun aiPaperRoiPercent(): Pair<Double?, Int> {
+    // One source of truth for the TOP report in Statistics and the persistent header.
+    private fun topFilteredAnalyticsReport(period: String, now: Long): BetAnalyticsReport {
+        val periodBounds = statsPeriodBounds(period, now)
+        val marketFilter = settingsPrefs.getStringSet("stats_chart_market_filter_keys", emptySet()).orEmpty()
+        val preset = selectedTopFilter()
         val topSelections = topPredictionSelections()
         val records = mutableListOf<AnalyticsBet>()
-        for (i in 0 until bets.length()) {
-            val bet = bets.optJSONObject(i) ?: continue
-            val status = bet.optString("status").uppercase(Locale.ROOT)
-            if (status !in setOf("WON", "LOST", "PUSH")) continue
+        for (index in 0 until bets.length()) {
+            val bet = bets.optJSONObject(index) ?: continue
+            val source = bet.optString("source")
             val marketKey = bet.optString("marketKey")
             val matchId = bet.optString("matchId").trim()
-            val day = StatsPredictionScope.matchDateMillis(bet.optString("betDay").ifBlank { bet.optString("date") }) ?: continue
+            val isTopSignal = matchId.isNotBlank() &&
+                StatsPredictionScope.key(matchId, marketKey) in topSelections
+            if (source.equals("AI_AUTO", true) ||
+                !(source.equals("AI_MANUAL", true) || source.equals("UEFA_PAPER", true) || isTopSignal)) continue
+            if (marketFilter.isNotEmpty() && marketKey !in marketFilter) continue
+            val probability = bet.optDouble("probability", Double.NaN)
+            val odds = bet.optDouble("odds", Double.NaN)
+            val edge = bet.optDouble("edgePp", Double.NaN)
+            val ev = bet.optDouble("expectedValue", probability * odds - 1.0)
+            if (!probability.isFinite() || !odds.isFinite() || odds < 1.50 ||
+                !edge.isFinite() || !ev.isFinite() ||
+                probability < preset.probability || edge < preset.edgePp || ev < preset.ev) continue
+            val status = bet.optString("status").uppercase(Locale.ROOT)
+            if (status !in setOf("PENDING", "WON", "LOST", "PUSH")) continue
+            val day = if (status == "PENDING") {
+                StatsPredictionScope.matchDateMillis(bet.optString("betDay"))
+                    ?: bet.optLong("createdAt", 0L).takeIf { it > 0L }?.let {
+                        StatsPredictionScope.matchDateMillis(SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
+                            timeZone = java.util.TimeZone.getTimeZone("UTC")
+                        }.format(Date(it)))
+                    }
+            } else StatsPredictionScope.matchDateMillis(bet.optString("date"))
+            if (day == null || day !in periodBounds.first..periodBounds.second) continue
             records.add(AnalyticsBet(
-                id = bet.optString("id"), dayMillis = day, source = bet.optString("source"), status = status,
-                stake = bet.optDouble("stake", Double.NaN), odds = bet.optDouble("odds", Double.NaN),
-                market = bet.optString("market"), league = bet.optString("league"), isCoupon = marketKey == "COUPON",
-                isTopSignal = matchId.isNotBlank() && StatsPredictionScope.key(matchId, marketKey) in topSelections,
-                marketKey = marketKey
+                bet.optString("id"), day, source, status,
+                bet.optDouble("stake", Double.NaN), odds,
+                bet.optString("market"), bet.optString("league"),
+                marketKey == "COUPON", isTopSignal = isTopSignal, marketKey = marketKey
             ))
         }
-        val report = BetAnalyticsCalculator.calculate(records, Long.MIN_VALUE, Long.MAX_VALUE, "TOP").overall
+        return BetAnalyticsCalculator.calculate(records, periodBounds.first, periodBounds.second, "TOP")
+    }
+
+    private fun aiPaperRoiPercent(): Pair<Double?, Int> {
+        if (selectedStatsSource != "TOP") return null to 0
+        val report = topFilteredAnalyticsReport(selectedStatsPeriod, System.currentTimeMillis()).overall
         return (if (report.turnover > 0.0) report.roi else null) to report.settled
     }
 
