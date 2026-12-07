@@ -1462,7 +1462,7 @@ class MainActivity : Activity() {
             // Animate only when the selected tab actually changes.
             if (tab.tag != active) {
                 tab.tag = active
-                UiMotion.animateTextColor(title, if (active) bg else Color.WHITE)
+                title.setTextColor(if (active) bg else Color.WHITE)
                 val nextBackground = if (active) {
                     GradientDrawable().apply {
                         setColor(Color.rgb(218, 184, 112))
