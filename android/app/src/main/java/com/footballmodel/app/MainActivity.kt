@@ -1568,13 +1568,12 @@ class MainActivity : Activity() {
         val key: String, val label: String, val probability: Double, val edgePp: Double, val ev: Double
     )
     private val topFilterPresets = listOf(
-        TopFilterPreset("all", "Все", 0.0, 0.0, 0.0),
         TopFilterPreset("basic", "Базовый", 0.60, 5.0, 0.06),
         TopFilterPreset("enhanced", "Усиленный", 0.65, 7.0, 0.07),
         TopFilterPreset("strict", "Строгий", 0.70, 8.0, 0.08)
     )
     private fun selectedTopFilterKey(): String =
-        settingsPrefs.getString("top_quality_filter", "all")?.takeIf { key -> topFilterPresets.any { it.key == key } } ?: "all"
+        settingsPrefs.getString("top_quality_filter", "basic")?.takeIf { key -> topFilterPresets.any { it.key == key } } ?: "basic"
     private fun selectedTopFilter(): TopFilterPreset = topFilterPresets.first { it.key == selectedTopFilterKey() }
 
     private fun selectTopFilter(key: String) {
@@ -1619,13 +1618,9 @@ class MainActivity : Activity() {
         }
         parent.addView(row)
         val preset = selectedTopFilter()
-        val hint = if (preset.key == "all") {
-            "Все подходящие ставки TOP без фильтра по вероятности, Edge и EV"
-        } else {
-            String.format(Locale.US,
-                "Вероятность ≥ %.0f%% · Edge ≥ %.0f п.п. · EV ≥ %.0f%% · коэффициент ≥ 1,50",
-                preset.probability * 100.0, preset.edgePp, preset.ev * 100.0)
-        }
+        val hint = String.format(Locale.US,
+            "Вероятность ≥ %.0f%% · Edge ≥ %.0f п.п. · EV ≥ %.0f%% · коэффициент ≥ 1,50",
+            preset.probability * 100.0, preset.edgePp, preset.ev * 100.0)
         addText(parent, hint, 10, false, muted)
     }
 
@@ -1652,8 +1647,7 @@ class MainActivity : Activity() {
     }
 
     private fun renderTopFilterPerformanceStats(parent: LinearLayout, now: Long, marketFilter: Set<String>): LinearLayout {
-        // The "Все" preset preserves the complete eligible outcome report;
-        // quality presets narrow the same saved TOP set without changing history.
+        // Quality presets narrow the same saved TOP set without changing history.
         val section = terminalSection(parent, "ФАКТИЧЕСКИЙ РЕЗУЛЬТАТ",
             "СТАВКИ ТОП · ФИЛЬТР КАЧЕСТВА, РЫНКИ И ПЕРИОД")
         addTopFilterSelector(section, "УРОВЕНЬ СТРОГОСТИ")
@@ -4313,14 +4307,12 @@ class MainActivity : Activity() {
             if (marketFilter.isNotEmpty() && marketKey !in marketFilter) continue
             val odds = bet.optDouble("odds", Double.NaN)
             val preset = selectedTopFilter()
-            if (preset.key != "all") {
-                val probability = bet.optDouble("probability", Double.NaN)
-                val edge = bet.optDouble("edgePp", Double.NaN)
-                val ev = bet.optDouble("expectedValue", probability * odds - 1.0)
-                if (!probability.isFinite() || odds < 1.50 ||
-                    !edge.isFinite() || !ev.isFinite() ||
-                    probability < preset.probability || edge < preset.edgePp || ev < preset.ev) continue
-            }
+            val probability = bet.optDouble("probability", Double.NaN)
+            val edge = bet.optDouble("edgePp", Double.NaN)
+            val ev = bet.optDouble("expectedValue", probability * odds - 1.0)
+            if (!probability.isFinite() || odds < 1.50 ||
+                !edge.isFinite() || !ev.isFinite() ||
+                probability < preset.probability || edge < preset.edgePp || ev < preset.ev) continue
             val status = bet.optString("status").uppercase(Locale.ROOT)
             if (status !in setOf("PENDING", "WON", "LOST", "PUSH")) continue
             val day = if (status == "PENDING") {
