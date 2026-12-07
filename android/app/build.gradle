@@ -17,8 +17,8 @@ android {
         applicationId 'com.footballmodel.app'
         minSdk 23
         targetSdk 35
-        versionCode 117
-        versionName '3.49'
+        versionCode 118
+        versionName '3.50'
     }
 
     signingConfigs {
