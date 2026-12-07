@@ -2167,7 +2167,6 @@ class MainActivity : Activity() {
 
     private fun renderBetPerformanceStats(json: JSONObject) {
         val now = System.currentTimeMillis()
-        renderTopFilterPerformanceStats(matchesContainer, now)
         // Keep the analytics cache key stable for the whole local calendar day.
         // Including bounds.first (which contains the current time down to milliseconds)
         // caused every render to invalidate a calculation that had just completed.
@@ -2206,6 +2205,9 @@ class MainActivity : Activity() {
             sourceRow.addView(button, LinearLayout.LayoutParams(0, dp(44), 1f).apply { setMargins(dp(3), dp(3), dp(3), dp(3)) })
         }
         controls.addView(sourceRow)
+        // Архивная статистика качества сигналов показывается только в существующем режиме ТОП.
+        // Режим ВСЕ сохраняет прежнюю общую статистику без дополнительного блока.
+        if (selectedStatsSource == "TOP") renderTopFilterPerformanceStats(matchesContainer, now)
         val periods = listOf(listOf("WEEK" to "7 ДН", "MONTH" to "1 МЕС", "QUARTER" to "3 МЕС"),
             listOf("HALF" to "6 МЕС", "YEAR" to "1 ГОД", "ALL" to "ВСЁ ВРЕМЯ"))
         periods.forEach { options ->
