@@ -297,7 +297,7 @@ class MainActivity : Activity() {
         }
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(11), dp(16), dp(28))
+            setPadding(dp(16), dp(0), dp(16), dp(28))
             background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Color.rgb(7, 14, 28), Color.rgb(10, 23, 38), Color.rgb(7, 13, 25)))
         }
         mainScrollView.addView(root)
