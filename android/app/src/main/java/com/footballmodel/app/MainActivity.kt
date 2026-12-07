@@ -1740,7 +1740,8 @@ class MainActivity : Activity() {
         }
         addBreakdown("ХОЗЯЕВА / ГОСТИ / ДРУГИЕ РЫНКИ", listOf("Хозяева" to home, "Гости" to away, "Другие рынки" to other))
         addBreakdown("ДИАПАЗОНЫ КОЭФФИЦИЕНТОВ", oddsSlices.entries.map { it.key to it.value })
-        addTerminalEquityChart(parent, equity.map { (day, totals) -> AnalyticsPoint(day, totals.first, totals.second) })
+        addTerminalEquityChart(parent, equity.map { (day, totals) -> AnalyticsPoint(day, totals.first, totals.second) },
+            startingBalance = 100.0)
     }
 
     private fun styleStatsFilterButton(button: TextView, selected: Boolean) {
@@ -1946,9 +1947,15 @@ class MainActivity : Activity() {
         box.addView(second)
     }
 
-    private fun addTerminalEquityChart(parent: LinearLayout, points: List<AnalyticsPoint>, showRoi: Boolean = false) {
-        val box = if (showRoi) terminalSection(parent, "ДИНАМИКА ROI", "НАКОПИТЕЛЬНАЯ ДОХОДНОСТЬ · ПРИБЫЛЬ / ОБОРОТ × 100%")
-            else terminalSection(parent, "ДИНАМИКА ПРИБЫЛИ", "ТОЛЬКО РАССЧИТАННЫЕ СТАВКИ · НЕ БАЛАНС СЧЁТА")
+    private fun addTerminalEquityChart(
+        parent: LinearLayout, points: List<AnalyticsPoint>, showRoi: Boolean = false, startingBalance: Double? = null
+    ) {
+        val box = when {
+            showRoi -> terminalSection(parent, "ДИНАМИКА ROI", "НАКОПИТЕЛЬНАЯ ДОХОДНОСТЬ · ПРИБЫЛЬ / ОБОРОТ × 100%")
+            startingBalance != null -> terminalSection(parent, "ДИНАМИКА УСЛОВНОГО БАНКА",
+                String.format(Locale.US, "СТАРТ %.0f ЕД. · 1 ЕД. НА КАЖДЫЙ СИГНАЛ", startingBalance))
+            else -> terminalSection(parent, "ДИНАМИКА ПРИБЫЛИ", "ТОЛЬКО РАССЧИТАННЫЕ СТАВКИ · НЕ БАЛАНС СЧЁТА")
+        }
         if (points.isEmpty()) {
             box.addView(label("Нет рассчитанных ставок за выбранный период.", 11, false, muted))
             return
@@ -1968,7 +1975,7 @@ class MainActivity : Activity() {
                     totalProfit += it.profit
                     totalTurnover += it.turnover
                     if (showRoi) if (totalTurnover > 0.0) totalProfit / totalTurnover * 100.0 else 0.0
-                    else totalProfit
+                    else totalProfit + (startingBalance ?: 0.0)
                 }
                 val rawLow = minOf(0.0, values.minOrNull() ?: 0.0)
                 val rawHigh = maxOf(0.0, values.maxOrNull() ?: 0.0)
