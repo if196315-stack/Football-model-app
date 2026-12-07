@@ -1580,6 +1580,13 @@ class MainActivity : Activity() {
     private fun selectTopFilter(key: String) {
         if (topFilterPresets.none { it.key == key } || key == selectedTopFilterKey()) return
         val previousScrollY = if (::mainScrollView.isInitialized) mainScrollView.scrollY else 0
+        // Use the statistics screen's layout-aware restore path. The filter rebuilds
+        // the report synchronously, but ScrollView may still be measuring its new
+        // content; restoring here with a fixed pair of posts can be clamped to zero.
+        if (currentTab == "stats") {
+            pendingStatsScrollRestore = previousScrollY
+            tabScrollPositions["stats|ALL"] = previousScrollY
+        }
         settingsPrefs.edit().putString("top_quality_filter", key).apply()
         headerFinancialsDirty = true
         cachedHeaderTopFilterKey = null
@@ -1591,11 +1598,6 @@ class MainActivity : Activity() {
         // intact and rebuild without the global fade/translation animation.
         tabViewCache.remove("stats|ALL")
         render()
-        mainScrollView.post {
-            mainScrollView.postOnAnimation {
-                if (currentTab == "stats") mainScrollView.scrollTo(0, previousScrollY)
-            }
-        }
     }
 
     private fun addTopFilterSelector(parent: LinearLayout, heading: String) {
