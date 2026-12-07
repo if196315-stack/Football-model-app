@@ -1576,11 +1576,14 @@ class MainActivity : Activity() {
         if (topFilterPresets.none { it.key == key } || key == selectedTopFilterKey()) return
         val previousScrollY = if (::mainScrollView.isInitialized) mainScrollView.scrollY else 0
         settingsPrefs.edit().putString("top_quality_filter", key).apply()
-        tabViewCache.clear()
-        renderedKey = null
-        animateContentRefresh {
-            render()
-            mainScrollView.post { mainScrollView.scrollTo(0, previousScrollY) }
+        // Only the statistics report depends on this filter. Keep other tab caches
+        // intact and rebuild without the global fade/translation animation.
+        tabViewCache.remove("stats|ALL")
+        render()
+        mainScrollView.post {
+            mainScrollView.postOnAnimation {
+                if (currentTab == "stats") mainScrollView.scrollTo(0, previousScrollY)
+            }
         }
     }
 
