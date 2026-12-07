@@ -1613,7 +1613,7 @@ class MainActivity : Activity() {
             edge.isFinite() && edge >= preset.edgePp && ev.isFinite() && ev >= preset.ev
     }
 
-    private fun renderTopFilterPerformanceStats(parent: LinearLayout, now: Long) {
+    private fun renderTopFilterPerformanceStats(parent: LinearLayout, now: Long, marketFilter: Set<String>) {
         val preset = selectedTopFilter()
         val bounds = statsPeriodBounds(selectedStatsPeriod, now)
         val archive = try { JSONArray(aiSignalPrefs.getString("signals", "[]") ?: "[]") } catch (_: Exception) { JSONArray() }
@@ -1656,6 +1656,8 @@ class MainActivity : Activity() {
 
         for (i in 0 until archive.length()) {
             val row = archive.optJSONObject(i) ?: continue
+            val archivedMarketKey = row.optString("marketKey")
+            if (marketFilter.isNotEmpty() && archivedMarketKey !in marketFilter) continue
             val status = row.optString("status").uppercase(Locale.ROOT)
             if (status !in setOf("PENDING", "WON", "LOST")) continue
             val matchDay = StatsPredictionScope.matchDateMillis(row.optString("kickoff"))
@@ -2205,9 +2207,12 @@ class MainActivity : Activity() {
             sourceRow.addView(button, LinearLayout.LayoutParams(0, dp(44), 1f).apply { setMargins(dp(3), dp(3), dp(3), dp(3)) })
         }
         controls.addView(sourceRow)
-        // Архивная статистика качества сигналов показывается только в существующем режиме ТОП.
-        // Режим ВСЕ сохраняет прежнюю общую статистику без дополнительного блока.
-        if (selectedStatsSource == "TOP") renderTopFilterPerformanceStats(matchesContainer, now)
+        // Единый выбор рынков применяется и к архивной статистике ТОП, и к графикам/сводкам ниже.
+        val savedChartMarketFilter = settingsPrefs
+            .getStringSet("stats_chart_market_filter_keys", emptySet())
+            .orEmpty()
+            .toSet()
+        if (selectedStatsSource == "TOP") renderTopFilterPerformanceStats(matchesContainer, now, savedChartMarketFilter)
         val periods = listOf(listOf("WEEK" to "7 ДН", "MONTH" to "1 МЕС", "QUARTER" to "3 МЕС"),
             listOf("HALF" to "6 МЕС", "YEAR" to "1 ГОД", "ALL" to "ВСЁ ВРЕМЯ"))
         periods.forEach { options ->
@@ -2226,17 +2231,12 @@ class MainActivity : Activity() {
             controls.addView(row)
         }
 
-        // This preference is intentionally separate from the TOP and BETS screen filters.
-        val savedChartMarketFilter = settingsPrefs
-            .getStringSet("stats_chart_market_filter_keys", emptySet())
-            .orEmpty()
-            .toSet()
         val chartMarketRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, dp(4), 0, dp(2))
         }
-        addText(chartMarketRow, "РЫНКИ ГРАФИКА", 9, true, muted)
+        addText(chartMarketRow, "РЫНКИ СТАТИСТИКИ", 9, true, muted)
         val chartMarketButton = TextView(this).apply {
             text = if (savedChartMarketFilter.isEmpty()) "Все рынки" else "Выбрано: ${savedChartMarketFilter.size}"
             textSize = 10f
