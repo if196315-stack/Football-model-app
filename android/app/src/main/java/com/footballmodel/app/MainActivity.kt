@@ -317,7 +317,6 @@ class MainActivity : Activity() {
             isFocusable = true
             setOnClickListener { loadData() }
         }
-        top.addView(crest, LinearLayout.LayoutParams(dp(56), dp(56)).apply { rightMargin = dp(11) })
         val brand = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             isClickable = true
@@ -327,6 +326,12 @@ class MainActivity : Activity() {
         }
         brand.addView(label("IQ MATCH", 24, true, Color.WHITE))
         brand.addView(label("SMART FOOTBALL INTELLIGENCE", 8, true, cyan))
+        brand.measure(
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+        )
+        val brandHeight = brand.measuredHeight
+        top.addView(crest, LinearLayout.LayoutParams(brandHeight, brandHeight).apply { rightMargin = dp(11) })
         top.addView(brand, LinearLayout.LayoutParams(0, -2, 1f))
         val headerRight = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
