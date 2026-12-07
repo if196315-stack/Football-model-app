@@ -297,7 +297,7 @@ class MainActivity : Activity() {
         }
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(22), dp(16), dp(28))
+            setPadding(dp(16), dp(11), dp(16), dp(28))
             background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Color.rgb(7, 14, 28), Color.rgb(10, 23, 38), Color.rgb(7, 13, 25)))
         }
         mainScrollView.addView(root)
@@ -5107,11 +5107,6 @@ class MainActivity : Activity() {
                 bottomMargin = dp(8)
             })
         }
-        val footer = card()
-        addText(footer, "ПРАВИЛА ТОП", 10, true, accent)
-        addText(footer, String.format(Locale.US,
-            "В TOP отображаются сигналы выбранного режима %s: вероятность ≥ %.0f%%, Edge ≥ %.0f п.п., EV ≥ %.0f%% и MelBet ≥1,50. Выбор режима не меняет модель и историю ставок.",
-            activeTopPreset.label, activeTopPreset.probability * 100.0, activeTopPreset.edgePp, activeTopPreset.ev * 100.0), 11, false, muted)
     }
 
     private fun addAiSignalDetails(box: LinearLayout, signal: JSONObject, match: JSONObject, primary: Boolean): TextView {
