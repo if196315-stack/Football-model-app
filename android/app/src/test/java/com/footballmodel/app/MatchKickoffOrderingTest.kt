@@ -44,6 +44,36 @@ class MatchKickoffOrderingTest {
     }
 
     @Test
+    fun parsesIsoDatetimeWithNumericOffsetWithoutFormatterFallback() {
+        val match = JSONObject().put("utcDate", "2026-11-26T18:45:00+02:00")
+
+        assertEquals(
+            Instant.parse("2026-11-26T16:45:00Z").toEpochMilli(),
+            MatchKickoffOrdering.timestamp(match)
+        )
+    }
+
+    @Test
+    fun parsesIsoDatetimeWithMilliseconds() {
+        val match = JSONObject().put("utcDate", "2026-11-26T18:45:12.345Z")
+
+        assertEquals(
+            Instant.parse("2026-11-26T18:45:12.345Z").toEpochMilli(),
+            MatchKickoffOrdering.timestamp(match)
+        )
+    }
+
+    @Test
+    fun parsesDateOnlyAsUtcMidnight() {
+        val match = JSONObject().put("date", "2026-11-26")
+
+        assertEquals(
+            Instant.parse("2026-11-26T00:00:00Z").toEpochMilli(),
+            MatchKickoffOrdering.timestamp(match)
+        )
+    }
+
+    @Test
     fun sortsEarlierKickoffFirstWithinSameDate() {
         val later = JSONObject().put("utcDate", "2026-11-24T20:30:00Z")
         val earlier = JSONObject().put("utcDate", "2026-11-24T17:15:00Z")
