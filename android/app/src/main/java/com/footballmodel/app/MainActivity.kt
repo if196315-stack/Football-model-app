@@ -1579,6 +1579,7 @@ class MainActivity : Activity() {
         if (topFilterPresets.none { it.key == key } || key == selectedTopFilterKey()) return
         val previousScrollY = if (::mainScrollView.isInitialized) mainScrollView.scrollY else 0
         settingsPrefs.edit().putString("top_quality_filter", key).apply()
+        headerFinancialsDirty = true
         // Only the statistics report depends on this filter. Keep other tab caches
         // intact and rebuild without the global fade/translation animation.
         tabViewCache.remove("stats|ALL")
@@ -1672,6 +1673,7 @@ class MainActivity : Activity() {
         // Keep the current report and layout visible while the next filter is calculated.
         tabScrollPositions["stats|ALL"] = mainScrollView.scrollY
         update()
+        headerFinancialsDirty = true
         statsBetCacheGeneration.incrementAndGet()
         updateStatsFilterButtonStyles()
         val now = System.currentTimeMillis()
@@ -2168,6 +2170,7 @@ class MainActivity : Activity() {
                     .setPositiveButton("Применить") { _, _ ->
                         val previousScrollY = mainScrollView.scrollY
                         settingsPrefs.edit().putStringSet("stats_chart_market_filter_keys", draft.toSet()).apply()
+                        headerFinancialsDirty = true
                         renderedKey = null
                         animateContentRefresh {
                             render()
@@ -2177,6 +2180,7 @@ class MainActivity : Activity() {
                     .setNeutralButton("Все рынки") { _, _ ->
                         val previousScrollY = mainScrollView.scrollY
                         settingsPrefs.edit().putStringSet("stats_chart_market_filter_keys", emptySet()).apply()
+                        headerFinancialsDirty = true
                         renderedKey = null
                         animateContentRefresh {
                             render()
