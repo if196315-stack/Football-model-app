@@ -85,10 +85,12 @@ internal object ActiveMarketRules {
 internal object BetAnalyticsCalculator {
     fun calculate(records: List<AnalyticsBet>, from: Long, to: Long, source: String = "ALL"): BetAnalyticsReport {
         val ignoredAuto = records.count { it.source.equals("AI_AUTO", true) }
-        // Statistics contain only real single bets from active markets. Exclude coupon records
-        // before deduplication and validation so they cannot affect any metric or data-quality count.
+        // TOP statistics use the saved TOP archive as-is. The app does not create
+        // accumulator/coupon bets, so a stale isCoupon flag must not discard a TOP single.
+        // Keep the legacy coupon exclusion for the general ALL statistics scope.
         val inPeriod = records.filter {
-            !it.isCoupon && !it.source.equals("AI_AUTO", true) &&
+            (source.equals("TOP", true) || !it.isCoupon) &&
+                !it.source.equals("AI_AUTO", true) &&
                 it.dayMillis in from..to && sourceMatches(it, source)
         }
         val unique = LinkedHashMap<String, AnalyticsBet>()
