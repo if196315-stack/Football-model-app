@@ -2698,8 +2698,12 @@ class MainActivity : Activity() {
     private fun isFinishedMatch(match: JSONObject): Boolean =
         BetSettlement.isFinalMatch(match)
 
+    private val whitespaceRegex = Regex("\\s+")
+    private val kickoffTeamSuffixRegex = Regex("\\b(football club|fc|afc|cf|sc|fk|club)\\b")
+    private val kickoffTeamNonAlphaNumericRegex = Regex("[^\\p{L}\\p{N}]")
+
     private fun normalizedTeamName(value: String): String =
-        value.trim().replace(Regex("\\s+"), " ").lowercase(Locale.ROOT)
+        value.trim().replace(whitespaceRegex, " ").lowercase(Locale.ROOT)
 
     // Build once per feed snapshot instead of scanning every competition for each bet.
     private fun matchLookupFor(feed: JSONObject): (JSONObject) -> JSONObject? = synchronized(matchLookupLock) {
@@ -2836,10 +2840,14 @@ class MainActivity : Activity() {
                 }
         }
 
-        fun kickoffTeamKey(value: String): String =
+        // Team labels recur across many bets and archived fixtures. Reuse both
+        // the compiled patterns and normalized keys throughout this render.
+        val kickoffTeamKeyCache = HashMap<String, String>()
+        fun kickoffTeamKey(value: String): String = kickoffTeamKeyCache.getOrPut(value) {
             normalizedTeamName(value)
-                .replace(Regex("\\b(football club|fc|afc|cf|sc|fk|club)\\b"), " ")
-                .replace(Regex("[^\\p{L}\\p{N}]"), "")
+                .replace(kickoffTeamSuffixRegex, " ")
+                .replace(kickoffTeamNonAlphaNumericRegex, "")
+        }
 
         // Cache parsed UTC calendar days: completed-history matching can compare
         // many bets against the same archive dates during a single render.
