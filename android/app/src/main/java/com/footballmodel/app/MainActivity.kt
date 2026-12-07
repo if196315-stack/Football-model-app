@@ -1616,7 +1616,7 @@ class MainActivity : Activity() {
             return "Вне фильтров ТОП"
         }
         return when {
-            probability >= 0.70 && edgePp >= 8.0 && ev >= 0.08 -> "СТАНДАРТ"
+            probability >= 0.70 && edgePp >= 8.0 && ev >= 0.08 -> "СТРОГИЙ"
             probability >= 0.65 && edgePp >= 7.0 && ev >= 0.07 -> "УСИЛЕННЫЙ"
             probability >= 0.60 && edgePp >= 5.0 && ev >= 0.06 -> "БАЗОВЫЙ"
             else -> "Вне фильтров ТОП"
