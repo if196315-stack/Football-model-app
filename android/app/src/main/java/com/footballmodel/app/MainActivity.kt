@@ -1738,7 +1738,7 @@ class MainActivity : Activity() {
                 row.addView(label(if (slice.settled > 0) String.format(Locale.US, "%+.1f%%", slice.roi) else "—", 9, true, if (slice.profit >= 0) accent else Color.rgb(210, 112, 108)).apply { gravity = Gravity.END }, LinearLayout.LayoutParams(dp(62), -2))
                 card.addView(row)
             }
-            parent.addView(card, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(5) })
+            section.addView(card, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(5) })
         }
         addBreakdown("ХОЗЯЕВА / ГОСТИ / ДРУГИЕ РЫНКИ", listOf("Хозяева" to home, "Гости" to away, "Другие рынки" to other))
         addBreakdown("ДИАПАЗОНЫ КОЭФФИЦИЕНТОВ", oddsSlices.entries.map { it.key to it.value })
