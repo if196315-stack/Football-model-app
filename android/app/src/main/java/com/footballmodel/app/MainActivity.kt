@@ -4868,7 +4868,8 @@ class MainActivity : Activity() {
                     }
                 }.orEmpty()
                 val archivedProbability = signal.optDouble("modelProbability", Double.NaN)
-                val archivedEdge = signal.optDouble("selectionEdgePp", signal.optDouble("edgePp", Double.NaN))
+                val archivedEdge = if (signal.optBoolean("paperOnly")) signal.optDouble("edgePp", Double.NaN)
+                    else (archivedProbability - 1.0 / price) * 100.0 + signal.optDouble("formAdjustmentPp", 0.0)
                 archive.put(JSONObject()
                     .put("signalKey", signalKey)
                     .put("matchId", matchId)
@@ -5132,8 +5133,8 @@ class MainActivity : Activity() {
         }
         matchesContainer.addView(openIntroCountView)
         val emptyOpenCard = card().apply {
-            addText(this, "Новых сильных сигналов пока нет.", 14, true, gold)
-            addText(this, "Когда появятся матчи, прошедшие фильтры TOP, каждый сигнал будет показан отдельной карточкой.", 11, false, muted)
+            addText(this, "Пока нет сигналов, прошедших выбранный фильтр.", 14, true, gold)
+            addText(this, "Попробуй выбрать более мягкий режим в настройках, если хочешь видеть больше прогнозов.", 11, false, muted)
             if (openSignals.isNotEmpty()) visibility = View.GONE
         }
         openSignals.take(topVisibleSignalLimit).forEachIndexed { index, entry ->
