@@ -3719,6 +3719,11 @@ class MainActivity : Activity() {
     private fun renderHelp() {
         screenHeader("IQ MATCH · SETTINGS", "Настройки", "Настройки приложения и параметров ставок.")
 
+        val topFilterSettings = card()
+        addText(topFilterSettings, "ФИЛЬТР ПРОГНОЗОВ В РАЗДЕЛЕ ТОП", 10, true, accent)
+        addTopFilterSelector(topFilterSettings, "АКТИВНЫЙ РЕЖИМ")
+        addText(topFilterSettings, "Выбор меняет только список рекомендаций в разделе ТОП и соответствующую статистику. Модель, раздел «СТАВКИ», сохранённые ставки и расчёт банка не меняются.", 10, false, muted)
+
         val historyBackup = card()
         addText(historyBackup, "РЕЗЕРВНАЯ КОПИЯ ИСТОРИИ", 10, true, accent)
         addText(historyBackup, if (PrivateHistorySync.hasToken(this)) "GitHub подключён" else "GitHub не подключён", 12, true, if (PrivateHistorySync.hasToken(this)) cyan else gold)
@@ -4862,6 +4867,8 @@ class MainActivity : Activity() {
                         if (found) competition.optString("code") else null
                     }
                 }.orEmpty()
+                val archivedProbability = signal.optDouble("modelProbability", Double.NaN)
+                val archivedEdge = signal.optDouble("selectionEdgePp", signal.optDouble("edgePp", Double.NaN))
                 archive.put(JSONObject()
                     .put("signalKey", signalKey)
                     .put("matchId", matchId)
@@ -4872,9 +4879,12 @@ class MainActivity : Activity() {
                     .put("kickoff", match.optString("utcDate"))
                     .put("side", side)
                     .put("market", signal.optString("market"))
+                    .put("marketKey", marketKeyForAutoSignal(signal, match).orEmpty())
                     .put("price", price)
-                    .put("modelProbability", signal.optDouble("modelProbability", Double.NaN))
-                    .put("edgePp", signal.optDouble("selectionEdgePp", signal.optDouble("edgePp", 0.0)))
+                    .put("modelProbability", archivedProbability)
+                    .put("edgePp", archivedEdge)
+                    .put("expectedValue", archivedProbability * price - 1.0)
+                    .put("quoteUpdatedAt", match.optJSONObject("odds")?.optString("updatedAt", "").orEmpty())
                     .put("capturedAt", now)
                     .put("status", "PENDING"))
                 known.add(signalKey)
@@ -5032,11 +5042,22 @@ class MainActivity : Activity() {
         } + savedTopMarketFilter).distinct()
             .sortedWith(compareBy<String> { topMarketNames.containsKey(it).not() }
                 .thenBy { topMarketNames[it] ?: it })
-        val openSignals = if (savedTopMarketFilter.isEmpty()) allOpenSignals else
+        val marketSelectedSignals = if (savedTopMarketFilter.isEmpty()) allOpenSignals else
             allOpenSignals.filter { entry ->
                 val (item, signal, _) = entry
                 marketKeyForAutoSignal(signal, item.first)?.let { it in savedTopMarketFilter } == true
             }
+        val activeTopPreset = selectedTopFilter()
+        val openSignals = marketSelectedSignals.filter { entry ->
+            val (item, signal, _) = entry
+            topSignalPassesFilter(signal, item.first, activeTopPreset)
+        }
+
+        val activeFilterInfo = card()
+        addText(activeFilterInfo, "АКТИВНЫЙ ФИЛЬТР · " + activeTopPreset.label.uppercase(Locale.ROOT), 10, true, accent)
+        addText(activeFilterInfo, String.format(Locale.US,
+            "Вероятность ≥ %.0f%% · Edge ≥ %.0f п.п. · EV ≥ %.0f%% · коэффициент ≥ 1,50",
+            activeTopPreset.probability * 100.0, activeTopPreset.edgePp, activeTopPreset.ev * 100.0), 10, false, muted)
 
         val marketFilterRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -5176,7 +5197,9 @@ class MainActivity : Activity() {
         }
         val footer = card()
         addText(footer, "ПРАВИЛА ТОП", 10, true, accent)
-        addText(footer, "В TOP попадают сильнейшие сигналы из раздела Линия: MelBet ≥1.50, вероятность модели ≥60%, edge ≥5 п.п. и EV ≥5%. Фиксация в TOP сохраняет бумажную ставку в истории.", 11, false, muted)
+        addText(footer, String.format(Locale.US,
+            "В TOP отображаются сигналы выбранного режима %s: вероятность ≥ %.0f%%, Edge ≥ %.0f п.п., EV ≥ %.0f%% и MelBet ≥1,50. Выбор режима не меняет модель и историю ставок.",
+            activeTopPreset.label, activeTopPreset.probability * 100.0, activeTopPreset.edgePp, activeTopPreset.ev * 100.0), 11, false, muted)
     }
 
     private fun addAiSignalDetails(box: LinearLayout, signal: JSONObject, match: JSONObject, primary: Boolean): TextView {
