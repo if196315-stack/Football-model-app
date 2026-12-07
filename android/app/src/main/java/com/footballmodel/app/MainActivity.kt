@@ -1795,10 +1795,9 @@ class MainActivity : Activity() {
     private fun terminalSection(parent: LinearLayout, title: String, subtitle: String = "", borderless: Boolean = false): LinearLayout {
         val box = card(parent)
         if (borderless) {
-            box.background = GradientDrawable().apply {
-                setColor(Color.rgb(14, 24, 38))
-                cornerRadius = dp(18).toFloat()
-            }
+            // TOP chart and market breakdown sit on the shared parent card background.
+            box.background = null
+            box.setPadding(0, 0, 0, 0)
         }
         box.addView(label(title.uppercase(Locale.ROOT), 10, true, gold).apply {
             typeface = Typeface.MONOSPACE
