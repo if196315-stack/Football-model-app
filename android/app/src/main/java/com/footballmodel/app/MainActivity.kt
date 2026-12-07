@@ -1792,8 +1792,14 @@ class MainActivity : Activity() {
         return cal.timeInMillis to end
     }
 
-    private fun terminalSection(parent: LinearLayout, title: String, subtitle: String = ""): LinearLayout {
+    private fun terminalSection(parent: LinearLayout, title: String, subtitle: String = "", borderless: Boolean = false): LinearLayout {
         val box = card(parent)
+        if (borderless) {
+            box.background = GradientDrawable().apply {
+                setColor(Color.rgb(14, 24, 38))
+                cornerRadius = dp(18).toFloat()
+            }
+        }
         box.addView(label(title.uppercase(Locale.ROOT), 10, true, gold).apply {
             typeface = Typeface.MONOSPACE
             letterSpacing = 0.10f
@@ -1826,13 +1832,14 @@ class MainActivity : Activity() {
     }
 
     private fun addTerminalEquityChart(
-        parent: LinearLayout, points: List<AnalyticsPoint>, showRoi: Boolean = false, startingBalance: Double? = null
+        parent: LinearLayout, points: List<AnalyticsPoint>, showRoi: Boolean = false, startingBalance: Double? = null,
+        borderless: Boolean = false
     ) {
         val box = when {
-            showRoi -> terminalSection(parent, "ДИНАМИКА ROI", "НАКОПИТЕЛЬНАЯ ДОХОДНОСТЬ · ПРИБЫЛЬ / ОБОРОТ × 100%")
+            showRoi -> terminalSection(parent, "ДИНАМИКА ROI", "НАКОПИТЕЛЬНАЯ ДОХОДНОСТЬ · ПРИБЫЛЬ / ОБОРОТ × 100%", borderless)
             startingBalance != null -> terminalSection(parent, "ДИНАМИКА УСЛОВНОГО БАНКА",
-                String.format(Locale.US, "СТАРТ %.0f ЕД. · 1 ЕД. НА КАЖДЫЙ СИГНАЛ", startingBalance))
-            else -> terminalSection(parent, "ДИНАМИКА ПРИБЫЛИ", "ТОЛЬКО РАССЧИТАННЫЕ СТАВКИ · НЕ БАЛАНС СЧЁТА")
+                String.format(Locale.US, "СТАРТ %.0f ЕД. · 1 ЕД. НА КАЖДЫЙ СИГНАЛ", startingBalance), borderless)
+            else -> terminalSection(parent, "ДИНАМИКА ПРИБЫЛИ", "ТОЛЬКО РАССЧИТАННЫЕ СТАВКИ · НЕ БАЛАНС СЧЁТА", borderless)
         }
         if (points.isEmpty()) {
             box.addView(label("Нет рассчитанных ставок за выбранный период.", 11, false, muted))
@@ -1928,8 +1935,8 @@ class MainActivity : Activity() {
         box.addView(chart, LinearLayout.LayoutParams(-1, dp(170)))
     }
 
-    private fun terminalBreakdown(parent: LinearLayout, title: String, rows: List<AnalyticsBreakdown>, limit: Int = 8, showAverageOdds: Boolean = false) {
-        val box = terminalSection(parent, title)
+    private fun terminalBreakdown(parent: LinearLayout, title: String, rows: List<AnalyticsBreakdown>, limit: Int = 8, showAverageOdds: Boolean = false, borderless: Boolean = false) {
+        val box = terminalSection(parent, title, borderless = borderless)
         if (showAverageOdds) {
             val header = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(2), 0, dp(4)) }
             header.addView(label("РЫНОК", 8, true, muted), LinearLayout.LayoutParams(0, -2, 1.5f))
@@ -2396,9 +2403,11 @@ class MainActivity : Activity() {
                 chartTopDaily[day] = (previous.first + profit) to (previous.second + stake)
             }
             addTerminalEquityChart(topStatsSection ?: matchesContainer,
-                chartTopDaily.map { (day, totals) -> AnalyticsPoint(day, totals.first, totals.second) })
+                chartTopDaily.map { (day, totals) -> AnalyticsPoint(day, totals.first, totals.second) },
+                borderless = true)
 
-            terminalBreakdown(topStatsSection ?: matchesContainer, "РЕЗУЛЬТАТЫ ПО РЫНКАМ", summaryReport.byMarket, 12, true)
+            terminalBreakdown(topStatsSection ?: matchesContainer, "РЕЗУЛЬТАТЫ ПО РЫНКАМ", summaryReport.byMarket, 12, true,
+                borderless = true)
         }
         restorePendingStatsScrollPosition()
     }
