@@ -1638,12 +1638,10 @@ class MainActivity : Activity() {
     }
 
     private fun renderTopFilterPerformanceStats(parent: LinearLayout, now: Long, marketFilter: Set<String>): LinearLayout {
-        // TOP quality controls belong to the actual-results card. The separate
-        // archive-only model summary duplicated the report and confused users.
-        val section = terminalSection(parent, "ФАКТИЧЕСКИЙ РЕЗУЛЬТАТ",
-            "СТАВКИ ТОП · ТОТ ЖЕ ФИЛЬТР КАЧЕСТВА, РЫНКИ И ПЕРИОД")
-        addTopFilterSelector(section, "ВЫБРАТЬ ФИЛЬТР")
-        return section
+        // Actual results include all eligible saved TOP bets, regardless of
+        // signal-quality tier. Market and period controls still scope the report.
+        return terminalSection(parent, "ФАКТИЧЕСКИЙ РЕЗУЛЬТАТ",
+            "ВСЕ ЗАВЕРШЁННЫЕ СТАВКИ ТОП · ФИЛЬТРЫ РЫНКОВ И ПЕРИОДА")
     }
 
     private fun styleStatsFilterButton(button: TextView, selected: Boolean) {
@@ -4327,7 +4325,6 @@ class MainActivity : Activity() {
     private fun topFilteredAnalyticsRecords(period: String, now: Long): List<AnalyticsBet> {
         val periodBounds = statsPeriodBounds(period, now)
         val marketFilter = settingsPrefs.getStringSet("stats_chart_market_filter_keys", emptySet()).orEmpty()
-        val preset = selectedTopFilter()
         val topSelections = topPredictionSelections()
         val records = mutableListOf<AnalyticsBet>()
         for (index in 0 until bets.length()) {
@@ -4340,13 +4337,10 @@ class MainActivity : Activity() {
             if (source.equals("AI_AUTO", true) ||
                 !(source.equals("AI_MANUAL", true) || source.equals("UEFA_PAPER", true) || isTopSignal)) continue
             if (marketFilter.isNotEmpty() && marketKey !in marketFilter) continue
-            val probability = bet.optDouble("probability", Double.NaN)
+            // The TOP statistics report is an outcome report, not a quality-screened
+            // signal report: include every eligible saved TOP bet regardless of
+            // probability/edge/EV tier or whether those metadata fields are present.
             val odds = bet.optDouble("odds", Double.NaN)
-            val edge = bet.optDouble("edgePp", Double.NaN)
-            val ev = bet.optDouble("expectedValue", probability * odds - 1.0)
-            if (!probability.isFinite() || !odds.isFinite() || odds < 1.50 ||
-                !edge.isFinite() || !ev.isFinite() ||
-                probability < preset.probability || edge < preset.edgePp || ev < preset.ev) continue
             val status = bet.optString("status").uppercase(Locale.ROOT)
             if (status !in setOf("PENDING", "WON", "LOST", "PUSH")) continue
             val day = if (status == "PENDING") {
