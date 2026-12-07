@@ -2780,25 +2780,29 @@ class MainActivity : Activity() {
             else rawMatchLookup(bet).also { matchLookupCache[bet] = it }
         }
 
-        // Display-only fallback: also consult the long-lived prediction archive.
-        // Prefer an archived exact kickoff over a date-only row for the same fixture.
-        val kickoffTimestampCache = java.util.IdentityHashMap<JSONObject, Long?>()
-        fun cachedKickoffTimestamp(match: JSONObject): Long? {
-            if (kickoffTimestampCache.containsKey(match)) return kickoffTimestampCache[match]
-            return kickoffTimestamp(match).also { kickoffTimestampCache[match] = it }
-        }
-        val exactKickoffCache = java.util.IdentityHashMap<JSONObject, Boolean>()
-        fun hasExactKickoffTime(match: JSONObject): Boolean =
-            exactKickoffCache[match] ?: run {
-                val dateFields = listOf(
-                    match.optString("utcDate"), match.optString("dateEvent"),
-                    match.optString("kickoff"), match.optString("date")
-                )
-                val exact = dateFields.any { it.contains(Regex("T\\d{2}:\\d{2}")) } ||
-                    (cachedKickoffTimestamp(match)?.let { it > 0L && it % 86_400_000L != 0L } == true)
-                exactKickoffCache[match] = exact
-                exact
+        // Exact kickoff detection is cheap from source fields. Avoid retaining every
+        // archive JSONObject in per-render IdentityHashMaps, which can grow large
+        // enough to trigger expensive table resizes on the UI thread.
+        fun cachedKickoffTimestamp(match: JSONObject): Long? = kickoffTimestamp(match)
+
+        fun hasExactKickoffTime(match: JSONObject): Boolean {
+            fun containsClock(value: String): Boolean {
+                val t = value.indexOf('T')
+                return t >= 0 && t + 5 < value.length &&
+                    value[t + 1].isDigit() && value[t + 2].isDigit() &&
+                    value[t + 3] == ':' &&
+                    value[t + 4].isDigit() && value[t + 5].isDigit()
             }
+            val dateFields = listOf(
+                match.optString("utcDate"), match.optString("dateEvent"),
+                match.optString("kickoff"), match.optString("date")
+            )
+            if (dateFields.any(::containsClock)) return true
+            val epoch = match.optLong("startTimestamp", 0L)
+            if (epoch <= 0L) return false
+            val epochMillis = if (epoch < 10_000_000_000L) epoch * 1000L else epoch
+            return epochMillis % 86_400_000L != 0L
+        }
 
         // Sorting previously called hasExactKickoffTime from the comparator. That
         // reparsed dates O(n log n) times on the UI thread. Compute the flag once
