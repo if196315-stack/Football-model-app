@@ -4310,9 +4310,14 @@ class MainActivity : Activity() {
             val probability = bet.optDouble("probability", Double.NaN)
             val edge = bet.optDouble("edgePp", Double.NaN)
             val ev = bet.optDouble("expectedValue", probability * odds - 1.0)
-            if (!probability.isFinite() || odds < 1.50 ||
-                !edge.isFinite() || !ev.isFinite() ||
-                probability < preset.probability || edge < preset.edgePp || ev < preset.ev) continue
+            // Basic includes every valid historical TOP record, including legacy
+            // entries created before the current quality thresholds. This restores
+            // the complete history count without duplicating or rewriting bets.
+            // Enhanced and Strict continue to enforce their quality thresholds.
+            val passesQualityFilter = selectedTopFilterKey() == "basic" ||
+                (probability.isFinite() && edge.isFinite() && ev.isFinite() &&
+                    probability >= preset.probability && edge >= preset.edgePp && ev >= preset.ev)
+            if (odds < 1.50 || !odds.isFinite() || !passesQualityFilter) continue
             val status = bet.optString("status").uppercase(Locale.ROOT)
             if (status !in setOf("PENDING", "WON", "LOST", "PUSH")) continue
             val day = if (status == "PENDING") {
