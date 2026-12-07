@@ -297,7 +297,7 @@ class MainActivity : Activity() {
         }
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(22), dp(16), dp(28))
+            setPadding(dp(16), dp(11), dp(16), dp(28))
             background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Color.rgb(7, 14, 28), Color.rgb(10, 23, 38), Color.rgb(7, 13, 25)))
         }
         mainScrollView.addView(root)
@@ -317,7 +317,6 @@ class MainActivity : Activity() {
             isFocusable = true
             setOnClickListener { loadData() }
         }
-        top.addView(crest, LinearLayout.LayoutParams(dp(56), dp(56)).apply { rightMargin = dp(11) })
         val brand = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             isClickable = true
@@ -327,6 +326,12 @@ class MainActivity : Activity() {
         }
         brand.addView(label("IQ MATCH", 24, true, Color.WHITE))
         brand.addView(label("SMART FOOTBALL INTELLIGENCE", 8, true, cyan))
+        brand.measure(
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+        )
+        val brandHeight = brand.measuredHeight
+        top.addView(crest, LinearLayout.LayoutParams(brandHeight, brandHeight).apply { rightMargin = dp(11) })
         top.addView(brand, LinearLayout.LayoutParams(0, -2, 1f))
         val headerRight = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -1571,11 +1576,14 @@ class MainActivity : Activity() {
         if (topFilterPresets.none { it.key == key } || key == selectedTopFilterKey()) return
         val previousScrollY = if (::mainScrollView.isInitialized) mainScrollView.scrollY else 0
         settingsPrefs.edit().putString("top_quality_filter", key).apply()
-        tabViewCache.clear()
-        renderedKey = null
-        animateContentRefresh {
-            render()
-            mainScrollView.post { mainScrollView.scrollTo(0, previousScrollY) }
+        // Only the statistics report depends on this filter. Keep other tab caches
+        // intact and rebuild without the global fade/translation animation.
+        tabViewCache.remove("stats|ALL")
+        render()
+        mainScrollView.post {
+            mainScrollView.postOnAnimation {
+                if (currentTab == "stats") mainScrollView.scrollTo(0, previousScrollY)
+            }
         }
     }
 
@@ -1601,6 +1609,18 @@ class MainActivity : Activity() {
         addText(parent, String.format(Locale.US,
             "Вероятность ≥ %.0f%% · Edge ≥ %.0f п.п. · EV ≥ %.0f%% · коэффициент ≥ 1,50",
             preset.probability * 100.0, preset.edgePp, preset.ev * 100.0), 10, false, muted)
+    }
+
+    private fun topFilterTierLabel(probability: Double, edgePp: Double, ev: Double, odds: Double): String {
+        if (!probability.isFinite() || !edgePp.isFinite() || !ev.isFinite() || !odds.isFinite() || odds < 1.50) {
+            return "Вне фильтров ТОП"
+        }
+        return when {
+            probability >= 0.70 && edgePp >= 8.0 && ev >= 0.08 -> "СТРОГИЙ"
+            probability >= 0.65 && edgePp >= 7.0 && ev >= 0.07 -> "УСИЛЕННЫЙ"
+            probability >= 0.60 && edgePp >= 5.0 && ev >= 0.06 -> "БАЗОВЫЙ"
+            else -> "Вне фильтров ТОП"
+        }
     }
 
     private fun topSignalPassesFilter(signal: JSONObject, match: JSONObject, preset: TopFilterPreset = selectedTopFilter()): Boolean {
@@ -3210,6 +3230,14 @@ class MainActivity : Activity() {
                     "Экспресс · " + (bet.optJSONArray("selections")?.length() ?: 0) + " исходов"
                     else bet.optString("home") + " — " + bet.optString("away"), 15, true)
                 addText(box, bet.optString("market") + " · кэф " + fmt(bet.optDouble("odds")), 12, true, accent)
+                if (bet.optString("source") in listOf("AI_MANUAL", "AI_AUTO", "UEFA_PAPER")) {
+                    val betProbability = bet.optDouble("probability", Double.NaN)
+                    val betOdds = bet.optDouble("odds", Double.NaN)
+                    val betEdge = bet.optDouble("edgePp", Double.NaN)
+                    val betEv = bet.optDouble("expectedValue", Double.NaN)
+                    addText(box, "ФИЛЬТР СТАВКИ · " + topFilterTierLabel(betProbability, betEdge, betEv, betOdds),
+                        10, true, accent)
+                }
                 if (bet.has("couponScores")) addText(box, bet.optString("couponScores"), 10, false, muted)
                 addText(box, "СУММА СТАВКИ: " + fmt(bet.optDouble("stake")) + " ₽", 12, true, Color.WHITE)
                 if (bet.optString("marketKey") == "COUPON") {
@@ -5056,6 +5084,14 @@ class MainActivity : Activity() {
             addText(box, "${match.optString("home")} — ${match.optString("away")}", 16, true)
             addText(box, kickoffLabel(match), 10, false, muted)
             addText(box, if (isBestForMatch) "★ ЛУЧШИЙ СИГНАЛ МАТЧА ПО KELLY" else "АЛЬТЕРНАТИВНЫЙ СИГНАЛ МАТЧА", 10, true, if (isBestForMatch) cyan else muted)
+            val signalOddsForTier = topSignalOdds(signal, match)
+            val signalProbabilityForTier = signal.optDouble("modelProbability", Double.NaN)
+            val signalEdgeForTier = if (signalOddsForTier != null) {
+                if (signal.optBoolean("paperOnly")) signal.optDouble("edgePp", Double.NaN)
+                else (signalProbabilityForTier - 1.0 / signalOddsForTier) * 100.0 + signal.optDouble("formAdjustmentPp", 0.0)
+            } else Double.NaN
+            val signalEvForTier = if (signalOddsForTier != null) signalProbabilityForTier * signalOddsForTier - 1.0 else Double.NaN
+            addText(box, "ФИЛЬТР СТАВКИ · " + topFilterTierLabel(signalProbabilityForTier, signalEdgeForTier, signalEvForTier, signalOddsForTier ?: Double.NaN), 10, true, accent)
             val statusView = addAiSignalDetails(box, signal, match, isBestForMatch)
             val odds = topSignalOdds(signal, match)
             lateinit var recordButton: Button
@@ -5107,11 +5143,6 @@ class MainActivity : Activity() {
                 bottomMargin = dp(8)
             })
         }
-        val footer = card()
-        addText(footer, "ПРАВИЛА ТОП", 10, true, accent)
-        addText(footer, String.format(Locale.US,
-            "В TOP отображаются сигналы выбранного режима %s: вероятность ≥ %.0f%%, Edge ≥ %.0f п.п., EV ≥ %.0f%% и MelBet ≥1,50. Выбор режима не меняет модель и историю ставок.",
-            activeTopPreset.label, activeTopPreset.probability * 100.0, activeTopPreset.edgePp, activeTopPreset.ev * 100.0), 11, false, muted)
     }
 
     private fun addAiSignalDetails(box: LinearLayout, signal: JSONObject, match: JSONObject, primary: Boolean): TextView {
