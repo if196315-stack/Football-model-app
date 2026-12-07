@@ -1614,92 +1614,11 @@ class MainActivity : Activity() {
     }
 
     private fun renderTopFilterPerformanceStats(parent: LinearLayout, now: Long, marketFilter: Set<String>): LinearLayout {
-        val preset = selectedTopFilter()
-        val bounds = statsPeriodBounds(selectedStatsPeriod, now)
-        val archive = try { JSONArray(aiSignalPrefs.getString("signals", "[]") ?: "[]") } catch (_: Exception) { JSONArray() }
-        data class Slice(var total: Int = 0, var wins: Int = 0, var losses: Int = 0, var pending: Int = 0,
-                         var profit: Double = 0.0, var turnover: Double = 0.0, var oddsTotal: Double = 0.0,
-                         var oddsCount: Int = 0) {
-            val settled: Int get() = wins + losses
-            val roi: Double get() = if (turnover > 0.0) profit / turnover * 100.0 else 0.0
-        }
-        val overall = Slice()
-        var missingData = 0
-
-        fun utcDay(timestamp: Long): Long {
-            val calendar = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC"), Locale.US)
-            calendar.timeInMillis = timestamp
-            calendar.set(java.util.Calendar.HOUR_OF_DAY, 0)
-            calendar.set(java.util.Calendar.MINUTE, 0)
-            calendar.set(java.util.Calendar.SECOND, 0)
-            calendar.set(java.util.Calendar.MILLISECOND, 0)
-            return calendar.timeInMillis
-        }
-
-        fun add(slice: Slice, status: String, odds: Double, profit: Double) {
-            slice.total++
-            if (status == "PENDING") { slice.pending++; return }
-            when (status) {
-                "WON" -> slice.wins++
-                "LOST" -> slice.losses++
-                else -> return
-            }
-            slice.profit += profit
-            slice.turnover += 1.0
-            slice.oddsTotal += odds
-            slice.oddsCount++
-        }
-
-        for (i in 0 until archive.length()) {
-            val row = archive.optJSONObject(i) ?: continue
-            val archivedMarketKey = row.optString("marketKey")
-            if (marketFilter.isNotEmpty() && archivedMarketKey !in marketFilter) continue
-            val status = row.optString("status").uppercase(Locale.ROOT)
-            if (status !in setOf("PENDING", "WON", "LOST")) continue
-            val matchDay = StatsPredictionScope.matchDateMillis(row.optString("kickoff"))
-                ?: row.optLong("capturedAt", 0L).takeIf { it > 0L }?.let { utcDay(it) }
-                ?: continue
-            if (matchDay !in bounds.first..bounds.second) continue
-            val probability = row.optDouble("modelProbability", Double.NaN)
-            val odds = row.optDouble("price", Double.NaN)
-            val edge = row.optDouble("edgePp", Double.NaN)
-            val ev = row.optDouble("expectedValue", probability * odds - 1.0)
-            if (!probability.isFinite() || !odds.isFinite() || odds < 1.50 ||
-                !edge.isFinite() || !ev.isFinite()) {
-                missingData++
-                continue
-            }
-            if (probability < preset.probability || edge < preset.edgePp || ev < preset.ev) continue
-            val profit = when (status) {
-                "WON" -> row.optDouble("profitUnits", odds - 1.0)
-                "LOST" -> row.optDouble("profitUnits", -1.0)
-                else -> 0.0
-            }
-            add(overall, status, odds, profit)
-        }
-
-        val section = terminalSection(parent, "СТАТИСТИКА ТОП · " + preset.label.uppercase(Locale.ROOT),
-            "АРХИВ ПЕРВЫХ СИГНАЛОВ · ПЕРИОД: " + selectedStatsPeriod)
+        // TOP quality controls belong to the actual-results card. The separate
+        // archive-only model summary duplicated the report and confused users.
+        val section = terminalSection(parent, "ФАКТИЧЕСКИЙ РЕЗУЛЬТАТ",
+            "СТАВКИ ТОП · ТОТ ЖЕ ФИЛЬТР КАЧЕСТВА, РЫНКИ И ПЕРИОД")
         addTopFilterSelector(section, "ВЫБРАТЬ ФИЛЬТР")
-        val first = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        terminalMetric(first, "ПРОГНОЗОВ", overall.total.toString(), Color.WHITE)
-        terminalMetric(first, "РАССЧИТАНО", overall.settled.toString(), Color.WHITE)
-        terminalMetric(first, "ОЖИДАЮТ", overall.pending.toString(), gold)
-        section.addView(first)
-        val second = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        terminalMetric(second, "ПОБЕДЫ", overall.wins.toString(), accent)
-        terminalMetric(second, "ПОРАЖЕНИЯ", overall.losses.toString(), Color.rgb(210, 112, 108))
-        terminalMetric(second, "ПРОХОД", if (overall.settled > 0) String.format(Locale.US, "%.1f%%", overall.wins * 100.0 / overall.settled) else "—", Color.WHITE)
-        section.addView(second)
-        val third = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        terminalMetric(third, "ПРИБЫЛЬ", String.format(Locale.US, "%+.2f ед.", overall.profit),
-            if (overall.profit >= 0.0) accent else Color.rgb(210, 112, 108))
-        terminalMetric(third, "ROI", if (overall.settled > 0) String.format(Locale.US, "%+.2f%%", overall.roi) else "—",
-            if (overall.profit >= 0.0) accent else Color.rgb(210, 112, 108))
-        terminalMetric(third, "СР. КЭФ.", if (overall.oddsCount > 0) String.format(Locale.US, "%.2f", overall.oddsTotal / overall.oddsCount) else "—", Color.WHITE)
-        section.addView(third)
-        section.addView(label("Условная модельная статистика: 1 единица на каждый сигнал; график банка начинается со 100 единиц. Это сравнение фильтров по архиву прогнозов, а не фактические суммы поставленных ставок. Старые сигналы без Edge исключены: " + missingData + ".", 9, false, muted))
-
         return section
     }
 
@@ -1873,8 +1792,13 @@ class MainActivity : Activity() {
         return cal.timeInMillis to end
     }
 
-    private fun terminalSection(parent: LinearLayout, title: String, subtitle: String = ""): LinearLayout {
+    private fun terminalSection(parent: LinearLayout, title: String, subtitle: String = "", borderless: Boolean = false): LinearLayout {
         val box = card(parent)
+        if (borderless) {
+            // TOP chart and market breakdown sit on the shared parent card background.
+            box.background = null
+            box.setPadding(0, 0, 0, 0)
+        }
         box.addView(label(title.uppercase(Locale.ROOT), 10, true, gold).apply {
             typeface = Typeface.MONOSPACE
             letterSpacing = 0.10f
@@ -1907,13 +1831,14 @@ class MainActivity : Activity() {
     }
 
     private fun addTerminalEquityChart(
-        parent: LinearLayout, points: List<AnalyticsPoint>, showRoi: Boolean = false, startingBalance: Double? = null
+        parent: LinearLayout, points: List<AnalyticsPoint>, showRoi: Boolean = false, startingBalance: Double? = null,
+        borderless: Boolean = false
     ) {
         val box = when {
-            showRoi -> terminalSection(parent, "ДИНАМИКА ROI", "НАКОПИТЕЛЬНАЯ ДОХОДНОСТЬ · ПРИБЫЛЬ / ОБОРОТ × 100%")
+            showRoi -> terminalSection(parent, "ДИНАМИКА ROI", "НАКОПИТЕЛЬНАЯ ДОХОДНОСТЬ · ПРИБЫЛЬ / ОБОРОТ × 100%", borderless)
             startingBalance != null -> terminalSection(parent, "ДИНАМИКА УСЛОВНОГО БАНКА",
-                String.format(Locale.US, "СТАРТ %.0f ЕД. · 1 ЕД. НА КАЖДЫЙ СИГНАЛ", startingBalance))
-            else -> terminalSection(parent, "ДИНАМИКА ПРИБЫЛИ", "ТОЛЬКО РАССЧИТАННЫЕ СТАВКИ · НЕ БАЛАНС СЧЁТА")
+                String.format(Locale.US, "СТАРТ %.0f ЕД. · 1 ЕД. НА КАЖДЫЙ СИГНАЛ", startingBalance), borderless)
+            else -> terminalSection(parent, "ДИНАМИКА ПРИБЫЛИ", "ТОЛЬКО РАССЧИТАННЫЕ СТАВКИ · НЕ БАЛАНС СЧЁТА", borderless)
         }
         if (points.isEmpty()) {
             box.addView(label("Нет рассчитанных ставок за выбранный период.", 11, false, muted))
@@ -2009,8 +1934,8 @@ class MainActivity : Activity() {
         box.addView(chart, LinearLayout.LayoutParams(-1, dp(170)))
     }
 
-    private fun terminalBreakdown(parent: LinearLayout, title: String, rows: List<AnalyticsBreakdown>, limit: Int = 8, showAverageOdds: Boolean = false) {
-        val box = terminalSection(parent, title)
+    private fun terminalBreakdown(parent: LinearLayout, title: String, rows: List<AnalyticsBreakdown>, limit: Int = 8, showAverageOdds: Boolean = false, borderless: Boolean = false) {
+        val box = terminalSection(parent, title, borderless = borderless)
         if (showAverageOdds) {
             val header = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(2), 0, dp(4)) }
             header.addView(label("РЫНОК", 8, true, muted), LinearLayout.LayoutParams(0, -2, 1.5f))
@@ -2374,8 +2299,6 @@ class MainActivity : Activity() {
                 filteredTopRecords, periodBounds.first, periodBounds.second, "TOP")
             val summaryOverall = summaryReport.overall
             val hero = topStatsSection ?: matchesContainer
-            hero.addView(label("ФАКТИЧЕСКИЙ РЕЗУЛЬТАТ", 12, true, accent))
-            hero.addView(label("СТАВКИ ТОП · ТОТ ЖЕ ФИЛЬТР КАЧЕСТВА, РЫНКИ И ПЕРИОД", 9, false, muted))
             val pnlColor = if (summaryOverall.profit >= 0) accent else Color.rgb(210, 112, 108)
             hero.addView(label((if (summaryOverall.profit > 0) "+" else "") + fmt(summaryOverall.profit), 29, true, pnlColor).apply { typeface = Typeface.create("monospace", Typeface.BOLD) })
             hero.addView(label("ЧИСТАЯ ПРИБЫЛЬ / УБЫТОК", 9, true, muted).apply { typeface = Typeface.MONOSPACE })
@@ -2479,9 +2402,11 @@ class MainActivity : Activity() {
                 chartTopDaily[day] = (previous.first + profit) to (previous.second + stake)
             }
             addTerminalEquityChart(topStatsSection ?: matchesContainer,
-                chartTopDaily.map { (day, totals) -> AnalyticsPoint(day, totals.first, totals.second) })
+                chartTopDaily.map { (day, totals) -> AnalyticsPoint(day, totals.first, totals.second) },
+                borderless = true)
 
-            terminalBreakdown(topStatsSection ?: matchesContainer, "РЕЗУЛЬТАТЫ ПО РЫНКАМ", summaryReport.byMarket, 12, true)
+            terminalBreakdown(topStatsSection ?: matchesContainer, "РЕЗУЛЬТАТЫ ПО РЫНКАМ", summaryReport.byMarket, 12, true,
+                borderless = true)
         }
         restorePendingStatsScrollPosition()
     }
