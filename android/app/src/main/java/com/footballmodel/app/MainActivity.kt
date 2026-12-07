@@ -2417,8 +2417,9 @@ class MainActivity : Activity() {
             val summaryReport = BetAnalyticsCalculator.calculate(
                 filteredTopRecords, periodBounds.first, periodBounds.second, "TOP")
             val summaryOverall = summaryReport.overall
-            val hero = terminalSection(topStatsSection ?: matchesContainer, "ФАКТИЧЕСКИЙ РЕЗУЛЬТАТ",
-                "СТАВКИ ТОП · ТОТ ЖЕ ФИЛЬТР КАЧЕСТВА, РЫНКИ И ПЕРИОД")
+            val hero = topStatsSection ?: matchesContainer
+            hero.addView(label("ФАКТИЧЕСКИЙ РЕЗУЛЬТАТ", 12, true, accent))
+            hero.addView(label("СТАВКИ ТОП · ТОТ ЖЕ ФИЛЬТР КАЧЕСТВА, РЫНКИ И ПЕРИОД", 9, false, muted))
             val pnlColor = if (summaryOverall.profit >= 0) accent else Color.rgb(210, 112, 108)
             hero.addView(label((if (summaryOverall.profit > 0) "+" else "") + fmt(summaryOverall.profit), 29, true, pnlColor).apply { typeface = Typeface.create("monospace", Typeface.BOLD) })
             hero.addView(label("ЧИСТАЯ ПРИБЫЛЬ / УБЫТОК", 9, true, muted).apply { typeface = Typeface.MONOSPACE })
