@@ -2783,7 +2783,7 @@ class MainActivity : Activity() {
         // Exact kickoff detection is cheap from source fields. Avoid retaining every
         // archive JSONObject in per-render IdentityHashMaps, which can grow large
         // enough to trigger expensive table resizes on the UI thread.
-        fun cachedKickoffTimestamp(match: JSONObject): Long? = kickoffTimestamp(match)
+        fun historyKickoffTimestamp(match: JSONObject): Long? = kickoffTimestamp(match)
 
         fun hasExactKickoffTime(match: JSONObject): Boolean {
             fun containsClock(value: String): Boolean {
@@ -2914,11 +2914,11 @@ class MainActivity : Activity() {
                 val selections = bet.optJSONArray("selections")
                 val legKickoffs = (0 until (selections?.length() ?: 0)).mapNotNull { index ->
                     val leg = selections?.optJSONObject(index) ?: return@mapNotNull null
-                    cachedKickoffTimestamp(preferredKickoffSource(leg, findDisplayMatch(leg)))
+                    historyKickoffTimestamp(preferredKickoffSource(leg, findDisplayMatch(leg)))
                 }
-                return legKickoffs.minOrNull() ?: cachedKickoffTimestamp(bet)
+                return legKickoffs.minOrNull() ?: historyKickoffTimestamp(bet)
             }
-            return cachedKickoffTimestamp(preferredKickoffSource(bet, findDisplayMatch(bet)))
+            return historyKickoffTimestamp(preferredKickoffSource(bet, findDisplayMatch(bet)))
         }
 
         // Import and settle only when the feed or bet data actually changes.
@@ -2968,7 +2968,7 @@ class MainActivity : Activity() {
                         bet.put("kickoff", fixtureKickoff)
                         changed = true
                     }
-                    val fixtureTimestamp = cachedKickoffTimestamp(match) ?: 0L
+                    val fixtureTimestamp = historyKickoffTimestamp(match) ?: 0L
                     if (fixtureTimestamp > 0L &&
                         (fixtureHasExactKickoff || !betAlreadyHasExactKickoff) &&
                         bet.optLong("startTimestamp", 0L) != fixtureTimestamp) {
@@ -2978,7 +2978,7 @@ class MainActivity : Activity() {
                 }
                 val matchStatus = match?.let(BetSettlement::matchStatus)
                     ?.ifBlank { "SCHEDULED" } ?: "SCHEDULED"
-                val kickoffMillis = match?.let { cachedKickoffTimestamp(it) } ?: cachedKickoffTimestamp(bet)
+                val kickoffMillis = match?.let { historyKickoffTimestamp(it) } ?: historyKickoffTimestamp(bet)
                 val nowMillis = System.currentTimeMillis()
                 val kickoffInFuture = kickoffMillis?.let { it > nowMillis } == true
                 val kickoffRecentlyPassed = BetSettlement.isKickoffWithinReopenWindow(kickoffMillis, nowMillis)
@@ -3088,7 +3088,7 @@ class MainActivity : Activity() {
                     (0 until (selections?.length() ?: 0)).mapNotNull { index ->
                         val leg = selections?.optJSONObject(index) ?: return@mapNotNull null
                         val source = preferredKickoffSource(leg, findDisplayMatch(leg))
-                        source to (cachedKickoffTimestamp(source) ?: Long.MAX_VALUE)
+                        source to (historyKickoffTimestamp(source) ?: Long.MAX_VALUE)
                     }.minByOrNull { it.second }?.first
                 } else null
                 // An exact kickoff stored on the bet (including its original date field)
