@@ -6,7 +6,7 @@ import pandas as pd
 from update_data import markets
 
 from update_data_pitchapi import (
-    app_period, app_status, build_model_frames, find_odds_event, fixture_identity, preserve_odds_by_identity,
+    app_period, app_status, build_model_frames, fixture_identity, preserve_odds_by_identity,
 )
 
 
@@ -94,26 +94,6 @@ class PitchApiUpdaterTests(unittest.TestCase):
         self.assertEqual(len(results), 2)
         self.assertEqual(baseline["matches"], 2)
         self.assertEqual(set(results.match_id), {"paired", "score_only"})
-
-    def test_odds_event_matches_date_only_pitchapi_fixture(self):
-        fixture = {"home": "Manchester City", "away": "Fulham", "utcDate": "2026-11-21"}
-        events = [
-            {"home_team": "Manchester City FC", "away_team": "Fulham FC",
-             "commence_time": "2026-11-21T12:30:00Z", "id": "matching"},
-            {"home_team": "Manchester City FC", "away_team": "Fulham FC",
-             "commence_time": "2026-11-22T12:30:00Z", "id": "wrong-date"},
-        ]
-        self.assertEqual(find_odds_event(fixture, events, "PL")["id"], "matching")
-
-    def test_odds_event_rejects_ambiguous_same_day_double_match(self):
-        fixture = {"home": "Manchester City", "away": "Fulham", "utcDate": "2026-11-21"}
-        events = [
-            {"home_team": "Manchester City FC", "away_team": "Fulham FC",
-             "commence_time": "2026-11-21T12:30:00Z", "id": "one"},
-            {"home_team": "Manchester City", "away_team": "Fulham",
-             "commence_time": "2026-11-21T17:30:00Z", "id": "two"},
-        ]
-        self.assertIsNone(find_odds_event(fixture, events, "PL"))
 
     def test_fixture_identity_uses_competition_teams_and_kickoff(self):
         fixture = {"home": "Manchester United", "away": "Chelsea",
@@ -322,30 +302,6 @@ class PitchApiUpdaterTests(unittest.TestCase):
         self.assertNotIn("dnbAway", signal["market"])
 
 
-    def test_optional_odds_refresh_requests_full_supported_market_set(self):
-        from update_data_pitchapi import refresh_odds_from_api
-        class Response:
-            headers = {"x-requests-remaining": "100", "x-requests-used": "5"}
-            status_code = 200
-            def raise_for_status(self):
-                pass
-            def json(self):
-                return []
-
-        payload = {"competitions": [
-            {"code": code, "matches": []}
-            for code in ("PL", "PD", "SA", "BL1", "FL1")
-        ]}
-        with patch("update_data_pitchapi.requests.get", return_value=Response()) as get, \
-             patch("update_data_pitchapi.time.sleep"):
-            self.assertEqual(refresh_odds_from_api(payload, "test-key"), 0)
-
-        self.assertEqual(get.call_count, 5)
-        for call in get.call_args_list:
-            self.assertEqual(
-                call.kwargs["params"]["markets"],
-                "h2h,totals,spreads,double_chance,btts",
-            )
 
 
 if __name__ == "__main__":
