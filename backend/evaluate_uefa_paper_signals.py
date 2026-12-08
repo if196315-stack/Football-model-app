@@ -21,7 +21,7 @@ MIN_PROBABILITY = 0.60
 MIN_EDGE = 0.05
 MIN_EV = 0.05
 MIN_ODDS = 1.50
-MAX_QUOTE_AGE_SECONDS = 300
+MAX_QUOTE_AGE_SECONDS = 12 * 60 * 60
 RETIRED_SIGNAL_IDS = {"c3b279f109074fcbbf0c", "28ecfccda8f24626566b", "a4492587108500498f80", "865839eb433e43cd854d", "f1fba97b5a003a622528", "d23779ab177afc4ee37f", "16998bfe36cf27b25488", "6e819e3d7241a187e90b", "49b06e91a7cdf8f8d5f7", "cccf6eeab148e7fa93c1", "cc5974e18a0d3dac1d31", "1764459527a687260408", "96fdf99e060263db4b46", "287e91d9779c510cd458", "d6d6a3fb0afcea50c5d5", "c21445264fae412d3fe4", "5de14027cb524ab68011"}
 
 
@@ -78,7 +78,7 @@ def evaluate_candidate(row: dict, snapshot_rows: list[dict]) -> dict:
     elif row.get("freshness_status") == "clock_skew":
         reasons.append("bookmaker_timestamp_clock_skew")
     elif row.get("freshness_status") != "fresh" or float(quote_age) > MAX_QUOTE_AGE_SECONDS:
-        reasons.append("quote_older_than_5_minutes")
+        reasons.append("quote_older_than_12_hours")
     if row.get("model_history_max_date") and row.get("kickoff_utc"):
         if str(row["model_history_max_date"])[:10] >= str(row["kickoff_utc"])[:10]:
             reasons.append("same_day_or_future_xg_history")
