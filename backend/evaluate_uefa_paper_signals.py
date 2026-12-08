@@ -73,11 +73,12 @@ def evaluate_candidate(row: dict, snapshot_rows: list[dict]) -> dict:
     if not _valid_probability(probability):
         reasons.append("model_probability_unavailable")
     quote_age = row.get("bookmaker_update_age_seconds")
-    if quote_age is None or row.get("freshness_status") == "unknown":
+    freshness_status = row.get("freshness_status")
+    if quote_age is None or freshness_status not in ("fresh", "stale", "unknown", "clock_skew"):
         reasons.append("quote_freshness_unknown")
-    elif row.get("freshness_status") == "clock_skew":
+    elif freshness_status == "clock_skew":
         reasons.append("bookmaker_timestamp_clock_skew")
-    elif row.get("freshness_status") != "fresh" or float(quote_age) > MAX_QUOTE_AGE_SECONDS:
+    elif float(quote_age) > MAX_QUOTE_AGE_SECONDS:
         reasons.append("quote_older_than_12_hours")
     if row.get("model_history_max_date") and row.get("kickoff_utc"):
         if str(row["model_history_max_date"])[:10] >= str(row["kickoff_utc"])[:10]:
