@@ -163,6 +163,15 @@ class UefaPaperSignalTests(unittest.TestCase):
             ("team_total_over", 0.5, "home", None),
             ("team_total_over", 1.5, "away", None),
         })
+    def test_v2_and_v3_melbet_snapshots_are_both_evaluated(self):
+        for parser_version in ("melbet-fulltime-v2", "melbet-fulltime-v3"):
+            with self.subTest(parser_version=parser_version):
+                row = base_row(market_parser_version=parser_version)
+                signals = build_signals([row])
+                self.assertEqual(len(signals), 1)
+                self.assertEqual(signals[0]["decision"], "WAIT")
+                self.assertEqual(signals[0]["market_parser_version"], parser_version)
+
     def test_legacy_betboom_snapshots_are_not_used_for_melbet_paper_signals(self):
         legacy = base_row(market_parser_version="betboom-fulltime-v2")
         self.assertEqual(build_signals([legacy]), [])
