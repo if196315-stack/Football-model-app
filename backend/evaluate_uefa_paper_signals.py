@@ -192,7 +192,7 @@ def build_signals(odds_rows: list[dict]) -> list[dict]:
         for row in snapshot:
             if row.get("candidate_market") is not True or row.get("reference_only") is True:
                 continue
-            if row.get("market_parser_version") != "melbet-fulltime-v2":
+            if row.get("market_parser_version") not in ("melbet-fulltime-v2", "melbet-fulltime-v3"):
                 continue
             market = row.get("market")
             if market == "double_chance":
