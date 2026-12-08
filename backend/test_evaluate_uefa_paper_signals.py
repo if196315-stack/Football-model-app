@@ -100,6 +100,16 @@ class UefaPaperSignalTests(unittest.TestCase):
         self.assertEqual(signal["decision"], "WAIT")
         self.assertIn("quote_older_than_12_hours", signal["reasons"])
 
+    def test_stale_label_within_12_hours_can_pass_age_gate(self):
+        over = base_row(bookmaker_update_age_seconds=420.0, freshness_status="stale")
+        under = base_row(market="match_total_under_reference", side="under",
+                         candidate_market=False, reference_only=True,
+                         price=1.9, model_probability=0.3,
+                         bookmaker_update_age_seconds=420.0, freshness_status="stale")
+        signal = evaluate_candidate(over, [over, under])
+        self.assertEqual(signal["decision"], "BET")
+        self.assertNotIn("quote_older_than_12_hours", signal["reasons"])
+
     def test_quote_exactly_12_hours_old_can_pass_freshness_gate(self):
         over = base_row(bookmaker_update_age_seconds=43200.0, freshness_status="fresh")
         under = base_row(market="match_total_under_reference", side="under",
