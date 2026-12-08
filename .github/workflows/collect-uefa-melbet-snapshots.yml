@@ -30,7 +30,7 @@ on:
         default: false
         type: boolean
   schedule:
-    - cron: "23 */3 * * *"
+    - cron: "17 */2 * * *"
 
 concurrency:
   group: football-feed-write
