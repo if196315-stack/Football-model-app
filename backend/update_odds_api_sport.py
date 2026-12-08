@@ -564,6 +564,9 @@ def main():
                     "team_totals": team_total_quotes[:8],
                 })
     market_diagnostics = melbet_market_diagnostics(fixtures, today)
+    # Remove obsolete diagnostics from the retired odds feed.
+    for legacy_field in ("oddsErrors", "oddsCreditsRemaining", "oddsCreditsUsed"):
+        data.pop(legacy_field, None)
     data["oddsProvider"]="API-Sport / MelBet"
     data["oddsBookmaker"]="melbet"
     data["oddsUpdatedAt"]=datetime.now(timezone.utc).isoformat()
