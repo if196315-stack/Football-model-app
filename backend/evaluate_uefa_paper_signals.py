@@ -123,7 +123,7 @@ def evaluate_candidate(row: dict, snapshot_rows: list[dict]) -> dict:
 
     if any(reason in reasons for reason in (
         "model_probability_unavailable", "quote_freshness_unknown",
-        "bookmaker_timestamp_clock_skew", "quote_older_than_5_minutes", "same_day_or_future_xg_history",
+        "bookmaker_timestamp_clock_skew", "quote_older_than_12_hours", "same_day_or_future_xg_history",
         "complementary_price_missing", "complementary_model_probability_unavailable",
     )):
         decision = "WAIT"
