@@ -3257,6 +3257,10 @@ class MainActivity : Activity() {
                         tabViewCache.remove("desk|ОЖИДАЮТ")
                         tabViewCache.remove("desk|OPEN")
                         tabViewCache.remove("desk|PENDING")
+                        // Force TOP to rebuild its candidate list after the deleted AI bet
+                        // is removed from recordedAiMarketKeys(); the feed snapshot alone
+                        // does not change, so its candidate cache would otherwise remain valid.
+                        aiCandidatesCacheKey = null
                         animateContentRefresh {
                             render()
                             mainScrollView.post { mainScrollView.scrollTo(0, previousScrollY) }
