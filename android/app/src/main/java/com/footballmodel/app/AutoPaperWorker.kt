@@ -226,32 +226,10 @@ class AutoPaperWorker(context: Context, params: WorkerParameters) : Worker(conte
 
     // Return all independently qualified markets, while preserving strict AI thresholds.
     private fun allTopSignals(prediction: JSONObject, match: JSONObject): List<JSONObject> {
-        val candidates = mutableListOf<JSONObject>()
-        prediction.optJSONObject("strongestSignal")?.let { candidates.add(it) }
-        val signals = prediction.optJSONArray("signals")
-        if (signals != null) for (index in 0 until signals.length()) {
-            val candidate = signals.optJSONObject(index) ?: continue
-            candidates.add(candidate)
-        }
-        // Keep this market set identical to MainActivity.eligibleTopSignals().
-        // In particular, over 1.5 is not a TOP market; only over 2.5 is supported.
-        val rawMarkets = listOf(
-            "1x" to "1X", "x2" to "X2", "bttsYes" to "ОЗ ДА", "over25" to "ТБ 2.5",
-            "homeOver05" to ("ИТБ 0.5 · " + match.optString("home")),
-            "homeOver15" to ("ИТБ 1.5 · " + match.optString("home")),
-            "awayOver05" to ("ИТБ 0.5 · " + match.optString("away")),
-            "awayOver15" to ("ИТБ 1.5 · " + match.optString("away"))
-        )
-        rawMarkets.forEach { (field, side) ->
-            val probability = prediction.optDouble(field, Double.NaN)
-            if (!probability.isFinite() || probability !in 0.0..1.0) return@forEach
-            if (candidates.none { it.optString("side").trim().equals(side.trim(), ignoreCase = true) }) {
-                candidates.add(JSONObject().put("side", side).put("modelProbability", probability))
-            }
-        }
-        // Deliberately do not inject legacy paperSignals here: the visible TOP
-        // selector uses eligibleTopSignals() and does not display that fallback.
-        return candidates.distinctBy { it.optString("side").trim().lowercase(Locale.ROOT) }
+        // Share candidate construction and probability fallback with the foreground TOP screen.
+        // Keep this path's independent price/edge gates, but never let a missing probability
+        // on an existing signal hide a market that has a valid complete-feed probability.
+        return TopSignalCandidates.collect(prediction, match)
             .filter { candidate ->
                 val side = candidate.optString("side")
                 val probability = candidate.optDouble("modelProbability", Double.NaN)
