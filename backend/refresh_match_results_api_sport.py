@@ -19,7 +19,7 @@ from update_odds_api_sport import URL, kickoff, team_similarity
 ROOT = Path(__file__).resolve().parents[1]
 FEEDS = (ROOT / "docs" / "data.json", ROOT / "docs" / "uefa-data.json")
 TIMEOUT = 25
-LOOKBACK_DAYS = 4
+LOOKBACK_DAYS = 7
 # Provider status is the authoritative lifecycle signal. API-Sport's nested
 # scoreStatus.final can be null even after its top-level status becomes finished;
 # forwarding that null blocks Android settlement indefinitely.
@@ -72,7 +72,7 @@ def fetch_recent_matches(session: Any, today: date | None = None) -> list[dict]:
         "date_from": (today - timedelta(days=LOOKBACK_DAYS)).isoformat(),
         "date_to": today.isoformat(),
         "status": "inprogress,finished",
-        "exclude_amateur": "true",
+        "exclude_amateur": "false",
         "fields": (
             "id,status,dateEvent,startTimestamp,homeTeam,awayTeam,"
             "homeScore,awayScore,scoreStatus,currentMatchMinute,overtimeLength"
