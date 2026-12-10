@@ -1564,17 +1564,11 @@ class MainActivity : Activity() {
         UiMotion.animateTextChange(view, text)
     }
 
-    private data class TopFilterPreset(
-        val key: String, val label: String, val probability: Double, val edgePp: Double, val ev: Double
+    private val topFilterPresets = TopSignalQuality.presets
+    private fun selectedTopFilterKey(): String = TopSignalQuality.selectedKey(
+        settingsPrefs.getString("top_quality_filter", "basic")
     )
-    private val topFilterPresets = listOf(
-        TopFilterPreset("basic", "Базовый", 0.60, 5.0, 0.06),
-        TopFilterPreset("enhanced", "Усиленный", 0.65, 7.0, 0.07),
-        TopFilterPreset("strict", "Строгий", 0.70, 8.0, 0.08)
-    )
-    private fun selectedTopFilterKey(): String =
-        settingsPrefs.getString("top_quality_filter", "basic")?.takeIf { key -> topFilterPresets.any { it.key == key } } ?: "basic"
-    private fun selectedTopFilter(): TopFilterPreset = topFilterPresets.first { it.key == selectedTopFilterKey() }
+    private fun selectedTopFilter(): TopSignalQuality.Preset = TopSignalQuality.preset(selectedTopFilterKey())
 
     private fun selectTopFilter(key: String) {
         if (topFilterPresets.none { it.key == key } || key == selectedTopFilterKey()) return
@@ -1628,22 +1622,18 @@ class MainActivity : Activity() {
         if (!probability.isFinite() || !edgePp.isFinite() || !ev.isFinite() || !odds.isFinite() || odds < 1.50) {
             return "Вне фильтров ТОП"
         }
-        return when {
-            probability >= 0.70 && edgePp >= 8.0 && ev >= 0.08 -> "СТРОГИЙ"
-            probability >= 0.65 && edgePp >= 7.0 && ev >= 0.07 -> "УСИЛЕННЫЙ"
-            probability >= 0.60 && edgePp >= 5.0 && ev >= 0.06 -> "БАЗОВЫЙ"
-            else -> "Вне фильтров ТОП"
-        }
+        return TopSignalQuality.presets.asReversed().firstOrNull {
+            TopSignalQuality.passes(probability, edgePp, ev, odds, it.key)
+        }?.label?.uppercase(Locale.ROOT) ?: "Вне фильтров ТОП"
     }
 
-    private fun topSignalPassesFilter(signal: JSONObject, match: JSONObject, preset: TopFilterPreset = selectedTopFilter()): Boolean {
+    private fun topSignalPassesFilter(signal: JSONObject, match: JSONObject, preset: TopSignalQuality.Preset = selectedTopFilter()): Boolean {
         val odds = topSignalOdds(signal, match, minOdds = 1.50) ?: return false
         val probability = signal.optDouble("modelProbability", Double.NaN)
         val edge = if (signal.optBoolean("paperOnly")) signal.optDouble("edgePp", Double.NaN)
             else (probability - 1.0 / odds) * 100.0 + signal.optDouble("formAdjustmentPp", 0.0)
         val ev = probability * odds - 1.0
-        return probability.isFinite() && probability >= preset.probability &&
-            edge.isFinite() && edge >= preset.edgePp && ev.isFinite() && ev >= preset.ev
+        return TopSignalQuality.passes(probability, edge, ev, odds, preset.key)
     }
 
     private fun renderTopFilterPerformanceStats(parent: LinearLayout, now: Long, marketFilter: Set<String>): LinearLayout {
@@ -2465,10 +2455,7 @@ class MainActivity : Activity() {
             val probability = row.optDouble("modelProbability", Double.NaN)
             val edgePp = row.optDouble("edgePp", Double.NaN)
             val expectedValue = probability * price - 1.0
-            if (!price.isFinite() || price < 1.50 ||
-                !probability.isFinite() || probability < 0.60 ||
-                !edgePp.isFinite() || edgePp < 5.0 ||
-                !expectedValue.isFinite() || expectedValue < 0.05) continue
+            if (!TopSignalQuality.passes(probability, edgePp, expectedValue, price, selectedTopFilterKey())) continue
             val matchId = row.optString("matchId").trim()
             if (matchId.isBlank()) continue
             val marketKey = StatsPredictionScope.marketKey(
@@ -2484,10 +2471,7 @@ class MainActivity : Activity() {
             val probability = bet.optDouble("probability", Double.NaN)
             val edgePp = bet.optDouble("edgePp", Double.NaN)
             val expectedValue = bet.optDouble("expectedValue", Double.NaN)
-            if (!odds.isFinite() || odds < 1.50 ||
-                !probability.isFinite() || probability < 0.60 ||
-                !edgePp.isFinite() || edgePp < 5.0 ||
-                !expectedValue.isFinite() || expectedValue < 0.05) continue
+            if (!TopSignalQuality.passes(probability, edgePp, expectedValue, odds, selectedTopFilterKey())) continue
             val matchId = bet.optString("matchId").trim()
             if (matchId.isNotBlank()) selections.add(StatsPredictionScope.key(matchId, bet.optString("marketKey")))
         }
@@ -4318,9 +4302,7 @@ class MainActivity : Activity() {
             // entries created before the current quality thresholds. This restores
             // the complete history count without duplicating or rewriting bets.
             // Enhanced and Strict continue to enforce their quality thresholds.
-            val passesQualityFilter = selectedTopFilterKey() == "basic" ||
-                (probability.isFinite() && edge.isFinite() && ev.isFinite() &&
-                    probability >= preset.probability && edge >= preset.edgePp && ev >= preset.ev)
+            val passesQualityFilter = TopSignalQuality.passes(probability, edge, ev, odds, preset.key)
             if (odds < 1.50 || !odds.isFinite() || !passesQualityFilter) continue
             val status = bet.optString("status").uppercase(Locale.ROOT)
             if (status !in setOf("PENDING", "WON", "LOST", "PUSH")) continue
@@ -4635,7 +4617,7 @@ class MainActivity : Activity() {
             if (strongestSignalDisplayLabel(signal, match) == null) return@mapNotNull null
             val probability = signal.optDouble("modelProbability", Double.NaN)
             val odds = topSignalOdds(signal, match, minOdds = 1.50) ?: return@mapNotNull null
-            if (!probability.isFinite() || probability < 0.60) return@mapNotNull null
+            if (!probability.isFinite()) return@mapNotNull null
             val expectedValue = probability * odds - 1.0
             val edgePp = if (signal.optBoolean("paperOnly")) {
                 signal.optDouble("edgePp", Double.NaN)
@@ -4644,8 +4626,7 @@ class MainActivity : Activity() {
             }
             if (signal.optBoolean("noPositiveSignal") ||
                 signal.optString("side").equals("ОЗ НЕТ", ignoreCase = true) ||
-                !expectedValue.isFinite() || expectedValue < 0.05 ||
-                !edgePp.isFinite() || edgePp < 5.0) return@mapNotNull null
+                !TopSignalQuality.passes(probability, edgePp, expectedValue, odds, selectedTopFilterKey())) return@mapNotNull null
             signal.put("aiExpectedValue", expectedValue)
             signal.put("aiEdgePp", edgePp)
             signal.put("aiKellyFraction", expectedValue / (odds - 1.0))
