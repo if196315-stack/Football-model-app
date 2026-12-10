@@ -44,9 +44,10 @@ class FastResultSyncTests(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertEqual(len(session.calls), 2)
         params = session.calls[0][1]
-        self.assertEqual(params["date_from"], "2026-11-18")
+        self.assertEqual(params["date_from"], "2026-11-15")
         self.assertEqual(params["date_to"], "2026-11-22")
         self.assertEqual(params["status"], "inprogress,finished")
+        self.assertEqual(params["exclude_amateur"], "false")
         self.assertIn("scoreStatus", params["fields"])
         self.assertIn("currentMatchMinute", params["fields"])
         self.assertIn("overtimeLength", params["fields"])
