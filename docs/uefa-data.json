@@ -1052,10 +1052,10 @@
         },
         "homeScore": 0,
         "awayScore": 0,
-        "scoreStatusFinal": false,
+        "scoreStatusFinal": true,
         "resultProvider": "API-Sport",
-        "elapsed": 27,
-        "resultUpdatedAt": "2026-12-10T06:22:35.068878+00:00"
+        "elapsed": 90,
+        "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
       },
       "UCL:m_2ATpSk": {
         "id": "m_2ATpSk",
@@ -1166,7 +1166,10 @@
         },
         "homeScore": 2,
         "awayScore": 2,
-        "resultUpdatedAt": "2026-12-10T06:22:35.068878+00:00"
+        "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00",
+        "scoreStatusFinal": true,
+        "resultProvider": "API-Sport",
+        "elapsed": 90
       },
       "UCL:m_3iox8a": {
         "id": "m_3iox8a",
@@ -1201,7 +1204,10 @@
         },
         "homeScore": 4,
         "awayScore": 0,
-        "resultUpdatedAt": "2026-12-10T06:22:35.068878+00:00"
+        "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00",
+        "scoreStatusFinal": true,
+        "resultProvider": "API-Sport",
+        "elapsed": 90
       },
       "UCL:m_2zlOGw": {
         "id": "m_2zlOGw",
@@ -1274,7 +1280,10 @@
         },
         "homeScore": 0,
         "awayScore": 1,
-        "resultUpdatedAt": "2026-12-10T06:22:35.068878+00:00"
+        "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00",
+        "scoreStatusFinal": true,
+        "resultProvider": "API-Sport",
+        "elapsed": 90
       },
       "UCL:m_2fFtXy": {
         "id": "m_2fFtXy",
@@ -7997,10 +8006,10 @@
       },
       "homeScore": 0,
       "awayScore": 0,
-      "scoreStatusFinal": false,
+      "scoreStatusFinal": true,
       "resultProvider": "API-Sport",
-      "elapsed": 27,
-      "resultUpdatedAt": "2026-12-10T06:22:35.068878+00:00"
+      "elapsed": 90,
+      "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
     },
     {
       "id": "m_2ATpSk",
@@ -8111,7 +8120,10 @@
       },
       "homeScore": 2,
       "awayScore": 2,
-      "resultUpdatedAt": "2026-12-10T06:22:35.068878+00:00"
+      "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00",
+      "scoreStatusFinal": true,
+      "resultProvider": "API-Sport",
+      "elapsed": 90
     },
     {
       "id": "m_3iox8a",
@@ -8146,7 +8158,10 @@
       },
       "homeScore": 4,
       "awayScore": 0,
-      "resultUpdatedAt": "2026-12-10T06:22:35.068878+00:00"
+      "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00",
+      "scoreStatusFinal": true,
+      "resultProvider": "API-Sport",
+      "elapsed": 90
     },
     {
       "id": "m_2zlOGw",
@@ -8219,7 +8234,10 @@
       },
       "homeScore": 0,
       "awayScore": 1,
-      "resultUpdatedAt": "2026-12-10T06:22:35.068878+00:00"
+      "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00",
+      "scoreStatusFinal": true,
+      "resultProvider": "API-Sport",
+      "elapsed": 90
     },
     {
       "id": "m_2fFtXy",
@@ -10412,7 +10430,7 @@
           "status": "FINISHED",
           "homeScore": 3,
           "awayScore": 2,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -10438,7 +10456,10 @@
             "historyMaxDate": "2026-11-04"
           },
           "paperSignals": [],
-          "paperOnly": true
+          "paperOnly": true,
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
         },
         {
           "id": "m_2F47L8",
@@ -10448,7 +10469,7 @@
           "status": "FINISHED",
           "homeScore": 4,
           "awayScore": 2,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -10474,7 +10495,10 @@
             "historyMaxDate": "2026-11-04"
           },
           "paperSignals": [],
-          "paperOnly": true
+          "paperOnly": true,
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
         },
         {
           "id": "m_3uWxjs",
@@ -10484,7 +10508,7 @@
           "status": "FINISHED",
           "homeScore": 3,
           "awayScore": 3,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -10510,7 +10534,10 @@
             "historyMaxDate": "2026-11-04"
           },
           "paperSignals": [],
-          "paperOnly": true
+          "paperOnly": true,
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
         },
         {
           "id": "m_0OcGiW",
@@ -10520,7 +10547,7 @@
           "status": "FINISHED",
           "homeScore": 1,
           "awayScore": 1,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -10562,7 +10589,10 @@
               "away_score": 1
             }
           ],
-          "paperOnly": true
+          "paperOnly": true,
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
         },
         {
           "id": "m_19yVWq",
@@ -10572,7 +10602,7 @@
           "status": "FINISHED",
           "homeScore": 2,
           "awayScore": 1,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -10598,7 +10628,10 @@
             "historyMaxDate": "2026-11-04"
           },
           "paperSignals": [],
-          "paperOnly": true
+          "paperOnly": true,
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
         },
         {
           "id": "m_3mWpj0",
@@ -10644,7 +10677,7 @@
           "status": "FINISHED",
           "homeScore": 1,
           "awayScore": 1,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -10670,7 +10703,10 @@
             "historyMaxDate": "2026-11-04"
           },
           "paperSignals": [],
-          "paperOnly": true
+          "paperOnly": true,
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
         },
         {
           "id": "m_1JLpYl",
@@ -10680,7 +10716,7 @@
           "status": "FINISHED",
           "homeScore": 2,
           "awayScore": 1,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -10706,7 +10742,10 @@
             "historyMaxDate": "2026-11-04"
           },
           "paperSignals": [],
-          "paperOnly": true
+          "paperOnly": true,
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
         },
         {
           "id": "m_0xLpIb",
@@ -10716,7 +10755,7 @@
           "status": "FINISHED",
           "homeScore": 0,
           "awayScore": 0,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -10742,7 +10781,10 @@
             "historyMaxDate": "2026-11-04"
           },
           "paperSignals": [],
-          "paperOnly": true
+          "paperOnly": true,
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
         },
         {
           "id": "m_2Hvwlr",
@@ -10752,7 +10794,7 @@
           "status": "FINISHED",
           "homeScore": 0,
           "awayScore": 0,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -10778,7 +10820,10 @@
             "historyMaxDate": "2026-11-04"
           },
           "paperSignals": [],
-          "paperOnly": true
+          "paperOnly": true,
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
         },
         {
           "id": "m_1bwCon",
@@ -10788,7 +10833,7 @@
           "status": "FINISHED",
           "homeScore": 0,
           "awayScore": 3,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -10814,7 +10859,10 @@
             "historyMaxDate": "2026-11-04"
           },
           "paperSignals": [],
-          "paperOnly": true
+          "paperOnly": true,
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
         },
         {
           "id": "m_2ATpSk",
@@ -10824,7 +10872,7 @@
           "status": "FINISHED",
           "homeScore": 2,
           "awayScore": 4,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -10850,7 +10898,10 @@
             "historyMaxDate": "2026-11-04"
           },
           "paperSignals": [],
-          "paperOnly": true
+          "paperOnly": true,
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
         },
         {
           "id": "m_3tud4E",
@@ -10860,7 +10911,7 @@
           "status": "FINISHED",
           "homeScore": 2,
           "awayScore": 1,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -10902,7 +10953,10 @@
               "away_score": 1
             }
           ],
-          "paperOnly": true
+          "paperOnly": true,
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
         },
         {
           "id": "m_20P8vs",
@@ -10912,7 +10966,7 @@
           "status": "FINISHED",
           "homeScore": 2,
           "awayScore": 2,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -10938,7 +10992,10 @@
             "historyMaxDate": "2026-11-04"
           },
           "paperSignals": [],
-          "paperOnly": true
+          "paperOnly": true,
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
         },
         {
           "id": "m_3iox8a",
@@ -10948,7 +11005,7 @@
           "status": "FINISHED",
           "homeScore": 4,
           "awayScore": 0,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -10974,7 +11031,10 @@
             "historyMaxDate": "2026-11-04"
           },
           "paperSignals": [],
-          "paperOnly": true
+          "paperOnly": true,
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
         },
         {
           "id": "m_2zlOGw",
@@ -10984,7 +11044,7 @@
           "status": "FINISHED",
           "homeScore": 1,
           "awayScore": 2,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -11010,7 +11070,10 @@
             "historyMaxDate": "2026-11-04"
           },
           "paperSignals": [],
-          "paperOnly": true
+          "paperOnly": true,
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
         },
         {
           "id": "m_2fFtXy",
@@ -11020,7 +11083,7 @@
           "status": "FINISHED",
           "homeScore": 1,
           "awayScore": 1,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -11062,7 +11125,10 @@
               "away_score": 1
             }
           ],
-          "paperOnly": true
+          "paperOnly": true,
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
         },
         {
           "id": "m_1NrXcr",
@@ -11072,7 +11138,7 @@
           "status": "FINISHED",
           "homeScore": 0,
           "awayScore": 1,
-          "elapsed": null,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -11098,7 +11164,10 @@
             "historyMaxDate": "2026-11-04"
           },
           "paperSignals": [],
-          "paperOnly": true
+          "paperOnly": true,
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-10T07:43:14.966282+00:00"
         },
         {
           "id": "m_32vbM6",
