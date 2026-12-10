@@ -240,9 +240,10 @@ class AutoPaperWorker(context: Context, params: WorkerParameters) : Worker(conte
                     else Double.NaN
                 if (edge.isFinite()) candidate.put("edgePp", edge)
                 isTopDisplayableSide(side, match) &&
-                    probability.isFinite() && probability in 0.0..1.0 &&
-                    price != null && edge.isFinite() && edge >= 5.0 &&
-                    probability >= 0.60 && probability * price - 1.0 >= 0.05
+                    price != null && TopSignalQuality.passes(
+                        probability, edge, probability * price - 1.0, price,
+                        TopSignalQuality.selectedKey(settings.getString("top_quality_filter", "basic"))
+                    )
             }
     }
 
@@ -434,8 +435,10 @@ class AutoPaperWorker(context: Context, params: WorkerParameters) : Worker(conte
                 .put("edgePp", edge * 100.0).put("paperOnly", true)
             val price = priceFor(signal, match) ?: continue
             if (!archivedPrice.isFinite() || abs(price - archivedPrice) >= 0.005) continue
-            if (!probability.isFinite() || probability < 0.60 || !edge.isFinite() || edge < 0.05 ||
-                !archivedEv.isFinite() || archivedEv < 0.05) continue
+            if (!TopSignalQuality.passes(
+                    probability, edge * 100.0, archivedEv, price,
+                    TopSignalQuality.selectedKey(settings.getString("top_quality_filter", "basic"))
+                )) continue
             val ev = probability * price - 1.0
             if (ev > bestEv) { bestEv = ev; selected = signal }
         }
