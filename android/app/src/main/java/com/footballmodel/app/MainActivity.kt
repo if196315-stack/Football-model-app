@@ -3896,10 +3896,7 @@ class MainActivity : Activity() {
             } else {
                 (probability - 1.0 / odds) * 100.0 + candidate.optDouble("formAdjustmentPp", 0.0)
             }
-            probability.isFinite() && probability >= 0.60 &&
-                odds.isFinite() && odds >= 1.50 &&
-                ev.isFinite() && ev >= 0.05 &&
-                edgePp.isFinite() && edgePp >= 5.0
+            TopSignalQuality.passes(probability, edgePp, ev, odds, selectedTopFilterKey())
         } else available
         val positiveValue = eligible.filter { it.optDouble("lineExpectedValue", -1.0) > 0.0 }
         return if (positiveValue.isNotEmpty()) {
@@ -4185,10 +4182,9 @@ class MainActivity : Activity() {
             val edge = row.optDouble("edge", Double.NaN)
             val expectedValue = row.optDouble("expected_value", Double.NaN)
             val sameQualifyingPrice = archivedPrice.isFinite() && kotlin.math.abs(price - archivedPrice) < 0.005
-            if (sameQualifyingPrice &&
-                probability.isFinite() && probability >= 0.60 &&
-                edge.isFinite() && edge >= 0.05 &&
-                expectedValue.isFinite() && expectedValue >= 0.05) candidates.add(signal)
+            if (sameQualifyingPrice && TopSignalQuality.passes(
+                    probability, edge * 100.0, expectedValue, price, selectedTopFilterKey()
+                )) candidates.add(signal)
         }
         return candidates.maxByOrNull {
             val price = topSignalOdds(it, match) ?: 0.0
@@ -4547,10 +4543,7 @@ class MainActivity : Activity() {
         val edge = if (signal.optBoolean("paperOnly")) signal.optDouble("edgePp", 0.0)
             else (probability - 1.0 / odds) * 100.0 + signal.optDouble("formAdjustmentPp", 0.0)
         val ev = probability * odds - 1.0
-        if (!odds.isFinite() || odds < 1.50 ||
-            !probability.isFinite() || probability < 0.60 ||
-            !edge.isFinite() || edge < 5.0 ||
-            !ev.isFinite() || ev < 0.05) {
+        if (!TopSignalQuality.passes(probability, edge, ev, odds, selectedTopFilterKey())) {
             Toast.makeText(this, "Сигнал больше не проходит фильтр ТОП (кэф ≥ 1,50, вероятность, edge и EV)", Toast.LENGTH_LONG).show()
             return
         }
