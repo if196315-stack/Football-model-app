@@ -91,12 +91,12 @@ jobs:
       - name: Require a cached UEFA fixture list
         run: test -s backend/cache/pitchapi_uefa_fixtures.json
       - name: Diagnose missing MelBet boards (read-only, max 30 API calls)
-        if: github.event_name == 'workflow_dispatch' && inputs.diagnose_missing_boards
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.diagnose_missing_boards)
         env:
           API_SPORT_KEY: ${{ secrets.API_SPORT_KEY }}
         run: python backend/diagnose_uefa_melbet_missing_boards.py
       - name: Audit full upcoming UECL API-Sport coverage (read-only)
-        if: github.event_name == 'workflow_dispatch' && inputs.diagnose_missing_boards
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.diagnose_missing_boards)
         env:
           API_SPORT_KEY: ${{ secrets.API_SPORT_KEY }}
         run: python backend/diagnose_uecl_api_sport_coverage.py
