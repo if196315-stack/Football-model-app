@@ -1638,7 +1638,8 @@ class MainActivity : Activity() {
         val edge = if (signal.optBoolean("paperOnly")) signal.optDouble("edgePp", Double.NaN)
             else (probability - 1.0 / odds) * 100.0 + signal.optDouble("formAdjustmentPp", 0.0)
         val ev = probability * odds - 1.0
-        return TopSignalQuality.passes(probability, edge, ev, odds, preset.key)
+        return isTopExceptionMatch(match) ||
+            TopSignalQuality.passes(probability, edge, ev, odds, preset.key)
     }
 
     private fun renderTopFilterPerformanceStats(parent: LinearLayout, now: Long, marketFilter: Set<String>): LinearLayout {
