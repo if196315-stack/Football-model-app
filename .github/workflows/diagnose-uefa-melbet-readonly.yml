@@ -1,0 +1,58 @@
+name: Read-only UEFA MelBet diagnosis
+
+on:
+  push:
+    branches:
+      - diagnostic/uefa-melbet-readonly
+    paths:
+      - ".github/workflows/diagnose-uefa-melbet-readonly.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uefa-melbet-readonly-diagnostic
+  cancel-in-progress: true
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout diagnostic branch
+        uses: actions/checkout@v4
+        with:
+          ref: diagnostic/uefa-melbet-readonly
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install read-only diagnostic dependencies
+        run: python -m pip install requests
+
+      - name: Refresh local UEFA fixture cache from PitchAPI
+        env:
+          PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
+        run: python backend/refresh_pitchapi_uefa_fixtures.py --upcoming-only
+
+      - name: Inspect MelBet boards on a sample of missing UEFA fixtures
+        env:
+          API_SPORT_KEY: ${{ secrets.API_SPORT_KEY }}
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/diagnostics
+          python backend/diagnose_uefa_melbet_missing_boards.py | tee artifacts/diagnostics/uefa-melbet-readonly.json
+
+      - name: Upload diagnostic reports (no repository writes)
+        uses: actions/upload-artifact@v4
+        with:
+          name: uefa-melbet-readonly-diagnostic
+          path: |
+            artifacts/diagnostics/uefa-melbet-readonly.json
+            pitchapi-uefa-history-report.json
+          if-no-files-found: error
+          retention-days: 7
