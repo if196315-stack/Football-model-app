@@ -1,0 +1,70 @@
+name: UEFA MelBet parser check (read-only)
+
+on:
+  push:
+    branches:
+      - diagnostic/uefa-melbet-readonly
+    paths:
+      - ".github/workflows/uefa-melbet-parser-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parser-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Run production parser against current provider response
+        env:
+          API_SPORT_KEY: ${{ secrets.API_SPORT_KEY }}
+        run: |
+          python - <<'PY'
+          import os, sys, json, requests
+          from datetime import datetime, timezone
+          sys.path.insert(0, "backend")
+          from update_odds_api_sport import parse_odds
+          params = {
+              "date_from": "2026-12-17", "date_to": "2026-12-17",
+              "exclude_amateur": "true", "view": "odds",
+              "with_bk_odds": "true", "odds_stage": "all",
+              "bookmaker_ids": "melbet", "page_size": 500,
+              "sort": "asc", "page": 1,
+          }
+          r = requests.get(
+              "https://api.api-sport.ru/v2/football/matches",
+              params=params,
+              headers={"Authorization": os.environ["API_SPORT_KEY"], "Accept": "application/json"},
+              timeout=60,
+          )
+          r.raise_for_status()
+          payload = r.json()
+          fixtures = payload if isinstance(payload, list) else payload.get("matches") or []
+          match = next((x for x in fixtures if str(x.get("id")) == "16945608"), None)
+          if match is None:
+              raise SystemExit("Target event missing from API-Sport calendar response")
+          parsed = parse_odds(match)
+          board = (match.get("oddsBk") or {}).get("melbet") or {}
+          markets = board.get("markets") or {}
+          market_summary = [{
+              "slug": slug, "status": m.get("status"), "stage": m.get("stage"),
+              "name": m.get("name")
+          } for slug, m in markets.items() if isinstance(m, dict)]
+          print(json.dumps({
+              "event_id": "16945608",
+              "board_active_flag": (board.get("isBettingActiveByStage") or {}).get("prematch"),
+              "board_updated_at": parsed.get("bookmakerUpdatedAt"),
+              "board_age_seconds": parsed.get("bookmakerUpdateAgeSeconds"),
+              "freshness": parsed.get("freshnessStatus"),
+              "parser_prematch_active": parsed.get("prematchActive"),
+              "parsed_bookmaker_rows": len(parsed.get("bookmakers") or []),
+              "parsed_best_counts": {k: len(v) if isinstance(v, (list, dict)) else 0 for k, v in (parsed.get("best") or {}).items()},
+              "raw_markets": market_summary,
+              "read_only": True
+          }, ensure_ascii=False, indent=2))
+          PY
