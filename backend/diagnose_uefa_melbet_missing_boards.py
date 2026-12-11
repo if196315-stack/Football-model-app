@@ -95,6 +95,22 @@ def inspect_exact_match(session, api_key, candidate, provider_match):
     books = match.get("oddsBk") or {}
     board = books.get("melbet") if isinstance(books, dict) else None
     markets = (board.get("markets") or {}) if isinstance(board, dict) else {}
+    stage_active = (board.get("isBettingActiveByStage") or {}).get("prematch") if isinstance(board, dict) else None
+    updated_at = ((board.get("updatedAtByStage") or {}).get("prematch") or board.get("updatedAt")) if isinstance(board, dict) else None
+    quote_lines = []
+    for slug, market in markets.items():
+        if not isinstance(market, dict):
+            continue
+        for stake_name, stake in (market.get("stakes") or {}).items():
+            if not isinstance(stake, dict) or stake.get("suspended"):
+                continue
+            lines = stake.get("lines") or []
+            if lines:
+                for line in lines:
+                    if isinstance(line, dict) and not line.get("suspended") and line.get("factor") is not None:
+                        quote_lines.append({"market": slug, "stake": stake_name, "line": line.get("name") or line.get("value"), "factor": line.get("factor")})
+            elif stake.get("factor") is not None:
+                quote_lines.append({"market": slug, "stake": stake_name, "factor": stake.get("factor")})
     return {
         **candidate,
         "provider_event_id": provider_id,
@@ -103,6 +119,10 @@ def inspect_exact_match(session, api_key, candidate, provider_match):
         "has_melbet_flag": flags.get("melbet") if isinstance(flags, dict) else None,
         "melbet_board_present": isinstance(board, dict),
         "market_count": len(markets),
+        "prematch_active": stage_active,
+        "board_updated_at": updated_at,
+        "quote_line_count": len(quote_lines),
+        "sample_quotes": quote_lines[:20],
         "market_slugs": sorted(markets)[:30],
         "available_bookmakers": sorted(books) if isinstance(books, dict) else [],
         "bookmaker_board_count": len(books) if isinstance(books, dict) else 0,
