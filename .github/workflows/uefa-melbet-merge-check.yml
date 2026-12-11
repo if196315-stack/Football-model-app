@@ -1,0 +1,87 @@
+name: UEFA MelBet duplicate-merge check (read-only)
+
+on:
+  push:
+    branches:
+      - diagnostic/uefa-melbet-readonly
+    paths:
+      - ".github/workflows/uefa-melbet-merge-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  merge-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Compare raw duplicate boards and production merge result
+        env:
+          API_SPORT_KEY: ${{ secrets.API_SPORT_KEY }}
+        run: |
+          python - <<'PY'
+          import os, sys, json, requests
+          sys.path.insert(0, "backend")
+          from collect_uefa_melbet_snapshots import merge_duplicate_fixture_rows, _board_update_ms, _board_quote_count
+          url = "https://api.api-sport.ru/v2/football/matches"
+          headers = {"Authorization": os.environ["API_SPORT_KEY"], "Accept": "application/json"}
+          base = {
+              "date_from": "2026-12-17", "date_to": "2026-12-17",
+              "exclude_amateur": "true", "view": "odds",
+              "with_bk_odds": "true", "odds_stage": "all",
+              "bookmaker_ids": "melbet", "page_size": 500, "sort": "asc", "page": 1,
+          }
+          queries = [("generic", base)] + [
+              (f"tournament_{tid}", {**base, "tournament_id": str(tid)})
+              for tid in (7, 679, 17015)
+          ]
+          occurrences = []
+          row_counts = {}
+          for label, params in queries:
+              response = requests.get(url, params=params, headers=headers, timeout=60)
+              response.raise_for_status()
+              payload = response.json()
+              rows = payload if isinstance(payload, list) else payload.get("matches") or []
+              row_counts[label] = len(rows)
+              for row in rows:
+                  if str(row.get("id")) == "16945608":
+                      board = (row.get("oddsBk") or {}).get("melbet") or {}
+                      occurrences.append({
+                          "query": label,
+                          "event_id": str(row.get("id")),
+                          "board_present": bool(board),
+                          "active": (board.get("isBettingActiveByStage") or {}).get("prematch"),
+                          "updated_ms": _board_update_ms(board),
+                          "quote_count": _board_quote_count(board),
+                          "market_count": len(board.get("markets") or {}),
+                      })
+          merged = None
+          for label, params in queries:
+              response = requests.get(url, params=params, headers=headers, timeout=60)
+              response.raise_for_status()
+              payload = response.json()
+              rows = payload if isinstance(payload, list) else payload.get("matches") or []
+              for row in rows:
+                  if str(row.get("id")) == "16945608":
+                      merged = row if merged is None else merge_duplicate_fixture_rows(merged, row)
+          board = ((merged or {}).get("oddsBk") or {}).get("melbet") or {}
+          print(json.dumps({
+              "read_only": True,
+              "event_id": "16945608",
+              "rows_per_query": row_counts,
+              "duplicate_occurrences": occurrences,
+              "merged_board": {
+                  "present": bool(board),
+                  "active": (board.get("isBettingActiveByStage") or {}).get("prematch"),
+                  "updated_ms": _board_update_ms(board),
+                  "quote_count": _board_quote_count(board),
+                  "market_count": len(board.get("markets") or {}),
+              },
+              "occurrence_count": len(occurrences),
+          }, ensure_ascii=False, indent=2))
+          PY
