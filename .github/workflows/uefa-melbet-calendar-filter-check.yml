@@ -1,0 +1,61 @@
+name: UEFA MelBet calendar filter check (read-only)
+
+on:
+  push:
+    branches:
+      - diagnostic/uefa-melbet-readonly
+    paths:
+      - ".github/workflows/uefa-melbet-calendar-filter-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare-calendar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Compare filtered and unfiltered API-Sport calendar
+        env:
+          API_SPORT_KEY: ${{ secrets.API_SPORT_KEY }}
+        run: |
+          python -m pip install requests
+          python - <<'PY'
+          import os, requests, json
+          url = "https://api.api-sport.ru/v2/football/matches"
+          headers = {"Authorization": os.environ["API_SPORT_KEY"], "Accept": "application/json"}
+          base = {
+              "date_from": "2026-12-17", "date_to": "2026-12-17",
+              "exclude_amateur": "true", "view": "odds",
+              "with_bk_odds": "true", "odds_stage": "all",
+              "page_size": 500, "sort": "asc", "page": 1,
+          }
+          def rows(params):
+              response = requests.get(url, params=params, headers=headers, timeout=60)
+              response.raise_for_status()
+              payload = response.json()
+              return payload if isinstance(payload, list) else payload.get("matches") or []
+          target = "16945608"
+          unfiltered = rows(base)
+          filtered = rows({**base, "bookmaker_ids": "melbet"})
+          def summarize(items):
+              for item in items:
+                  if str(item.get("id")) == target:
+                      board = (item.get("oddsBk") or {}).get("melbet") or {}
+                      return {
+                          "found": True,
+                          "bookmakers": sorted((item.get("oddsBk") or {}).keys()),
+                          "melbet_active": (board.get("isBettingActiveByStage") or {}).get("prematch"),
+                          "melbet_market_count": len(board.get("markets") or {}),
+                      }
+              return {"found": False}
+          print(json.dumps({
+              "event_id": target,
+              "unfiltered_calendar": summarize(unfiltered),
+              "melbet_filtered_calendar": summarize(filtered),
+              "unfiltered_rows": len(unfiltered),
+              "filtered_rows": len(filtered),
+              "read_only": True
+          }, ensure_ascii=False, indent=2))
+          PY
