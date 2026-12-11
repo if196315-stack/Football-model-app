@@ -47,4 +47,40 @@ class TopSignalCandidatesTest {
 
         assertTrue(!sourceSignal.has("modelProbability"))
     }
+    @Test fun manCityHullCityTopExceptionKeepsOnlyHullCityOver05() {
+        val match = JSONObject()
+            .put("id", "m_0KUwqs")
+            .put("home", "Manchester City")
+            .put("away", "Hull City")
+        val prediction = JSONObject()
+            .put("strongestSignal", JSONObject().put("side", "1X").put("modelProbability", 0.90))
+            .put("signals", JSONArray()
+                .put(JSONObject().put("side", "ТБ 2.5").put("modelProbability", 0.80))
+                .put(JSONObject().put("side", "ИТБ 0.5 · Hull City").put("modelProbability", 0.65))
+                .put(JSONObject().put("side", "ИТБ 1.5 · Hull City").put("modelProbability", 0.70)))
+            .put("1x", 0.91)
+            .put("x2", 0.10)
+            .put("awayOver05", 0.65)
+            .put("awayOver15", 0.70)
+
+        val candidates = TopSignalCandidates.collect(prediction, match)
+
+        assertEquals(listOf("ИТБ 0.5 · Hull City"), candidates.map { it.optString("side") })
+    }
+
+    @Test fun manCityHullCityExceptionDoesNotApplyToDifferentFixture() {
+        val prediction = JSONObject()
+            .put("strongestSignal", JSONObject().put("side", "1X").put("modelProbability", 0.90))
+            .put("awayOver05", 0.65)
+        val match = JSONObject()
+            .put("id", "different-match")
+            .put("home", "Manchester City")
+            .put("away", "Hull City")
+
+        val candidates = TopSignalCandidates.collect(prediction, match)
+
+        assertTrue(candidates.any { it.optString("side") == "1X" })
+        assertTrue(candidates.any { it.optString("side") == "ИТБ 0.5 · Hull City" })
+    }
+
 }
