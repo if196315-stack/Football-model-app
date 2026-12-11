@@ -369,6 +369,60 @@ def build_feed(
     }
 
 
+def build_competition_report(
+    fixture_cache: dict, odds_rows: list[dict], feed: dict,
+    now: datetime | None = None,
+) -> dict:
+    """Summarize upcoming fixture discovery, API-Sport matching and app publication."""
+    now = now or datetime.now(timezone.utc)
+    latest_capture = max(
+        (str(row.get("captured_at") or "") for row in odds_rows),
+        default="",
+    )
+    latest_rows = [
+        row for row in odds_rows
+        if str(row.get("captured_at") or "") == latest_capture
+    ] if latest_capture else []
+    matched_by_code: dict[str, set[str]] = defaultdict(set)
+    for row in latest_rows:
+        code = str(row.get("league_code") or "").upper()
+        if code in LEAGUES and row.get("fixture_id") is not None:
+            matched_by_code[code].add(str(row["fixture_id"]))
+
+    app_by_code = {
+        str(comp.get("code") or "").upper(): list(comp.get("matches") or [])
+        for comp in feed.get("competitions") or []
+    }
+    report = {
+        "generated_at": now.isoformat(),
+        "snapshot_capture_at": latest_capture or None,
+        "competitions": {},
+    }
+    for code in LEAGUES:
+        fixtures = [
+            fixture
+            for fixture in (fixture_cache.get("matches") or {}).values()
+            if str(fixture.get("leagueCode") or "").upper() == code
+            and str(fixture.get("status") or "").casefold()
+                in ("not_started", "scheduled", "timed")
+        ]
+        app_matches = app_by_code.get(code, [])
+        report["competitions"][code] = {
+            "name": LEAGUES[code],
+            "found_upcoming": len(fixtures),
+            "matched_api_sport": len(matched_by_code.get(code, set())),
+            "with_active_melbet_odds": sum(
+                1 for match in app_matches
+                if isinstance(match.get("odds"), dict)
+                and match["odds"].get("bookmaker") == "MELBET"
+                and match["odds"].get("prematchActive") is True
+                and match["odds"].get("freshnessStatus") == "fresh"
+            ),
+            "included_in_app_feed": len(app_matches),
+        }
+    return report
+
+
 def main() -> int:
     fixture_cache = json.loads(FIXTURE_CACHE.read_text(encoding="utf-8"))
     history = json.loads(XG_HISTORY.read_text(encoding="utf-8"))
@@ -381,11 +435,18 @@ def main() -> int:
         except (OSError, json.JSONDecodeError):
             previous_feed = {}
             previous_archive = {}
+    odds_rows = read_jsonl(ODDS_ARCHIVE)
     feed = build_feed(
-        fixture_cache, history, read_jsonl(ODDS_ARCHIVE),
+        fixture_cache, history, odds_rows,
         read_jsonl(PAPER_BETS), read_jsonl(SETTLEMENTS),
         previous_archive=previous_archive,
         previous_feed=previous_feed,
+    )
+    report = build_competition_report(fixture_cache, odds_rows, feed)
+    diagnostics_path = ROOT / "docs" / "uefa-diagnostics.json"
+    diagnostics_path.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
     )
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     temporary = OUTPUT.with_suffix(".json.tmp")
@@ -398,7 +459,7 @@ def main() -> int:
         }
         for code in LEAGUES
     }
-    print(json.dumps({"output": str(OUTPUT), "updated_at": feed["updatedAt"], "competitions": counts}, ensure_ascii=False))
+    print(json.dumps({"output": str(OUTPUT), "updated_at": feed["updatedAt"], "competitions": counts, "diagnostics": report}, ensure_ascii=False))
     return 0
 
 
