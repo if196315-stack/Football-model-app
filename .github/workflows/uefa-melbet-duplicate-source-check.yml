@@ -1,0 +1,67 @@
+name: UEFA MelBet duplicate source check (read-only)
+
+on:
+  push:
+    branches:
+      - diagnostic/uefa-melbet-readonly
+    paths:
+      - ".github/workflows/uefa-melbet-duplicate-source-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Compare generic and tournament calendar rows
+        env:
+          API_SPORT_KEY: ${{ secrets.API_SPORT_KEY }}
+        run: |
+          python -m pip install requests
+          python - <<'PY'
+          import os, requests, json
+          url = "https://api.api-sport.ru/v2/football/matches"
+          headers = {"Authorization": os.environ["API_SPORT_KEY"], "Accept": "application/json"}
+          base = {
+              "date_from": "2026-12-17", "date_to": "2026-12-17",
+              "exclude_amateur": "true", "view": "odds",
+              "with_bk_odds": "true", "odds_stage": "all",
+              "bookmaker_ids": "melbet", "page_size": 500,
+              "sort": "asc", "page": 1,
+          }
+          def fetch(params):
+              r = requests.get(url, params=params, headers=headers, timeout=60)
+              r.raise_for_status()
+              p = r.json()
+              rows = p if isinstance(p, list) else p.get("matches") or []
+              return [x for x in rows if str(x.get("id")) == "16945608"]
+          def describe(rows):
+              if not rows:
+                  return {"rows_for_event": 0}
+              out = []
+              for x in rows:
+                  b = (x.get("oddsBk") or {}).get("melbet") or {}
+                  active = (b.get("isBettingActiveByStage") or {}).get("prematch")
+                  stamp = ((b.get("updatedAtByStage") or {}).get("prematch") or b.get("updatedAt"))
+                  markets = b.get("markets") or {}
+                  quotes = 0
+                  for m in markets.values():
+                      for s in (m.get("stakes") or {}).values():
+                          if isinstance(s, dict) and not s.get("suspended"):
+                              lines = s.get("lines") or []
+                              quotes += len([z for z in lines if isinstance(z, dict) and not z.get("suspended")]) if lines else int(bool(s.get("factor")))
+                  out.append({"active": active, "updated_at": stamp, "market_count": len(markets), "quote_count": quotes, "bookmaker_keys": sorted((x.get("oddsBk") or {}).keys())})
+              return {"rows_for_event": len(rows), "boards": out}
+          generic = fetch(base)
+          tournament = fetch({**base, "tournament_id": "17015"})
+          print(json.dumps({
+              "event_id": "16945608",
+              "generic_calendar": describe(generic),
+              "uecl_tournament_calendar": describe(tournament),
+              "merge_order_used_by_collector": "generic calendar first, then tournament-specific calendar",
+              "read_only": True
+          }, ensure_ascii=False, indent=2))
+          PY
