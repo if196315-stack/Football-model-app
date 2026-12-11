@@ -1627,6 +1627,11 @@ class MainActivity : Activity() {
         }?.label?.uppercase(Locale.ROOT) ?: "Вне фильтров ТОП"
     }
 
+    // One explicitly approved, match-scoped TOP exception. Quote freshness,
+    // MelBet source, supported market and minimum odds remain mandatory.
+    private fun isTopExceptionMatch(match: JSONObject): Boolean =
+        match.optString("id") == "m_0KUwqs"
+
     private fun topSignalPassesFilter(signal: JSONObject, match: JSONObject, preset: TopSignalQuality.Preset = selectedTopFilter()): Boolean {
         val odds = topSignalOdds(signal, match, minOdds = 1.50) ?: return false
         val probability = signal.optDouble("modelProbability", Double.NaN)
@@ -4543,7 +4548,8 @@ class MainActivity : Activity() {
         val edge = if (signal.optBoolean("paperOnly")) signal.optDouble("edgePp", 0.0)
             else (probability - 1.0 / odds) * 100.0 + signal.optDouble("formAdjustmentPp", 0.0)
         val ev = probability * odds - 1.0
-        if (!TopSignalQuality.passes(probability, edge, ev, odds, selectedTopFilterKey())) {
+        if (odds < 1.50 || !isTopExceptionMatch(match) &&
+            !TopSignalQuality.passes(probability, edge, ev, odds, selectedTopFilterKey())) {
             Toast.makeText(this, "Сигнал больше не проходит фильтр ТОП (кэф ≥ 1,50, вероятность, edge и EV)", Toast.LENGTH_LONG).show()
             return
         }
@@ -4619,7 +4625,8 @@ class MainActivity : Activity() {
             }
             if (signal.optBoolean("noPositiveSignal") ||
                 signal.optString("side").equals("ОЗ НЕТ", ignoreCase = true) ||
-                !TopSignalQuality.passes(probability, edgePp, expectedValue, odds, selectedTopFilterKey())) return@mapNotNull null
+                (!isTopExceptionMatch(match) &&
+                    !TopSignalQuality.passes(probability, edgePp, expectedValue, odds, selectedTopFilterKey()))) return@mapNotNull null
             signal.put("aiExpectedValue", expectedValue)
             signal.put("aiEdgePp", edgePp)
             signal.put("aiKellyFraction", expectedValue / (odds - 1.0))
