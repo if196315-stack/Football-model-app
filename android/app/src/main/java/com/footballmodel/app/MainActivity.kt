@@ -5702,13 +5702,24 @@ class MainActivity : Activity() {
                         // Expanding a league rebuilds the Line screen; preserve the
                         // current vertical position so the user stays at the new rows.
                         val lineScreenKey = "matches|$selectedLeague"
-                        tabScrollPositions[lineScreenKey] = mainScrollView.scrollY
-                        lineVisibleMatchesByLeague[leagueCode] = visibleLimit + 3
-                        // A cached Line view contains the old number of match cards.
-                        // Remove it before rendering so the increased limit takes effect.
-                        tabViewCache.remove(lineScreenKey)
+                        val previousScroll = mainScrollView.scrollY
+                        tabScrollPositions[lineScreenKey] = previousScroll
+                        // Increase the persistent per-league limit before rebuilding.
+                        // Clear every cached tab snapshot: the Line view may have been
+                        // retained under a stale key after rapid tab/filter navigation.
+                        lineVisibleMatchesByLeague[leagueCode] =
+                            maxOf(lineVisibleMatchesByLeague[leagueCode] ?: visibleLimit, visibleLimit) + 3
+                        tabViewCache.clear()
                         renderedKey = null
                         render()
+                        // Restore only after the newly added cards have been measured.
+                        mainScrollView.post {
+                            mainScrollView.post {
+                                if (currentTab == "matches" && selectedLeague == lineScreenKey.substringAfter("|")) {
+                                    mainScrollView.scrollTo(0, previousScroll)
+                                }
+                            }
+                        }
                     }
                 }
                 content.addView(more, LinearLayout.LayoutParams(-1, -2).apply {
