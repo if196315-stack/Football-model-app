@@ -41,4 +41,25 @@ class TopSignalQualityTest {
         assertEquals("basic", TopSignalQuality.selectedKey("unknown"))
         assertTrue(TopSignalQuality.passes(0.62, 5.5, 0.06, 2.0, "unknown"))
     }
+
+    @Test fun basicAnalyticsKeepsAlreadyAcceptedHistoricalTopBetsWithoutRequalifyingThem() {
+        val historical = (1..30).map { index ->
+            // Two legacy entries intentionally lack current quality metrics.
+            val probability = if (index <= 2) Double.NaN else 0.62
+            val edge = if (index <= 2) Double.NaN else 5.5
+            val ev = if (index <= 2) Double.NaN else 0.06
+            Triple(probability, edge, ev)
+        }
+        val included = historical.count { (probability, edge, ev) ->
+            TopSignalQuality.passesAnalytics(probability, edge, ev, 1.80, "basic")
+        }
+        assertEquals(30, included)
+    }
+
+    @Test fun enhancedAndStrictAnalyticsStillApplyQualityThresholds() {
+        assertFalse(TopSignalQuality.passesAnalytics(0.62, 5.5, 0.06, 1.80, "enhanced"))
+        assertFalse(TopSignalQuality.passesAnalytics(0.67, 7.2, 0.075, 1.80, "strict"))
+        assertTrue(TopSignalQuality.passesAnalytics(0.72, 8.5, 0.09, 1.80, "strict"))
+        assertFalse(TopSignalQuality.passesAnalytics(Double.NaN, Double.NaN, Double.NaN, 1.49, "basic"))
+    }
 }
