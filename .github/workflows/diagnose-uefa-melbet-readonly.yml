@@ -47,6 +47,49 @@ jobs:
           mkdir -p artifacts/diagnostics
           python backend/diagnose_uefa_melbet_missing_boards.py | tee artifacts/diagnostics/uefa-melbet-readonly.json
 
+
+      - name: Compare filtered and unfiltered calendar lookup for the confirmed MelBet event
+        env:
+          API_SPORT_KEY: ${{ secrets.API_SPORT_KEY }}
+        run: |
+          python - <<'PY'
+          import os, requests
+          url = "https://api.api-sport.ru/v2/football/matches"
+          headers = {"Authorization": os.environ["API_SPORT_KEY"], "Accept": "application/json"}
+          base = {
+              "date_from": "2026-12-17", "date_to": "2026-12-17",
+              "exclude_amateur": "true", "view": "odds",
+              "with_bk_odds": "true", "odds_stage": "all",
+              "page_size": 500, "sort": "asc", "page": 1,
+          }
+          def rows(params):
+              response = requests.get(url, params=params, headers=headers, timeout=60)
+              response.raise_for_status()
+              payload = response.json()
+              return payload if isinstance(payload, list) else payload.get("matches") or []
+          target = "16945608"
+          unfiltered = rows(base)
+          filtered = rows({**base, "bookmaker_ids": "melbet"})
+          def summarize(items):
+              for item in items:
+                  if str(item.get("id")) == target:
+                      board = (item.get("oddsBk") or {}).get("melbet") or {}
+                      return {
+                          "found": True,
+                          "bookmakers": sorted((item.get("oddsBk") or {}).keys()),
+                          "melbet_active": (board.get("isBettingActiveByStage") or {}).get("prematch"),
+                          "melbet_market_count": len(board.get("markets") or {}),
+                      }
+              return {"found": False}
+          print({
+              "event_id": target,
+              "unfiltered_calendar": summarize(unfiltered),
+              "melbet_filtered_calendar": summarize(filtered),
+              "unfiltered_rows": len(unfiltered),
+              "filtered_rows": len(filtered),
+          })
+          PY
+
       - name: Upload diagnostic reports (no repository writes)
         uses: actions/upload-artifact@v4
         with:
