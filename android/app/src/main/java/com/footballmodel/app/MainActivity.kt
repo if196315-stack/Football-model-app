@@ -5699,6 +5699,9 @@ class MainActivity : Activity() {
                     isClickable = true
                     isFocusable = true
                     setOnClickListener {
+                        // Expanding a league rebuilds the Line screen; preserve the
+                        // current vertical position so the user stays at the new rows.
+                        tabScrollPositions["matches|$selectedLeague"] = mainScrollView.scrollY
                         lineVisibleMatchesByLeague[leagueCode] = visibleLimit + 3
                         renderedKey = null
                         render()
