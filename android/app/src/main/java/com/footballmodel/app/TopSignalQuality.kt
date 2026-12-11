@@ -37,4 +37,24 @@ internal object TopSignalQuality {
             ev.isFinite() && ev >= selected.ev &&
             odds.isFinite() && odds >= 1.50
     }
+
+    /**
+     * Historical bets were already accepted as TOP when they were created.
+     * The Basic analytics view must not re-qualify them using today's thresholds:
+     * legacy records may not contain all quality fields. Stronger presets remain
+     * explicit quality filters; every preset still enforces the minimum odds.
+     */
+    fun passesAnalytics(
+        probability: Double,
+        edgePp: Double,
+        ev: Double,
+        odds: Double,
+        key: String?
+    ): Boolean {
+        if (!odds.isFinite() || odds < 1.50) return false
+        return when (selectedKey(key)) {
+            "basic" -> true
+            else -> passes(probability, edgePp, ev, odds, key)
+        }
+    }
 }
