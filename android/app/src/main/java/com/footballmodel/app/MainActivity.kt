@@ -5701,8 +5701,12 @@ class MainActivity : Activity() {
                     setOnClickListener {
                         // Expanding a league rebuilds the Line screen; preserve the
                         // current vertical position so the user stays at the new rows.
-                        tabScrollPositions["matches|$selectedLeague"] = mainScrollView.scrollY
+                        val lineScreenKey = "matches|$selectedLeague"
+                        tabScrollPositions[lineScreenKey] = mainScrollView.scrollY
                         lineVisibleMatchesByLeague[leagueCode] = visibleLimit + 3
+                        // A cached Line view contains the old number of match cards.
+                        // Remove it before rendering so the increased limit takes effect.
+                        tabViewCache.remove(lineScreenKey)
                         renderedKey = null
                         render()
                     }
