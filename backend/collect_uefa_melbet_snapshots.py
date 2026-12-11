@@ -27,7 +27,7 @@ ARCHIVE = ROOT / "artifacts" / "all-eight-competitions-melbet-snapshots.jsonl"
 DOMESTIC_CACHE = ROOT / "backend" / "cache" / "pitchapi_history.json"
 ALLOWED_TOTALS = {1.5, 2.5, 3.5}
 ALLOWED_TEAM_TOTALS = {0.5, 1.0, 1.5, 2.5, 3.5}
-LOOKAHEAD_DAYS = 30
+LOOKAHEAD_DAYS = 60
 MAX_QUOTE_AGE_SECONDS = 12 * 60 * 60
 MARKET_PARSER_VERSION = "melbet-fulltime-v3"
 
