@@ -50,6 +50,21 @@ internal object TopSignalCandidates {
                 existing.put("modelProbability", probability)
             }
         }
+        // This explicitly approved fixture is restricted to one market only:
+        // Hull City team total over 0.5. Do not expose its other candidate markets in TOP.
+        if (match.optString("id") == "m_0KUwqs") {
+            val awayTeam = match.optString("away").trim()
+            val isHullCity = awayTeam.equals("Hull City", ignoreCase = true)
+            if (!isHullCity) return emptyList()
+            val allowedSide = "ИТБ 0.5 · $awayTeam"
+                .replace(',', '.')
+                .trim()
+                .replace(Regex("\\s+"), " ")
+                .lowercase(Locale.ROOT)
+            return candidates.filter { candidate ->
+                normalizedSide(candidate).replace(',', '.') == allowedSide
+            }
+        }
         return candidates
     }
 }
