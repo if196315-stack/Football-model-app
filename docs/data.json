@@ -72291,12 +72291,12 @@
         {
           "id": "m_2431vy",
           "utcDate": "2026-12-11T20:00:00Z",
-          "status": "SCHEDULED",
+          "status": "FINISHED",
           "home": "Elche",
           "away": "Sevilla",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 0,
+          "awayScore": 0,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -72681,7 +72681,10 @@
                 "yes": "MELBET"
               }
             }
-          }
+          },
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-12T08:07:40.280547+00:00"
         },
         {
           "id": "m_4DCoM4",
@@ -114691,12 +114694,12 @@
         {
           "id": "m_4P6LBN",
           "utcDate": "2026-12-11T19:45:00Z",
-          "status": "SCHEDULED",
+          "status": "FINISHED",
           "home": "Udinese",
           "away": "Frosinone",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 2,
+          "awayScore": 3,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -115081,7 +115084,10 @@
                 "yes": "MELBET"
               }
             }
-          }
+          },
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-12T08:07:40.280547+00:00"
         },
         {
           "id": "m_24Iqg9",
@@ -152721,12 +152727,12 @@
         {
           "id": "m_20Jxs2",
           "utcDate": "2026-12-11T19:30:00Z",
-          "status": "SCHEDULED",
+          "status": "FINISHED",
           "home": "Hamburger SV",
           "away": "Schalke 04",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 1,
+          "awayScore": 3,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -153111,7 +153117,10 @@
                 "yes": "MELBET"
               }
             }
-          }
+          },
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-12T08:07:40.280547+00:00"
         },
         {
           "id": "m_11hdwS",
@@ -190277,12 +190286,12 @@
         {
           "id": "m_2CxXPa",
           "utcDate": "2026-12-11T19:45:00Z",
-          "status": "SCHEDULED",
+          "status": "FINISHED",
           "home": "Auxerre",
           "away": "Toulouse",
-          "homeScore": null,
-          "awayScore": null,
-          "elapsed": null,
+          "homeScore": 1,
+          "awayScore": 1,
+          "elapsed": 90,
           "elapsedExtra": null,
           "period": null,
           "prediction": {
@@ -190667,7 +190676,10 @@
                 "yes": "MELBET"
               }
             }
-          }
+          },
+          "scoreStatusFinal": true,
+          "resultProvider": "API-Sport",
+          "resultUpdatedAt": "2026-12-12T08:07:40.280547+00:00"
         },
         {
           "id": "m_3IWMkY",
@@ -228453,7 +228465,7 @@
         "away": "Frosinone",
         "utcDate": "2026-12-11",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "FINISHED",
         "prediction": {
           "1x": 0.5443887022735359,
           "x2": 0.6800451620166058,
@@ -228476,8 +228488,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 2,
+        "awayScore": 3,
+        "scoreStatusFinal": true,
+        "resultProvider": "API-Sport",
+        "elapsed": 90,
+        "resultUpdatedAt": "2026-12-12T08:07:40.280547+00:00"
       },
       "m_24Iqg9": {
         "id": "m_24Iqg9",
@@ -240901,7 +240917,7 @@
         "away": "Toulouse",
         "utcDate": "2026-12-11",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "FINISHED",
         "prediction": {
           "1x": 0.569315855986285,
           "x2": 0.7043843874106877,
@@ -240924,8 +240940,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 1,
+        "scoreStatusFinal": true,
+        "resultProvider": "API-Sport",
+        "elapsed": 90,
+        "resultUpdatedAt": "2026-12-12T08:07:40.280547+00:00"
       },
       "m_0b7SX2": {
         "id": "m_0b7SX2",
@@ -254415,7 +254435,7 @@
         "away": "Schalke 04",
         "utcDate": "2026-12-11",
         "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
-        "status": "SCHEDULED",
+        "status": "FINISHED",
         "prediction": {
           "1x": 0.688511887934865,
           "x2": 0.5346481935250139,
@@ -254438,8 +254458,12 @@
           "modelVersion": "xg-poisson-v2-x2-calibrated",
           "historyMaxDate": "2026-11-22"
         },
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 3,
+        "scoreStatusFinal": true,
+        "resultProvider": "API-Sport",
+        "elapsed": 90,
+        "resultUpdatedAt": "2026-12-12T08:07:40.280547+00:00"
       },
       "m_1JOwlv": {
         "id": "m_1JOwlv",
@@ -262481,6 +262505,43 @@
       "resultUpdatedAt": "2026-12-11T15:50:21.678426+00:00"
     },
     {
+      "id": "m_4P6LBN",
+      "league": "Италия · Серия A",
+      "home": "Udinese",
+      "away": "Frosinone",
+      "utcDate": "2026-12-11",
+      "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
+      "status": "FINISHED",
+      "prediction": {
+        "1x": 0.5443887022735359,
+        "x2": 0.6800451620166058,
+        "over15": 0.8734297541964423,
+        "over25": 0.69566910365696,
+        "over35": 0.4828853864194871,
+        "homeOver05": 0.805394306869555,
+        "homeOver15": 0.4868676288593015,
+        "homeOver25": 0.22618860407805008,
+        "homeOver35": 0.08396387869472997,
+        "awayOver05": 0.8583351667599216,
+        "awayOver15": 0.5814808098850152,
+        "awayOver25": 0.31095377375487465,
+        "awayOver35": 0.13472422571510606,
+        "bttsYes": 0.6912982566943711,
+        "bttsNo": 0.30870174330562894,
+        "expectedHomeGoals": 1.63678,
+        "expectedAwayGoals": 1.954291,
+        "strongestSignal": null,
+        "modelVersion": "xg-poisson-v2-x2-calibrated",
+        "historyMaxDate": "2026-11-22"
+      },
+      "homeScore": 2,
+      "awayScore": 3,
+      "scoreStatusFinal": true,
+      "resultProvider": "API-Sport",
+      "elapsed": 90,
+      "resultUpdatedAt": "2026-12-12T08:07:40.280547+00:00"
+    },
+    {
       "id": "m_4McNx8",
       "league": "Германия · Бундеслига",
       "home": "Bayern München",
@@ -264037,6 +264098,43 @@
       "resultProvider": "API-Sport",
       "elapsed": 90,
       "resultUpdatedAt": "2026-12-11T15:50:21.678426+00:00"
+    },
+    {
+      "id": "m_2CxXPa",
+      "league": "Франция · Лига 1",
+      "home": "Auxerre",
+      "away": "Toulouse",
+      "utcDate": "2026-12-11",
+      "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
+      "status": "FINISHED",
+      "prediction": {
+        "1x": 0.569315855986285,
+        "x2": 0.7043843874106877,
+        "over15": 0.7216871864893181,
+        "over25": 0.4675169540032648,
+        "over35": 0.2519492493665695,
+        "homeOver05": 0.6798041494971426,
+        "homeOver15": 0.31515793052363245,
+        "homeOver25": 0.1075242825502798,
+        "homeOver35": 0.028704996847216835,
+        "awayOver05": 0.7547672600466665,
+        "awayOver15": 0.4100809806824803,
+        "awayOver25": 0.16784450115585894,
+        "awayOver35": 0.05435287021212938,
+        "bttsYes": 0.5130939152843127,
+        "bttsNo": 0.4869060847156873,
+        "expectedHomeGoals": 1.138822,
+        "expectedAwayGoals": 1.405548,
+        "strongestSignal": null,
+        "modelVersion": "xg-poisson-v2-x2-calibrated",
+        "historyMaxDate": "2026-11-22"
+      },
+      "homeScore": 1,
+      "awayScore": 1,
+      "scoreStatusFinal": true,
+      "resultProvider": "API-Sport",
+      "elapsed": 90,
+      "resultUpdatedAt": "2026-12-12T08:07:40.280547+00:00"
     },
     {
       "id": "m_0B6kF2",
@@ -266001,6 +266099,43 @@
       "resultProvider": "API-Sport",
       "elapsed": 90,
       "resultUpdatedAt": "2026-12-11T15:50:21.678426+00:00"
+    },
+    {
+      "id": "m_20Jxs2",
+      "league": "Германия · Бундеслига",
+      "home": "Hamburger SV",
+      "away": "Schalke 04",
+      "utcDate": "2026-12-11",
+      "predictionCapturedAt": "2026-11-22T20:26:33.680490+00:00",
+      "status": "FINISHED",
+      "prediction": {
+        "1x": 0.688511887934865,
+        "x2": 0.5346481935250139,
+        "over15": 0.8345051427374617,
+        "over25": 0.6292895446858922,
+        "over35": 0.4073543175896898,
+        "homeOver05": 0.8342890676803437,
+        "homeOver15": 0.536421946732444,
+        "homeOver25": 0.26871232582873517,
+        "homeOver35": 0.10830871834913668,
+        "awayOver05": 0.7647037832118129,
+        "awayOver15": 0.42425131967837587,
+        "awayOver25": 0.17794927218237605,
+        "awayOver35": 0.059156968608666996,
+        "bttsYes": 0.6379840063474149,
+        "bttsNo": 0.3620159936525851,
+        "expectedHomeGoals": 1.79751,
+        "expectedAwayGoals": 1.44691,
+        "strongestSignal": null,
+        "modelVersion": "xg-poisson-v2-x2-calibrated",
+        "historyMaxDate": "2026-11-22"
+      },
+      "homeScore": 1,
+      "awayScore": 3,
+      "scoreStatusFinal": true,
+      "resultProvider": "API-Sport",
+      "elapsed": 90,
+      "resultUpdatedAt": "2026-12-12T08:07:40.280547+00:00"
     },
     {
       "id": "m_11vVyC",
