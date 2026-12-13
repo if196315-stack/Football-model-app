@@ -2300,6 +2300,12 @@ class MainActivity : Activity() {
             terminalMetric(heroRow, "ДОЛЯ ПОБЕД", String.format(Locale.US, "%.1f%%", summaryOverall.winRate), Color.WHITE)
             terminalMetric(heroRow, "РАССЧИТАНО", summaryOverall.settled.toString(), Color.WHITE)
             hero.addView(heroRow)
+            // Show the actual W/L split beside the settled-bet count. TOP does not
+            // use refunds, so only wins and losses are displayed here.
+            val outcomeRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            terminalMetric(outcomeRow, "ВЫИГРЫШИ", summaryOverall.wins.toString(), accent)
+            terminalMetric(outcomeRow, "ПРОИГРЫШИ", summaryOverall.losses.toString(), Color.rgb(210, 112, 108))
+            hero.addView(outcomeRow)
             val topRoiRows = mutableListOf<JSONObject>()
             for (index in 0 until bets.length()) {
                 val bet = bets.optJSONObject(index) ?: continue
