@@ -30,6 +30,7 @@ internal data class AnalyticsSlice(
     val turnover: Double,
     val profit: Double,
     val averageOdds: Double,
+    val averageWinningOdds: Double,
     val averageStake: Double,
     val maxWin: Double,
     val maxLoss: Double,
@@ -48,7 +49,8 @@ internal data class AnalyticsBreakdown(
     val losses: Int,
     val profit: Double,
     val turnover: Double,
-    val averageOdds: Double = 0.0
+    val averageOdds: Double = 0.0,
+    val averageWinningOdds: Double = 0.0
 ) {
     val roi: Double get() = if (turnover > 0.0) profit / turnover * 100.0 else 0.0
 }
@@ -125,7 +127,7 @@ internal object BetAnalyticsCalculator {
         val market = marketLabels.map { (key, label) ->
             val result = summarize(workingMarketRecords.filter { it.marketKey == key })
             AnalyticsBreakdown(label, result.settled, result.wins, result.losses,
-                result.profit, result.turnover, result.averageOdds)
+                result.profit, result.turnover, result.averageOdds, result.averageWinningOdds)
         }
         val league = breakdown(singlesRecords.filter { it.status != "PENDING" }) {
             it.league.ifBlank { "Не указан" }
@@ -208,13 +210,13 @@ internal object BetAnalyticsCalculator {
 
     private fun summarize(records: List<AnalyticsBet>): AnalyticsSlice {
         var wins = 0; var losses = 0; var pushes = 0; var pending = 0
-        var turnover = 0.0; var profit = 0.0; var oddsTotal = 0.0; var stakeTotal = 0.0
+        var turnover = 0.0; var profit = 0.0; var oddsTotal = 0.0; var winningOddsTotal = 0.0; var stakeTotal = 0.0
         var maxWin = 0.0; var maxLoss = 0.0
         val daily = sortedMapOf<Long, Pair<Double, Double>>()
         records.forEach { bet ->
             if (bet.status == "PENDING") { pending++; return@forEach }
             val delta = when (bet.status) {
-                "WON" -> { wins++; bet.stake * (bet.odds - 1.0) }
+                "WON" -> { wins++; winningOddsTotal += bet.odds; bet.stake * (bet.odds - 1.0) }
                 "LOST" -> { losses++; -bet.stake }
                 "PUSH" -> { pushes++; 0.0 }
                 else -> return@forEach
@@ -232,6 +234,7 @@ internal object BetAnalyticsCalculator {
         return AnalyticsSlice(
             records.size, wins, losses, pushes, pending, turnover, profit,
             if (settled > 0) oddsTotal / settled else 0.0,
+            if (wins > 0) winningOddsTotal / wins else 0.0,
             if (settled > 0) stakeTotal / settled else 0.0,
             maxWin, maxLoss,
             daily.map { AnalyticsPoint(it.key, it.value.first, it.value.second) }
@@ -241,7 +244,7 @@ internal object BetAnalyticsCalculator {
     private fun breakdown(records: List<AnalyticsBet>, key: (AnalyticsBet) -> String): List<AnalyticsBreakdown> {
         return records.groupBy(key).map { (label, group) ->
             val result = summarize(group)
-            AnalyticsBreakdown(label, result.settled, result.wins, result.losses, result.profit, result.turnover, result.averageOdds)
+            AnalyticsBreakdown(label, result.settled, result.wins, result.losses, result.profit, result.turnover, result.averageOdds, result.averageWinningOdds)
         }.sortedWith(compareByDescending<AnalyticsBreakdown> { it.profit }.thenBy { it.label })
     }
 
