@@ -441,6 +441,11 @@ class MainActivity : Activity() {
         matchesContainer = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         root.addView(matchesContainer)
         bets = try { JSONArray(betPrefs.getString("bets", "[]")) } catch (_: Exception) { JSONArray() }
+        if (TopBetStakeMigration.normalize(bets)) {
+            // Persist the migration immediately so local history and later cloud merges agree.
+            betPrefs.edit().putString("bets", bets.toString()).apply()
+            if (PrivateHistorySync.hasToken(this)) PrivateHistorySync.syncAsync(this)
+        }
         invalidateStatsBetCache()
         applyHistoricalBetCorrections()
         scheduleAutoPaperWorker()

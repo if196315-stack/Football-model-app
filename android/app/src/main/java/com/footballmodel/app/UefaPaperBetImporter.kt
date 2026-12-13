@@ -12,7 +12,7 @@ import java.text.Normalizer
  * idempotent and updates a matching pending local row instead of duplicating it.
  */
 internal object UefaPaperBetImporter {
-    private const val SETTLED_PAPER_STAKE_RUB = 25.0
+    private const val SETTLED_PAPER_STAKE_RUB = TopBetStakeMigration.STANDARD_STAKE_RUB
     // Compile ICU-backed regexes once; normalizeText is called repeatedly while
     // scanning imported bets and feed fixtures on the main thread.
     private val combiningMarksRegex = Regex("\\p{Mn}+")
@@ -99,7 +99,7 @@ internal object UefaPaperBetImporter {
                                 .put("settledAt", signal.optString("settled_at"))
                             rowChanged = true
                         }
-                        // Imported UEFA paper signals use a fixed 25 RUB stake.
+                        // Imported UEFA paper signals use the same fixed 1,000 RUB TOP stake as the historical archive.
                         // This branch only runs for paper-tagged/imported rows.
                         if (isImportedPaperRow(existing)) {
                             if (existing.optString("source") != "UEFA_PAPER") {
