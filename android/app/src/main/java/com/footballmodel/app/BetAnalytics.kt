@@ -244,7 +244,7 @@ internal object BetAnalyticsCalculator {
     private fun breakdown(records: List<AnalyticsBet>, key: (AnalyticsBet) -> String): List<AnalyticsBreakdown> {
         return records.groupBy(key).map { (label, group) ->
             val result = summarize(group)
-            AnalyticsBreakdown(label, result.settled, result.wins, result.losses, result.profit, result.turnover, result.averageOdds)
+            AnalyticsBreakdown(label, result.settled, result.wins, result.losses, result.profit, result.turnover, result.averageOdds, result.averageWinningOdds)
         }.sortedWith(compareByDescending<AnalyticsBreakdown> { it.profit }.thenBy { it.label })
     }
 
