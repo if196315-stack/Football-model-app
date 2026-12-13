@@ -137,8 +137,8 @@ class UefaPaperBetImporterTest {
         assertEquals("bttsYes", bet.getString("marketKey"))
         assertEquals("Обе забьют — Да", bet.getString("market"))
         assertEquals(1.58, bet.getDouble("odds"), 0.0001)
-        assertEquals(25.0, bet.getDouble("stake"), 0.0001)
-        assertEquals(14.5, bet.getDouble("stake") * (bet.getDouble("odds") - 1.0), 0.0001)
+        assertEquals(1000.0, bet.getDouble("stake"), 0.0001)
+        assertEquals(580.0, bet.getDouble("stake") * (bet.getDouble("odds") - 1.0), 0.0001)
         assertEquals("1:4", bet.getString("score"))
         assertTrue(BetSettlement.isSettledStatus(bet.getString("status")))
     }
@@ -162,11 +162,11 @@ class UefaPaperBetImporterTest {
         assertEquals("PENDING", manual.getString("status"))
         val imported = bets.getJSONObject(1)
         assertEquals("UEFA_PAPER", imported.getString("source"))
-        assertEquals(25.0, imported.getDouble("stake"), 0.0001)
+        assertEquals(1000.0, imported.getDouble("stake"), 0.0001)
         assertEquals("WON", imported.getString("status"))
     }
 
-    @Test fun migratesPreviouslyImportedSettledPaperRowsToTwentyFiveRubles() {
+    @Test fun migratesPreviouslyImportedSettledPaperRowsToOneThousandRubles() {
         val bets = JSONArray().put(
             JSONObject()
                 .put("id", "UEFA_PAPER:890b9b6096346575331f")
@@ -177,7 +177,7 @@ class UefaPaperBetImporterTest {
                 .put("odds", 1.58)
         )
         assertTrue(UefaPaperBetImporter.sync(bets, feed()))
-        assertEquals(25.0, bets.getJSONObject(0).getDouble("stake"), 0.0001)
+        assertEquals(1000.0, bets.getJSONObject(0).getDouble("stake"), 0.0001)
         assertFalse(UefaPaperBetImporter.sync(bets, feed()))
     }
 
@@ -229,7 +229,7 @@ class UefaPaperBetImporterTest {
         assertTrue(UefaPaperBetImporter.sync(bets, feed()))
         assertEquals(1, bets.length())
         assertEquals("WON", bets.getJSONObject(0).getString("status"))
-        assertEquals(25.0, bets.getJSONObject(0).getDouble("stake"), 0.0001)
+        assertEquals(1000.0, bets.getJSONObject(0).getDouble("stake"), 0.0001)
     }
 
     @Test fun refreshedOddsReuseExistingImportedRowInsteadOfAddingAnother() {
@@ -254,7 +254,7 @@ class UefaPaperBetImporterTest {
         val kept = bets.getJSONObject(0)
         assertEquals("UEFA_PAPER", kept.getString("source"))
         assertEquals("WON", kept.getString("status"))
-        assertEquals(25.0, kept.getDouble("stake"), 0.0001)
+        assertEquals(1000.0, kept.getDouble("stake"), 0.0001)
     }
 
     @Test fun removesLegacyOneRubTopCardWhenSamePaperSignalIsImported() {
@@ -272,7 +272,7 @@ class UefaPaperBetImporterTest {
         assertEquals(1, bets.length())
         assertEquals("UEFA_PAPER", bets.getJSONObject(0).getString("source"))
         assertEquals("awayOver05", bets.getJSONObject(0).getString("marketKey"))
-        assertEquals(25.0, bets.getJSONObject(0).getDouble("stake"), 0.0001)
+        assertEquals(1000.0, bets.getJSONObject(0).getDouble("stake"), 0.0001)
     }
 
     private fun feedWithAwayTeamTotal(): JSONObject = JSONObject(
@@ -291,7 +291,7 @@ class UefaPaperBetImporterTest {
         val bets = JSONArray()
         assertTrue(UefaPaperBetImporter.sync(bets, feed(status = "IN_PLAY", result = "")))
         assertEquals("PENDING", bets.getJSONObject(0).getString("status"))
-        assertEquals(25.0, bets.getJSONObject(0).getDouble("stake"), 0.0001)
+        assertEquals(1000.0, bets.getJSONObject(0).getDouble("stake"), 0.0001)
         assertFalse(BetSettlement.isSettledStatus(bets.getJSONObject(0).getString("status")))
     }
 }
