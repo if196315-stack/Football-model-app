@@ -17,9 +17,9 @@ android {
         applicationId 'com.footballmodel.app'
         minSdk 23
         targetSdk 35
-        versionCode 130
-        versionName '3.62'
-        // Trigger signed Android release workflow for v3.62
+        versionCode 131
+        versionName '3.63'
+        // Trigger signed Android release workflow for v3.63
     }
 
     signingConfigs {
