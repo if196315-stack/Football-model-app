@@ -1974,7 +1974,7 @@ class MainActivity : Activity() {
             val header = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(2), 0, dp(4)) }
             header.addView(label("РЫНОК", 8, true, muted), LinearLayout.LayoutParams(0, -2, 1.5f))
             header.addView(label("СТАВКИ", 8, true, muted), LinearLayout.LayoutParams(0, -2, 0.8f))
-            header.addView(label("СР.КЭФ", 8, true, muted).apply { gravity = Gravity.END }, LinearLayout.LayoutParams(0, -2, 0.55f))
+            header.addView(label("СР.КЭФ ПОБЕД", 8, true, muted).apply { gravity = Gravity.END }, LinearLayout.LayoutParams(0, -2, 0.55f))
             header.addView(label("ROI", 8, true, muted).apply { gravity = Gravity.END }, LinearLayout.LayoutParams(0, -2, 0.65f))
             header.addView(label("Руб", 8, true, muted).apply { gravity = Gravity.END }, LinearLayout.LayoutParams(0, -2, 0.65f))
             box.addView(header)
@@ -1988,7 +1988,7 @@ class MainActivity : Activity() {
             row.addView(label((index + 1).toString() + ". " + item.label, 10, true, Color.WHITE), LinearLayout.LayoutParams(0, -2, 1.5f))
             row.addView(label(item.count.toString() + " · " + item.wins + "/" + item.losses, 9, false, muted).apply { typeface = Typeface.MONOSPACE }, LinearLayout.LayoutParams(0, -2, 0.8f))
             if (showAverageOdds) {
-                row.addView(label(if (item.count > 0) String.format(Locale.US, "%.2f", item.averageOdds) else "—", 9, true, Color.WHITE).apply { gravity = Gravity.END; typeface = Typeface.MONOSPACE }, LinearLayout.LayoutParams(0, -2, 0.55f))
+                row.addView(label(if (item.count > 0) String.format(Locale.US, "%.2f", item.averageWinningOdds) else "—", 9, true, Color.WHITE).apply { gravity = Gravity.END; typeface = Typeface.MONOSPACE }, LinearLayout.LayoutParams(0, -2, 0.55f))
             }
             row.addView(label(if (item.count > 0) String.format(Locale.US, "%+.1f%%", item.roi) else "—", 9, true, when { item.count == 0 -> muted; item.roi > 0 -> accent; item.roi < 0 -> Color.rgb(210, 112, 108); else -> Color.WHITE }).apply { gravity = Gravity.END; typeface = Typeface.MONOSPACE }, LinearLayout.LayoutParams(0, -2, 0.7f))
             row.addView(label(fmt(item.profit), 9, true, if (item.profit >= 0) accent else Color.rgb(210, 112, 108)).apply { gravity = Gravity.END; typeface = Typeface.MONOSPACE }, LinearLayout.LayoutParams(0, -2, 0.65f))
@@ -2335,7 +2335,7 @@ class MainActivity : Activity() {
             )
             val second = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             terminalMetric(second, "В ОБОРОТЕ", fmt(pendingSummary.stake), Color.WHITE)
-            terminalMetric(second, "СРЕДНИЙ КЭФ.", if (summaryOverall.averageOdds > 0) String.format(Locale.US, "%.2f", summaryOverall.averageOdds) else "—", Color.WHITE)
+            terminalMetric(second, "СРЕДНИЙ КЭФ. ВЫИГРЫШЕЙ", if (summaryOverall.wins > 0) String.format(Locale.US, "%.2f", summaryOverall.averageWinningOdds) else "—", Color.WHITE)
             terminalMetric(second, "ОТКРЫТЫЕ СТАВКИ", pendingSummary.count.toString(), gold)
             hero.addView(second)
             val pendingPotential = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
