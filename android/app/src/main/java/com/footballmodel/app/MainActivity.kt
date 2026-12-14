@@ -2361,7 +2361,7 @@ class MainActivity : Activity() {
             // Reuse the exact same validated, deduplicated TOP report points for the chart.
             // This keeps the visual ROI series consistent with the headline statistics.
             addTerminalEquityChart(topStatsSection ?: matchesContainer,
-                summaryOverall.points,
+                summaryOverall.standardStakePoints,
                 borderless = true)
 
             terminalBreakdown(topStatsSection ?: matchesContainer, "РЕЗУЛЬТАТЫ ПО РЫНКАМ", summaryReport.byMarket, 12, true,
