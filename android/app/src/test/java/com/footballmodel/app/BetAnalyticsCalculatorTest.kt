@@ -255,14 +255,15 @@ class BetAnalyticsCalculatorTest {
     @Test fun topChartNormalizesEverySettledBetToOneThousandRublesWithoutChangingActualStats() {
         val report = BetAnalyticsCalculator.calculate(listOf(
             bet("old-25-win", source = "AI_MANUAL", stake = 25.0, odds = 2.0),
-            bet("new-1000-loss", source = "AI_MANUAL", status = "LOST", stake = 1000.0, odds = 2.0)
+            bet("new-1000-loss", day = 2_000L, source = "AI_MANUAL", status = "LOST", stake = 1000.0, odds = 2.0)
         ), 0L, 10_000L, source = "TOP")
 
         assertEquals(2, report.overall.settled)
         assertEquals(-975.0, report.overall.profit, 0.0001)
         assertEquals(1025.0, report.overall.turnover, 0.0001)
-        assertEquals(39_000.0, report.overall.standardStakePoints.single().profit, 0.0001)
-        assertEquals(2000.0, report.overall.standardStakePoints.single().turnover, 0.0001)
+        assertEquals(1000.0, report.overall.standardStakePoints[0].profit, 0.0001)
+        assertEquals(-1000.0, report.overall.standardStakePoints[1].profit, 0.0001)
+        assertEquals(1000.0, report.overall.standardStakePoints[0].turnover, 0.0001)
     }
 
 }
