@@ -1973,17 +1973,6 @@ class MainActivity : Activity() {
                         else String.format(Locale.US, "%.0f", value)
                     canvas.drawText(axisLabel, 0f, y + dp(3), txt)
                 }
-                val dateGrid = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                    color = Color.rgb(65, 87, 98)
-                    strokeWidth = dp(1).toFloat()
-                }
-                dateTicks.forEach { (time, label) ->
-                    val x = chartX(time)
-                    canvas.drawLine(x, top, x, bottom, dateGrid)
-                    canvas.drawLine(x, bottom, x, bottom + dp(3), dateGrid)
-                    val labelWidth = txt.measureText(label)
-                    canvas.drawText(label, (x - labelWidth / 2f).coerceIn(left, right - labelWidth), height - dp(4).toFloat(), txt)
-                }
                 val zeroY = chartY(0.0)
                 val zeroLine = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                     color = Color.rgb(145, 157, 168)
@@ -2013,6 +2002,17 @@ class MainActivity : Activity() {
                     style = Paint.Style.FILL
                 }
                 canvas.drawPath(area, fill)
+                val dateGrid = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    color = Color.rgb(65, 87, 98)
+                    strokeWidth = dp(1).toFloat()
+                }
+                dateTicks.forEach { (time, label) ->
+                    val x = chartX(time)
+                    canvas.drawLine(x, top, x, bottom, dateGrid)
+                    canvas.drawLine(x, bottom, x, bottom + dp(3), dateGrid)
+                    val labelWidth = txt.measureText(label)
+                    canvas.drawText(label, (x - labelWidth / 2f).coerceIn(left, right - labelWidth), height - dp(4).toFloat(), txt)
+                }
                 line.color = strokeColor
                 canvas.drawPath(linePath, line)
 
