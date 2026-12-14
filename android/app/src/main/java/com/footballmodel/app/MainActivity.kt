@@ -2009,12 +2009,23 @@ class MainActivity : Activity() {
                     color = Color.rgb(65, 87, 98)
                     strokeWidth = dp(1).toFloat()
                 }
+                // Keep every date marker/grid line, but only draw date text when it
+                // has enough horizontal room. This prevents adjacent labels colliding
+                // on narrow screens and on dense time ranges.
+                var lastDateLabelRight = Float.NEGATIVE_INFINITY
+                val dateLabelY = height - dp(4).toFloat()
+                val minDateLabelGap = dp(6).toFloat()
                 dateTicks.forEach { (time, label) ->
                     val x = chartX(time)
                     canvas.drawLine(x, top, x, bottom, dateGrid)
                     canvas.drawLine(x, bottom, x, bottom + dp(3), dateGrid)
                     val labelWidth = txt.measureText(label)
-                    canvas.drawText(label, (x - labelWidth / 2f).coerceIn(left, right - labelWidth), height - dp(4).toFloat(), txt)
+                    val labelLeft = (x - labelWidth / 2f).coerceIn(left, right - labelWidth)
+                    val labelRight = labelLeft + labelWidth
+                    if (labelLeft >= lastDateLabelRight + minDateLabelGap) {
+                        canvas.drawText(label, labelLeft, dateLabelY, txt)
+                        lastDateLabelRight = labelRight
+                    }
                 }
                 line.color = strokeColor
                 canvas.drawPath(linePath, line)
