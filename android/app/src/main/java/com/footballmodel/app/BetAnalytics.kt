@@ -34,7 +34,8 @@ internal data class AnalyticsSlice(
     val averageStake: Double,
     val maxWin: Double,
     val maxLoss: Double,
-    val points: List<AnalyticsPoint>
+    val points: List<AnalyticsPoint>,
+    val standardStakePoints: List<AnalyticsPoint>
 ) {
     val settled: Int get() = wins + losses + pushes
     val decided: Int get() = wins + losses
@@ -213,6 +214,7 @@ internal object BetAnalyticsCalculator {
         var turnover = 0.0; var profit = 0.0; var oddsTotal = 0.0; var winningOddsTotal = 0.0; var stakeTotal = 0.0
         var maxWin = 0.0; var maxLoss = 0.0
         val daily = sortedMapOf<Long, Pair<Double, Double>>()
+        val standardStakeDaily = sortedMapOf<Long, Pair<Double, Double>>()
         records.forEach { bet ->
             if (bet.status == "PENDING") { pending++; return@forEach }
             val delta = when (bet.status) {
@@ -229,6 +231,10 @@ internal object BetAnalyticsCalculator {
             maxLoss = minOf(maxLoss, delta)
             val old = daily[bet.dayMillis] ?: (0.0 to 0.0)
             daily[bet.dayMillis] = (old.first + delta) to (old.second + bet.stake)
+            val standardStakeDelta = delta * (TopBetStakeMigration.STANDARD_STAKE_RUB / bet.stake)
+            val standardOld = standardStakeDaily[bet.dayMillis] ?: (0.0 to 0.0)
+            standardStakeDaily[bet.dayMillis] = (standardOld.first + standardStakeDelta) to
+                (standardOld.second + TopBetStakeMigration.STANDARD_STAKE_RUB)
         }
         val settled = wins + losses + pushes
         return AnalyticsSlice(
@@ -237,7 +243,8 @@ internal object BetAnalyticsCalculator {
             if (wins > 0) winningOddsTotal / wins else 0.0,
             if (settled > 0) stakeTotal / settled else 0.0,
             maxWin, maxLoss,
-            daily.map { AnalyticsPoint(it.key, it.value.first, it.value.second) }
+            daily.map { AnalyticsPoint(it.key, it.value.first, it.value.second) },
+            standardStakeDaily.map { AnalyticsPoint(it.key, it.value.first, it.value.second) }
         )
     }
 
