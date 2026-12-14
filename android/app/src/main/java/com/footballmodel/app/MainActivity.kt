@@ -1866,7 +1866,7 @@ class MainActivity : Activity() {
 
     private fun addTerminalEquityChart(
         parent: LinearLayout, points: List<AnalyticsPoint>, showRoi: Boolean = false, startingBalance: Double? = null,
-        borderless: Boolean = false
+        borderless: Boolean = false, period: String = "ALL", chartNow: Long = System.currentTimeMillis()
     ) {
         val box = when {
             showRoi -> terminalSection(parent, "ДИНАМИКА ROI", "НАКОПИТЕЛЬНАЯ ДОХОДНОСТЬ · ПРИБЫЛЬ / ОБОРОТ × 100%", borderless)
@@ -1885,8 +1885,57 @@ class MainActivity : Activity() {
             override fun onDraw(canvas: Canvas) {
                 super.onDraw(canvas)
                 val left = dp(43).toFloat(); val right = width - dp(8).toFloat()
-                val top = dp(12).toFloat(); val bottom = height - dp(22).toFloat()
+                val top = dp(12).toFloat(); val bottom = height - dp(28).toFloat()
                 if (right <= left || bottom <= top) return
+                val firstDay = points.minOfOrNull { it.dayMillis } ?: chartNow
+                val bounds = if (period == "ALL") firstDay to chartNow.coerceAtLeast(firstDay + 1L)
+                    else statsPeriodBounds(period, chartNow)
+                val rangeStart = bounds.first
+                val rangeEnd = bounds.second.coerceAtLeast(rangeStart + 1L)
+                fun chartX(time: Long): Float = left +
+                    ((time.coerceIn(rangeStart, rangeEnd) - rangeStart).toDouble() /
+                        (rangeEnd - rangeStart).toDouble()).toFloat() * (right - left)
+                val dateTicks = mutableListOf<Pair<Long, String>>()
+                val utc = java.util.TimeZone.getTimeZone("UTC")
+                fun addDateTick(time: Long, pattern: String) {
+                    dateTicks.add(time to SimpleDateFormat(pattern, Locale("ru")).format(Date(time)))
+                }
+                when (period) {
+                    "WEEK" -> {
+                        val day = java.util.Calendar.getInstance(utc, Locale.US).apply { timeInMillis = rangeStart }
+                        repeat(7) {
+                            addDateTick(day.timeInMillis, "dd.MM")
+                            day.add(java.util.Calendar.DAY_OF_YEAR, 1)
+                        }
+                    }
+                    "MONTH" -> {
+                        val day = java.util.Calendar.getInstance(utc, Locale.US).apply { timeInMillis = rangeStart }
+                        while (day.timeInMillis <= rangeEnd) {
+                            addDateTick(day.timeInMillis, "dd.MM")
+                            day.add(java.util.Calendar.DAY_OF_YEAR, 7)
+                        }
+                    }
+                    "QUARTER", "HALF", "YEAR" -> {
+                        val firstTick = java.util.Calendar.getInstance(utc, Locale.US).apply {
+                            timeInMillis = rangeStart
+                            set(java.util.Calendar.DAY_OF_MONTH, 1)
+                            set(java.util.Calendar.HOUR_OF_DAY, 0)
+                            set(java.util.Calendar.MINUTE, 0)
+                            set(java.util.Calendar.SECOND, 0)
+                            set(java.util.Calendar.MILLISECOND, 0)
+                            if (timeInMillis < rangeStart) add(java.util.Calendar.MONTH, 1)
+                        }
+                        addDateTick(rangeStart, "dd.MM")
+                        while (firstTick.timeInMillis <= rangeEnd) {
+                            addDateTick(firstTick.timeInMillis, "MMM")
+                            firstTick.add(java.util.Calendar.MONTH, 1)
+                        }
+                    }
+                    else -> {
+                        addDateTick(rangeStart, "dd.MM.yyyy")
+                        addDateTick(rangeEnd, "dd.MM.yyyy")
+                    }
+                }
                 var totalProfit = 0.0
                 var totalTurnover = 0.0
                 val values = points.map {
@@ -1933,21 +1982,21 @@ class MainActivity : Activity() {
                 val strokeColor = if ((values.lastOrNull() ?: 0.0) >= 0) accent else Color.rgb(230, 105, 101)
                 val area = android.graphics.Path()
                 val linePath = android.graphics.Path()
-                // Include the zero-profit starting point so even a single settled day
-                // produces a visible segment instead of a path containing only moveTo().
-                val plottedValues = listOf(0.0) + values
-                plottedValues.forEachIndexed { i, value ->
-                    val x = left + (right - left) * i / (plottedValues.size - 1).toFloat()
-                    val y = chartY(value)
-                    if (i == 0) {
-                        linePath.moveTo(x, y)
-                        area.moveTo(x, zeroY)
-                        area.lineTo(x, y)
-                    } else {
-                        linePath.lineTo(x, y)
-                        area.lineTo(x, y)
-                    }
+                // Anchor the curve at the beginning of the selected time window, then
+                // place each daily point by its real date rather than by point index.
+                val startY = chartY(0.0)
+                linePath.moveTo(chartX(rangeStart), startY)
+                area.moveTo(chartX(rangeStart), zeroY)
+                area.lineTo(chartX(rangeStart), startY)
+                points.forEachIndexed { index, point ->
+                    val x = chartX(point.dayMillis)
+                    val y = chartY(values[index])
+                    linePath.lineTo(x, y)
+                    area.lineTo(x, y)
                 }
+                val lastY = chartY(values.last())
+                linePath.lineTo(right, lastY)
+                area.lineTo(right, lastY)
                 area.lineTo(right, zeroY)
                 area.close()
                 val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -1956,13 +2005,20 @@ class MainActivity : Activity() {
                     style = Paint.Style.FILL
                 }
                 canvas.drawPath(area, fill)
+                val dateGrid = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    color = Color.rgb(65, 87, 98)
+                    strokeWidth = dp(1).toFloat()
+                }
+                dateTicks.forEach { (time, label) ->
+                    val x = chartX(time)
+                    canvas.drawLine(x, top, x, bottom, dateGrid)
+                    canvas.drawLine(x, bottom, x, bottom + dp(3), dateGrid)
+                    val labelWidth = txt.measureText(label)
+                    canvas.drawText(label, (x - labelWidth / 2f).coerceIn(left, right - labelWidth), height - dp(4).toFloat(), txt)
+                }
                 line.color = strokeColor
                 canvas.drawPath(linePath, line)
-                val firstPointDate = points.minOfOrNull { it.dayMillis }?.let { day ->
-                    SimpleDateFormat("dd.MM.yyyy", Locale.US).format(Date(day))
-                } ?: "—"
-                canvas.drawText(firstPointDate, left, height - dp(4).toFloat(), txt)
-                canvas.drawText("СЕЙЧАС", right - dp(38), height - dp(4).toFloat(), txt)
+
             }
         }
         box.addView(chart, LinearLayout.LayoutParams(-1, dp(170)))
@@ -2286,7 +2342,7 @@ class MainActivity : Activity() {
             }
             addTerminalEquityChart(matchesContainer,
                 dailyRoiTotals.map { (day, totals) -> AnalyticsPoint(day, totals.first, totals.second) },
-                showRoi = true)
+                showRoi = true, period = selectedStatsPeriod, chartNow = now)
             renderMarketProbabilityRoi(matchesContainer, "ROI ПО РЫНКАМ И ВЕРОЯТНОСТЯМ", roiRows, "ALL")
         } else {
             val summaryReport = topFilteredAnalyticsReport(selectedStatsPeriod, now)
@@ -2362,7 +2418,7 @@ class MainActivity : Activity() {
             // This keeps the visual ROI series consistent with the headline statistics.
             addTerminalEquityChart(topStatsSection ?: matchesContainer,
                 summaryOverall.standardStakePoints,
-                borderless = true)
+                borderless = true, period = selectedStatsPeriod, chartNow = now)
 
             terminalBreakdown(topStatsSection ?: matchesContainer, "РЕЗУЛЬТАТЫ ПО РЫНКАМ", summaryReport.byMarket, 12, true,
                 borderless = true)
