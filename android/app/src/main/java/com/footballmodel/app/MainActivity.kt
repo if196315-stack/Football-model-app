@@ -1994,6 +1994,9 @@ class MainActivity : Activity() {
                     linePath.lineTo(x, y)
                     area.lineTo(x, y)
                 }
+                val lastY = chartY(values.last())
+                linePath.lineTo(right, lastY)
+                area.lineTo(right, lastY)
                 area.lineTo(right, zeroY)
                 area.close()
                 val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -2015,7 +2018,6 @@ class MainActivity : Activity() {
                 }
                 line.color = strokeColor
                 canvas.drawPath(linePath, line)
-
             }
         }
         box.addView(chart, LinearLayout.LayoutParams(-1, dp(170)))
